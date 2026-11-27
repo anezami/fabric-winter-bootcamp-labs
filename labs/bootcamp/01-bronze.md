@@ -35,7 +35,7 @@ Replace the workspace placeholder and paste:
 ```text
 Use the spark-cli skill.
 Goal: set up lh_bootcamp in my assigned workspace <assigned workspace name>,
-which starts empty with a dedicated F2 capacity already assigned.
+which starts empty with a dedicated fabric capacity already assigned.
 Run az account show; confirm workspace, capacity and contents.
 Propose the plan and tasks from specs/bootcamp-lakehouse.spec.md, save them
 under specs/plans/ and show the setup write set from labs/bootcamp/setup.md.
