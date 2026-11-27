@@ -1,15 +1,17 @@
 # Lab 4: Materialized lake views and the change batch
 
-**17 minutes · session minutes 43–60.** Prerequisite: Labs 1-3 pass.
+**17 minutes · session minutes 43–60**
 
 | Goal | Start | Open | Finish signal |
 |---|---|---|---|
-| Serve reconciled results and carry one change batch through every layer | Bronze, Silver and Gold initial checks passed | `nb_bootcamp_mlv`, then `pl_bootcamp_build` | Both MLVs verified; every pipeline stage has change-batch PASS |
+| Prove current and historical answers together | Bronze, Silver and Gold portal PASS | `nb_bootcamp_mlv`, then `pl_bootcamp_build` | MLV initial PASS; four change-batch PASS results |
 
-**Watch, work, check:** watch the two serving definitions, approve yours and
-run MLV once. As soon as it passes, make decision 10 and launch your pipeline.
-Aim to launch by session minute 47; this is a pacing target, not a runtime
-guarantee. If a prerequisite failed, stop and get help instead of skipping it.
+**Watch, work, check:** approve and check MLV first, then create and inspect
+the pipeline before authorizing the change-file run.
+
+**Your route:** create MLV notebook -> inspect -> run -> portal check ->
+create pipeline -> inspect -> approve file and pipeline run -> portal checks.
+No automatic execution or optional-lab handoff.
 
 ## Two steps, two different states
 
@@ -28,86 +30,94 @@ results be:
 C007 joins; C002 loses its current row but keeps its history. The story is
 about preserving the right customer version, not changing the sales total.
 
-Open `nb_bootcamp_mlv`. Its description, validator and fixed check cell are
-already present. The goal is two real Fabric materialized lake views over
-Silver, not merely queries returning the same numbers. Then a customer change
-file arrives and one pipeline run carries it through every layer.
-
-## 1. Generate and run the materialized lake views
-
-Paste into the same **Copilot conversation**:
+## 1. Create only the MLV notebook
 
 ```text
-Use the spark-cli skill.
-Goal: build the materialized lake views in lh_bootcamp.
-Read Silver.
-Generate NEW native Spark SQL as %%sql cells in nb_bootcamp_mlv from spec
-section 7.
-Create only gold.sales_daily and gold.customer_current.
-Validate with the fixed check and report its row counts.
-Preserve Bronze, Silver and the other Gold tables.
-Explain how materialized lake view refresh differs from explicit CDF.
-Show the cells and the exact write set. Stop for my code approval.
+Use spark-cli.
+Goal: create only nb_bootcamp_mlv for lh_bootcamp; do not run it.
+Confirm Gold portal PASS. Read Silver and spec sections 1 and 7.
+Generate NEW %%sql for gold.sales_daily and gold.customer_current only.
+Use prepare-artifacts.py shells --stage mlv.
+Validate with fixed checks. Preserve other tables and notebooks.
+Show definitions, refresh explanation and write set. Stop for my notebook approval.
+After approval save this notebook, give its portal link and stop.
 ```
 
-**Decision 9 · approve the MLV code.** Ask: “Are these two real materialized
-views over Silver, with checks that fail rather than hide bad rows?”
-Check that each generated cell is
-`%%sql` with a `-- Stage: mlv - …` header and that it reads only `silver` and
-defines `gold.sales_daily` and `gold.customer_current` with
-`CREATE OR REPLACE MATERIALIZED LAKE VIEW` (not tables or ordinary views),
-with the exact grouping, columns and `ON MISMATCH FAIL` constraints. Reply
-`change: <what>` or `approve` to save and run it once. The definitions are
-recreated on rerun and their exact schema is still checked; this is not
-evidence of incremental refresh or unchanged Delta versions. MLV has no
-baseline/rerun cell. This call is already in the shell after your generated
-cells; do not add another copy:
+Reply `approve` only after checking the two real
+`CREATE OR REPLACE MATERIALIZED LAKE VIEW` definitions over Silver,
+exact grouping and `ON MISMATCH FAIL` constraints. Native Spark SQL cells use `%%sql` and
+`-- Stage: mlv - ...`. No tables or ordinary views in place of MLVs.
+
+Open **nb_bootcamp_mlv** in Fabric: confirm its default `lh_bootcamp`, SQL,
+unchanged fixed validator and final check. MLV has **no baseline cell**.
+Creation does not run it and does not create the pipeline.
+
+```text
+Goal: run only nb_bootcamp_mlv once.
+Confirm Gold portal PASS, its binding and no active job.
+Stop for my run approval.
+On run, execute this notebook and monitor it; validate actual fixed output.
+Preserve other resources. Give the Fabric run link.
+Then stop for my portal check; do not create or run the pipeline.
+```
+
+Reply `run`; if submission is unsupported and no job was accepted, use
+manual **Run all** instead, never both. After completion open **Fabric >
+Monitor > this run > run snapshot > final check cell**. It already calls:
 
 ```python
-validate_bootcamp(spark, "mlv")       # fixed check cell, after the generated cells
+validate_bootcamp(spark, "mlv")
 ```
 
-It reconciles **every group and value** of `gold.sales_daily` and every row
-of `gold.customer_current` to Silver, and confirms both definitions with
-`SHOW CREATE MATERIALIZED LAKE VIEW`. Inspect the `ON MISMATCH FAIL`
-constraints. Once the initial check passes, start the next step immediately.
-The MLV notebook reads Silver directly; it does not read Gold's star tables,
-even though the views are stored in the `gold` schema.
+Read your actual `PASS: bootcamp mlv contract, initial load (fixed read-only checks)`,
+both definitions confirmed via `SHOW CREATE MATERIALIZED LAKE VIEW`, and
+`bootcamp mlv rows validated: ...`: 7 sales groups and 6 current customers.
+The views reconcile every group/value to Silver, not to Gold's star.
+Recreating definitions does not prove incremental refresh or unchanged Delta
+versions. Save the output; Chloe is still Utrecht / Plus.
 
-## 2. Land the change batch and run the pipeline
+## 2. Create and inspect the pipeline
 
-Paste:
+Only after your MLV portal check, paste:
 
 ```text
-Goal: land the customer change batch and run the pipeline once.
-Confirm that all four notebooks passed, no job is running and
-Files/bootcamp/changes/ in lh_bootcamp is empty.
-Stop for my go/no-go.
-On go, upload data/bootcamp/changes/customer_changes.csv there, verify its
-bytes and trigger pl_bootcamp_build once.
-Validate each notebook's actual status and fixed-check output.
-Preserve every notebook: edit none.
+Use spark-cli.
+Goal: create pl_bootcamp_build only after all four portal checks pass.
+Read labs/bootcamp/setup.md step 4 and discover the existing notebook IDs.
+Show serial wiring and exact write set. Stop for my pipeline approval.
+After approval create and validate the unscheduled pipeline, give its portal
+link and stop. Do not run it or upload changes.
+Preserve every notebook and all data.
 ```
 
-**Decision 10 · change-batch go/no-go.** A landed file is immutable and the
-pipeline carries it through every layer, so reply `go` only when the preflight
-is clean; otherwise `stop` and fix the failing stage first.
+Reply `approve`. In Fabric open **pl_bootcamp_build** and inspect the
+existing notebook bindings: Bronze -> Silver -> Gold -> MLV, success-only
+dependencies, zero retries, no parallel branches and no schedule.
 
-The pipeline runs Bronze, Silver, Gold and MLV in order. Every fixed check now
-expects the changed state. Bronze, Silver and Gold have baseline cells; on
-this first change-batch run they also report
-`PASS: bootcamp <stage> was built or brought to contract by this run`.
-MLV reports its contract PASS and validated row counts only.
-As optional after-session work, **Run all** a Bronze, Silver or Gold notebook
-with no new input: its check must print
-`PASS: bootcamp <stage> was already current and the rerun changed nothing`.
+## 3. Land the file and run once
 
-**Timing:** allow about 10-13 minutes on F2 for four serial notebook jobs;
-do not assume session reuse. Start it as soon as the MLV check passes.
-While it runs, inspect saved definitions, existing output and the pipeline
-dependency graph only. Do not start interactive Spark queries or another job.
+```text
+Goal: land the customer change batch and run pl_bootcamp_build once.
+Confirm all four portal checks passed, pipeline wiring is correct,
+no job is running and Files/bootcamp/changes/ is empty.
+Stop for my go/no-go.
+On go, upload data/bootcamp/changes/customer_changes.csv there, verify bytes,
+and run this pipeline once. Validate each child's actual status and fixed output.
+Preserve notebooks and wiring. Give portal run links and stop.
+```
 
-## 3. Inspect the completed build
+Reply `go` only after inspecting the pipeline and clean preflight; otherwise
+`stop`. This is the only planned multi-layer run. It applies the same code
+already reviewed and run separately, not new downstream implementations.
+
+**Timing:** allow about 10-13 minutes on F2 for the serial jobs, without
+assuming session reuse. Start it as soon as the MLV check passes **and**
+pipeline creation/wiring approval is complete. Aim for session minute 47,
+not at the expense of review. Per-lab creation and approvals count inside
+the time box; rehearse the complete flow with a person. While it runs, inspect only
+saved definitions and the graph. No concurrent notebooks or Spark queries.
+
+## 4. Inspect the completed build
 
 After the pipeline completes, open **Manage materialized lake views** to show
 lineage. Report refresh strategy only when Fabric exposes it. For the live
@@ -168,8 +178,10 @@ Do not assume the manual notebook-job exit-value endpoint exposes pipeline
 children. Report job status separately from any stdout actually retrieved;
 an output-retrieval failure must not trigger another pipeline run.
 
-**Decision 11 · accept the result.** Compare with the definition of done, or
-label any stage that needed recovery.
+**Final acceptance in the portal.** Open every pipeline activity's child
+notebook run and final fixed check. Bronze, Silver and Gold also print the
+built-by-this-run or already-current result; MLV has no baseline/no-op result.
+An output-retrieval failure must not cause another pipeline submission.
 
 ## Definition of done
 
@@ -178,7 +190,7 @@ label any stage that needed recovery.
   `bootcamp mlv rows validated: ...` line gives the row count of each view.
 - `gold.sales_daily`: seven groups reconcile individually, totalling nine
   sales lines, 16 units and 516.73 net sales.
-- The change file is uploaded and verified; one `pl_bootcamp_build` run
+- The change file is uploaded and verified; one approved `pl_bootcamp_build` run
   succeeds and every stage reports
   `PASS: bootcamp <stage> contract, after the customer change batch (fixed read-only checks)`.
 - C003 has an expired and a current version (Amsterdam, Premium), C007 one
@@ -204,7 +216,7 @@ created"; that is not a pass. Follow [repair and recovery](recovery.md).
 Stop at the end of the 45-minute build, even if a stage needs labelled
 [recovery](recovery.md). Record completed stages, actual output and any
 pending job ID; an unfinished job is not a PASS. Show the dependency graph and see
-[the setup execution guidance](setup.md#5-generate-approve-and-execute) for
+[the setup execution guidance](setup.md#5-approve-one-run-and-validate-in-the-portal) for
 later reruns. Stop only sessions/jobs you started and confirm terminal status.
 
 **Optional next steps:** [Project Osmos](05-osmos-replay.md) in a fresh

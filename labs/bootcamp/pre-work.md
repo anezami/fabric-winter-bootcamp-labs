@@ -1,9 +1,10 @@
-# Pre-work: get ready
+# Bootcamp pre-work
 
-Prepare tools and access before the session. Begin the live build with an
-**empty workspace** and a dedicated active F2 capacity already assigned.
-Lab 1 creates the lakehouse, stages the five initial CSVs and provisions
-shells/pipeline; setup and cold Spark startup count inside the 45-minute build.
+Prepare tools and access before the session. Start the live build with an
+**empty workspace** and a dedicated active Fabric capacity already assigned to it.
+Lakehouse/files setup and Bronze creation/cold startup belong to Lab 1.
+Create each later notebook only in its own lab; create the pipeline only in
+Lab 4. All provisioning and approvals count inside the 45-minute build.
 
 ## How you and Copilot work together
 
@@ -37,18 +38,20 @@ Here `stop` declines the pending step; it does not cancel an already-running
 Fabric job. Keep its job ID and monitor it or request a scoped cancellation;
 do not submit another job while it runs.
 
-## 1. Check tools and access
+Notebook approval creates/saves only the current notebook. Inspect it in
+Fabric, then use the separate run prompt and reply `run`. After completion,
+open **Monitor > notebook run > run snapshot > final check cell** and verify
+actual PASS lines and row counts. Paste the next lab's prompt yourself only
+after this check; Copilot must stop rather than start the next layer.
 
-You need:
+## Get ready
 
-- Git, Python 3.10+ and Azure CLI.
-- GitHub Copilot CLI with an active Copilot account.
-- Your assigned empty Fabric workspace, permission to create the lakehouse,
-  notebooks and pipeline, and its dedicated active F2 capacity with
-  Materialized Lake View support.
-- The public [Skills for Fabric](https://github.com/microsoft/skills-for-fabric)
-  bundle, including `spark-cli`.
+You need the organizer-assigned empty Fabric workspace on its dedicated Fabric capacity, Git,
+Python 3.10+, GitHub Copilot, Azure CLI, and the public Skills for Fabric
+plugin. Sign in to GitHub Copilot and run `az login`; confirm `az account show`
+matches the identity the facilitator assigned.
 
+For the presenter rehearsal, use the same public checkout as participants.
 From PowerShell:
 
 ```powershell
@@ -61,23 +64,17 @@ copilot
 
 If already cloned, open that folder instead of cloning again. Your GitHub
 sign-in enables Copilot; `az login` selects the identity for Fabric. These
-are separate sign-ins, so follow Copilot's sign-in prompt as well.
-If your Fabric identity has no Azure subscription, use
-`az login --allow-no-subscriptions`. Confirm the correct tenant and identity
-with your instructor; do not paste tokens into chat.
-
-Inside Copilot, check installed plugins. If the Fabric bundle is missing:
+are separate sign-ins, so follow Copilot's sign-in prompt as well. For an identity
+without an Azure subscription, use `az login --allow-no-subscriptions`.
+Confirm the right tenant/account with the instructor. Inside Copilot, install
+the public Fabric skills if missing, then restart Copilot from this folder:
 
 ```text
 /plugin marketplace add microsoft/skills-for-fabric
 /plugin install fabric-skills@fabric-collection
 ```
 
-Restart Copilot after installation and confirm `spark-cli` is available.
-If you use another supported Copilot client, follow the public package's
-client-specific setup. Do not copy CLI configuration into a different client.
-
-## 2. Check access only
+## Check access only
 
 In Copilot, replace the placeholder and paste this read-only request:
 
@@ -89,22 +86,20 @@ Do not create or change anything, upload files or start Spark.
 Report blockers and stop.
 ```
 
-Ask the instructor to confirm that the capacity is dedicated to your workspace
-and that the runtime supports MLVs. Do not test access by creating items. Your
-Fabric permissions are the authorization boundary: never paste credentials or
-tokens into a prompt. Because the F2 is dedicated to your workspace, nobody
-else's jobs compete with yours; run one workload at a time yourself.
-
-Check that the workspace is empty and the local [CSV files](../../data/bootcamp/)
-(five initial files and one change file) are present. If the workspace
-contains another build, stop and ask the instructor for the correct target.
-Do not delete, reset or overwrite anything.
+Ask the
+facilitator to confirm that the capacity is dedicated to your workspace and
+that the runtime supports materialized lake views. Do not create a workspace,
+change capacity/permissions or test access by creating items. Your Fabric
+permissions are the authorization boundary: never paste credentials or tokens
+into a prompt. Because the capacity is dedicated to your workspace, nobody else's
+jobs compete with yours; run one workload at a time yourself.
 
 Do not create a lakehouse, upload CSVs, provision notebooks/pipelines, create
-tables or start Spark during pre-work. Do not load prepared transformations.
-The [Lab 1 setup prompt](01-bronze.md) performs [setup](setup.md) after
-approval and selects each shell's unchanged stage sections from the
-[validator](validate-lakehouse.py).
+tables or start Spark during pre-work. Do not import the prepared build notebook
+or generate transformations. The [Lab 1 setup prompt](01-bronze.md) performs
+steps 1-2 of the [setup procedure](setup.md) after approval. Each later
+notebook-creation prompt uses its own stage's unchanged sections from
+[`validate-lakehouse.py`](validate-lakehouse.py).
 
 ## Terms you will meet
 
@@ -128,13 +123,22 @@ only then should her current profile become Amsterdam / Premium.
 ## Ready check
 
 - GitHub Copilot, `spark-cli`, Python and Azure CLI are available; sign-in works.
-- Correct identity and assigned **empty workspace**, with its dedicated F2
-  capacity already assigned and Active.
-- The five initial CSVs and the change CSV exist locally under
+- The signed-in identity and assigned **empty workspace** are correct, with
+  its dedicated Fabric capacity already assigned and Active.
+- All six CSVs (five initial, one change batch) are present locally under
   `data/bootcamp/`; no upload is required yet.
 - No lakehouse, notebooks, pipeline, data tables or Spark session exist yet.
 
-If anything is blocked, ask the instructor before starting. Do not change
-workspaces, capacities or permissions yourself.
+If access or capacity is blocked, or the workspace is not empty, ask the
+facilitator before the session. Do not reset existing work or use another
+participant's resources.
+
+The facilitator must rehearse the **empty-workspace setup prompt through
+final checks**, including every decision moment and cold startup. Historical
+rehearsals do not establish the completion time of this beginner-paced route.
+
+The [stage recovery procedure](recovery.md) is a recovery option only.
+Record supplied stages, keep fixed checks, and respect the hard stop at minute
+60. Never silently replace a failed live build with prepared code.
 
 **Next:** [Lab 1 - create the lakehouse and Bronze](01-bronze.md).

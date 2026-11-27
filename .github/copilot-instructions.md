@@ -19,17 +19,26 @@ transformations. If a business rule or target is unclear, stop and ask.
 Each layer has its own short prompt. Stop at every decision moment in
 section 1 of the spec, end with the reply options, and never continue to the
 next step or layer on your own. Setup approval authorizes only the setup
-writes. Code approval authorizes one run: replace the implementation placeholder
-with the approved cells, keeping all fixed cells unchanged (MLV has no baseline
-cell); confirm no job is running, trigger only that
-notebook, monitor it and show the actual check output. If submission is
-unsupported, hand over the cells for a manual **Run all**; never both. Land
-the change file and run the pipeline only after Lab 4's `go`.
+writes. Each lab generates only its own shell with
+`prepare-artifacts.py shells --stage <stage>`. Notebook approval creates/saves
+only that notebook with approved implementation cells; keep all fixed cells
+unchanged (MLV has no baseline cell). It does not authorize execution.
+After the participant inspects its binding/cells in Fabric, wait for separate
+`run` approval. Confirm no active job, trigger only that notebook, monitor it
+and show actual check output and its portal run link. Manual **Run all** is an
+alternative only if submission is unsupported and no job was accepted; never both.
+The participant checks actual PASS lines and row counts in the portal. Link the
+next lab and stop until they paste its prompt; do not generate its code or
+create its notebook early. Batch routine checks within main approvals; no
+per-cell/API confirmations. Repairs require patch approval to save and separate
+run approval to execute. Only after all four portal checks may Lab 4's pipeline
+approval create the serial pipeline. Land the change file and run it only
+after Lab 4's separate `go`.
 
 ## Fabric boundaries
 
 - Start from the participant's assigned empty workspace with its dedicated
-  active F2 capacity already assigned. Pre-work is tools, clone, sign-in and
+  active Fabric capacity already assigned. Pre-work is tools, clone, sign-in and
   read-only access checks, not lakehouse/files/notebook/pipeline creation or
   Spark warm-up.
 - Confirm `az account show`, the assigned workspace/capacity and proposed
@@ -37,16 +46,16 @@ the change file and run the pipeline only after Lab 4's `go`.
 - Use only that target. Never create/delete workspaces, resize/resume/pause
   capacities, change permissions, or touch another participant's resources.
 - After setup approval, the Lab 1 setup prompt may create schema-enabled
-  `lh_bootcamp`, upload the five initial CSVs, deploy four bound empty layer
-  notebooks and wire the serial pipeline. Lab 4 uploads the customer change
+  `lh_bootcamp`, upload the five initial CSVs and create the empty changes
+  folder; no notebooks, tables or pipeline yet. Lab 4 uploads the customer change
   CSV. Reconcile this setup's items on retry, skip identical uploads and stop
-  on conflicts; never duplicate or reset resources. Obtain separate code
-  approval before transformations. Table writes stay in `bronze`, `silver`,
+  on conflicts; never duplicate or reset resources. Obtain separate notebook
+  creation and run approvals. Table writes stay in `bronze`, `silver`,
   `gold` and `lab_ops`, and only on tables and materialized views named in
   the spec.
 - Keep OneLake CSVs immutable. Raw Bronze tables initialize once and
   preserve source values as strings plus audit columns.
-- Run one workload at a time on F2. Check for an existing job before
+- Run one workload at a time, including on the rehearsed F2. Check for an existing job before
   submission; monitor accepted jobs rather than submitting duplicates.
   Notebook jobs have independent contexts: session variables and temporary
   views do not survive between notebooks.

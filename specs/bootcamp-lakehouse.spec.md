@@ -3,7 +3,7 @@
 | Field | Contract |
 |---|---|
 | Goal | Explain daily Zava sales by date, store and channel while retaining customer history |
-| Target | An assigned empty workspace with its dedicated active F2 capacity; create schema-enabled `lh_bootcamp` in Lab 1 |
+| Target | An assigned empty workspace with its dedicated active Fabric capacity; create schema-enabled `lh_bootcamp` in Lab 1. F2 is not a prerequisite. |
 | Engine | Four layer notebooks (Bronze, Silver, Gold, MLV) written as native Spark SQL (`%%sql`) cells and chained by Change Data Feed, and one serial Data Pipeline |
 | Inputs | Five immutable initial CSVs (Lab 1) and one customer change CSV (Lab 4) under `Files/bootcamp/` |
 | Acceptance | Unchanged [fixed validator](../labs/bootcamp/validate-lakehouse.py) plus execution, CDF and MLV evidence |
@@ -74,13 +74,12 @@ setup write set and waits for approval. Use Fabric skills and CLI to create
 `lh_bootcamp` with `creationPayload.enableSchemas=true`, wait for completion
 and verify schema support. Upload the five initial CSVs to the paths below,
 verifying exact bytes, and create the empty `Files/bootcamp/changes/` folder,
-then use the local builder to deploy
-`nb_bootcamp_bronze`, `nb_bootcamp_silver`, `nb_bootcamp_gold` and
-`nb_bootcamp_mlv`. Each shell holds a markdown description, only its own
-fixed validator sections, a fixed baseline cell (Bronze, Silver and Gold), a
-fail-fast `%%sql` implementation placeholder and an unchanged final check.
-Capture actual IDs and create their serial `pl_bootcamp_build`; do not
-schedule it or run placeholders. See [Lab 1 setup](../labs/bootcamp/setup.md).
+then stop. No notebooks, tables or pipeline are created during setup.
+Each lab uses the local builder's `shells --stage <stage>` mode to create only
+its own notebook with a description, stage-specific fixed validator, fixed
+baseline (Bronze/Silver/Gold only), approved NEW SQL and unchanged final check.
+Only Lab 4 creates `pl_bootcamp_build`, after all four portal checks.
+See [setup and per-lab provisioning](../labs/bootcamp/setup.md).
 
 On retry, reconcile only items from the same confirmed setup; poll accepted
 operations rather than duplicate submissions. Skip identical files and stop
@@ -112,7 +111,8 @@ revalidating its implementation, so a successful Silver run is its
 prerequisite. MLV checks compare only the two views with Silver. Shared
 read-only helpers are included only where needed.
 
-For each lab: propose, generate, approve, save, run and verify. Keep code,
+For each lab: propose, generate, approve creation, save, inspect in the portal,
+separately approve running, run and validate in the portal; then stop. Keep code,
 job status and actual check output. A submission is not completion.
 Fix generated code after an error; do not edit the spec, fixtures, validator
 or expected values to obtain a pass.
@@ -145,67 +145,83 @@ unchanged. It is not part of any lab's definition of done, and Lab 4's
 pipeline run is the mandatory rerun, with new input.
 
 The live build is limited to 45 minutes, including lakehouse creation, CSV
-uploads, shell/pipeline provisioning and cold startup in Lab 1's 13-minute
-slot. If setup is blocked, ask the instructor; recovery code cannot replace
+uploads and Bronze creation/startup in Lab 1's 13-minute slot. Each later
+notebook is created in its own lab; Lab 4 includes pipeline creation. If setup is blocked, ask the instructor; recovery code cannot replace
 missing resources, uploads or bindings. For a blocked implementation, follow
 [repair and recovery](../labs/bootcamp/recovery.md) and identify supplied or
 incomplete stages. Optional Labs 5 and 6 are outside this time box.
 Allocate 13/7/8/17 minutes to Labs 1/2/3/4. Start Lab 4's pipeline immediately
-after the initial MLV check; inspect only saved definitions and existing output
+after the initial MLV portal check and separate pipeline creation/wiring
+approval; inspect only saved definitions and existing output
 while it runs, and query changed data after completion.
 Final story queries use the SQL analytics endpoint only after its objects
 are visible and time permits; do not add them to the layer implementations
 or start extra Spark for inspection. Keep actual fixed-check evidence if
 endpoint synchronization is pending; do not rebuild tables or views.
 
-### Prompts and decision moments
+### Prompts and major-step approvals
 
-Each layer has its own short prompt: setup and Bronze in Lab 1, Silver in
-Lab 2, Gold in Lab 3, and MLV and the change batch in Lab 4. A prompt names
-the target notebook and the spec sections to use; the rules stay in this spec
-and in the Copilot instructions instead of being repeated in the prompt.
-Copilot ends its response at the next decision moment and waits for the
-participant. It never continues on its own to the next step or layer.
+Work in interactive mode, one lab prompt at a time. Do not chain prompts,
+automatically advance labs, generate downstream code or pre-create downstream
+notebooks. A successful Bronze run ends with a link to Lab 2 and a stop;
+only the participant pasting the Silver prompt starts that lab. The same
+rule applies to Silver, Gold and MLV. Reading the full spec is not permission
+to implement it all.
 
-| # | Lab | Decision | Copilot shows, then stops | Participant replies |
-|---|---|---|---|---|
-| 1 | 1 | Setup go/no-go | Identity, workspace, capacity, empty contents and the setup write set | `approve`, `change: …` or `stop` |
-| 2 | 1 | Bronze code | Plan, `%%sql` cells and exact write set | `approve`, `change: …` or `stop` |
-| 3 | 1 | Accept Bronze | Actual fixed-check output | The next prompt, or `repair` |
-| 4 | 2 | Customer key | Two `customer_sk` strategies, one trade-off each | `A` or `B` |
-| 5 | 2 | Silver code | Cells, SCD2 validity, watermark order and write set | `approve`, `change: …` or `stop` |
-| 6 | 2 | Accept Silver | Actual check output and `customer_history` | The next prompt, or `repair` |
-| 7 | 3 | Gold code | Cells, replay safety, the as-of customer join and write set | `approve`, `change: …` or `stop` |
-| 8 | 3 | Accept Gold | Actual check output | The next prompt, or `repair` |
-| 9 | 4 | MLV code | Both view definitions and how their refresh differs from explicit CDF | `approve`, `change: …` or `stop` |
-| 10 | 4 | Change-batch go/no-go | No running job, an empty `changes/` folder, the file and the one pipeline run | `go` or `stop` |
-| 11 | 4 | Final acceptance | Every stage's result and C002/C003/C007 history | Accept, or label recovery |
+| Main step | Approval | Authorized work | Stop and inspect in Fabric |
+|---|---|---|---|
+| Lab 1 lakehouse/files setup | `approve` | Create schema-enabled `lh_bootcamp`, five initial uploads and empty `changes/` | Verify files and schema support; no notebooks, tables or pipeline yet |
+| Current lab's notebook | `approve` | Create only that notebook with reviewed NEW SQL and unchanged fixed cells, or update the same confirmed notebook after a repair | Open its binding and cells; do not run automatically |
+| Current notebook run | `run` | Save any already-approved cells, check no writer is active, submit that notebook once and monitor it | Participant opens the completed run and reads the final fixed checks in the portal |
+| Lab 4 pipeline creation | `approve` | After all four portal checks, create only the unscheduled serial pipeline using discovered notebook IDs | Inspect Bronze -> Silver -> Gold -> MLV, success-only edges, zero retries |
+| Lab 4 change batch | `go` | Verify bytes, land the one immutable change file, run the existing pipeline once | Inspect each child's fixed output and the resulting history/MLV lineage |
 
-- Setup approval authorizes only the setup write set, never transformations.
-  Code approval authorizes one run of that notebook: replace its implementation
-  placeholder with the approved cells, keeping all fixed cells unchanged
-  (MLV has no baseline cell), confirm that no job is running,
-  trigger only that notebook, monitor it to completion and show the actual
-  check output. If notebook submission is unsupported, hand over the cells for
-  a manual **Run all** instead; never use both paths.
-- `change: …` regenerates and stops again at the same decision. `stop` ends
-  the step without remote writes. `repair: <actual error>` sends the actual
-  error; Copilot shows the patch and write set and stops again at that
-  layer's code decision.
-- Accepting a result costs no extra round trip: read the PASS lines and paste
-  the next prompt.
-- Decision 4 is a genuine design choice: both options satisfy section 5 (a
-  unique, non-null BIGINT). **A** is `xxhash64(customer_id, valid_from)`:
-  deterministic, so a rebuild reproduces the same keys. **B** is the current
-  maximum key plus `row_number()`: a compact sequence whose values depend on
-  processing order. Gold copies the chosen key unchanged.
-- Decision 10 is a go/no-go because a landed file is immutable and the
-  pipeline carries it through every layer.
-- Each prompt follows the data engineering agent's project-outcome template:
-  `Goal`, `Read` (sources), `Generate NEW` (the transformation), `Create` (the
-  outputs), `Validate` (the success criteria), `Preserve` (the constraints)
-  and the `Stop for my …` decision, in at most 80 words. The detailed rules
-  stay in this spec.
+Batch routine discovery, source/header checks, uploads, ID capture, binding
+verification and polling inside the approved main step; do not ask for every
+file, cell, table or API call. Tool security prompts still apply: never use
+blanket approval or change tenant/workspace permissions.
+
+Notebook creation is NOT run approval. The create prompt shows the plan,
+code, exact write set and proposed notebook before any remote write. After
+approval, use `prepare-artifacts.py shells --stage <current-stage>`, replace
+only its implementation placeholder with the reviewed SQL, preserve the
+description and fixed validator/baseline/check cells, deploy and stop.
+MLV has no baseline cell. Never create later labs' shells, even empty ones.
+Existing matching notebooks are reused only after reconciling their IDs and
+bindings; unexpected items, conflicting files or ambiguous targets stop work.
+
+The separate run prompt checks upstream PASS evidence and the current
+notebook's binding, reports the run scope, then waits for `run`. An accepted
+job is monitored, never resubmitted. If submission is unsupported and no job
+was accepted, hand over to the participant's portal **Run all** instead;
+never execute both paths. If a job is already running, monitor it.
+
+In Fabric: workspace -> notebook -> verify default `lh_bootcamp` and cells.
+For submitted jobs: **Monitor -> the notebook run -> run snapshot -> final
+fixed-check cell**. For manual runs, read the output of that same notebook.
+Inspect the PASS lines and `rows validated` counts, not just a green job
+status or a chat summary. After a PASS, Copilot links the next lab and stops.
+The participant checks the portal before pasting its prompt; no extra
+acceptance message or automatic downstream action is required.
+
+Use `change: <what>` or `stop` instead of approving. For
+`repair: <actual exception>`, wait for terminal status, inspect persisted
+state, propose the smallest patch to generated SQL and obtain approval to
+save it, followed by a separate `run` approval. Never change fixtures,
+specification, fixed checks, history or watermarks to manufacture a PASS.
+An output-retrieval failure is not an execution failure and does not authorize
+rerunning anything.
+
+The Silver plan recommends **A**, `xxhash64(customer_id, valid_from)`, and
+explains **B**, maximum key plus `row_number()`, as an alternative. Both yield
+unique non-null BIGINT keys. Accept A with notebook approval, or request B
+using `change:` before approval; no separate mandatory key-choice round trip.
+Gold copies the chosen key unchanged.
+
+Each copyable prompt stays at most 80 words and names its goal, current
+scope, validation, preservation rules and stop. Business rules remain in the
+spec. Setup does not generate notebooks; creation does not run them; a run
+never starts another lab. Pipeline creation and execution happen only in Lab 4.
 
 ## 2. Inputs
 
@@ -253,9 +269,11 @@ algorithm for multiple business events between watermarks.
   header mismatch, an unsupported materialized-lake-view feature or a Spark
   failure. Never widen a layer's write set to make a check pass.
 - After setup approval, the setup prompt may create `lh_bootcamp`, stage the
-  five initial CSVs, create the empty `Files/bootcamp/changes/` folder and
-  provision the four named shells and their serial
-  pipeline. Lab 4 may upload the change CSV. The organizer supplies the empty
+  five initial CSVs and create the empty `Files/bootcamp/changes/` folder only.
+  Each notebook is created only in its own lab after notebook approval;
+  execution needs separate run approval and portal validation. Lab 4 creates
+  the pipeline after all four portal checks and separately approves the change CSV
+  and pipeline run. The organizer supplies the empty
   workspace and its dedicated active capacity.
 - Create only the tables and views specified below in `bronze`, `silver`,
   `gold` and `lab_ops`. Keep OneLake files read-only after staging.
@@ -320,7 +338,7 @@ before and after a rerun.
 
 ### Capacity and cost
 
-- Each participant's Spark work runs on their own dedicated F2, so other
+- Each participant's Spark work runs on their own dedicated capacity, so other
   participants cannot throttle it. A separate workspace on a shared capacity
   gives no compute isolation; a separately assigned capacity does.
 - The Copilot-generated notebooks use Spark compute only. The optional Project
@@ -450,7 +468,7 @@ current version of each changed or deleted customer followed by an INSERT of
 the new versions. Use BIGINT for surrogate keys and
 source versions, TIMESTAMP for validity bounds, BOOLEAN for `is_current`, and
 STRING for customer attributes. `customer_sk` is unique and non-null; you choose how it is
-generated at decision 4 in section 1. Each
+generated in the Silver notebook plan, accepted with notebook approval. Each
 customer has at most one current version. Use `9999-12-31 00:00:00` as the
 open end. The initial load opens six current versions with
 `valid_from = effective_at`.
@@ -572,13 +590,16 @@ instead of recreating the views.
 | Checkpoint | Required evidence |
 |---|---|
 | Pre-work | Tools and sign-in ready; assigned empty workspace with dedicated active capacity; five initial CSVs and one change CSV available locally |
-| Lab 1 setup | Approved schema-enabled lakehouse, five exact uploads, the empty `changes/` folder, four bound shells with fixed checks and an unscheduled serial pipeline; actual IDs and completion evidence |
+| Lab 1 setup | Approved schema-enabled lakehouse, five exact uploads and empty `changes/`; actual IDs and completion evidence. No notebooks, tables or pipeline yet |
+| Notebook creation | Only the current lab notebook exists after its creation approval, with approved SQL and unchanged fixed cells; participant checks its binding and cells in Fabric |
+| Portal gates | Separate run approval for each notebook; actual PASS/row counts inspected in its run snapshot before manually starting the next lab |
+| Pipeline creation | Only in Lab 4 after four portal checks; separate creation approval, then inspect the unscheduled serial wiring before `go` |
 | Bronze | Fixed `bronze` initial-load PASS and built-by-this-run PASS; source values, string types and audit lineage intact; CDF on every Bronze table |
 | Silver | Fixed `silver` initial-load PASS and built-by-this-run PASS; typed values exact; six initial history versions; CDF on every Silver table; five current Bronze-to-Silver watermarks |
 | Gold | Fixed `gold` initial-load PASS and built-by-this-run PASS; exact star, dates, as-of keys and facts; five current Silver-to-Gold watermarks; consumed version ranges in the generated code and watermark rows |
 | MLV | Fixed `mlv` PASS; two actual MLV definitions with FAIL constraints; all groups and totals; current customers; inspected lineage |
 | Decisions | Each layer ran from its own prompt; Copilot stopped at every decision moment in section 1, and no remote write or job ran without the matching decision |
-| Prompts and writes | Every layer prompt (setup, Bronze, Silver, Gold, MLV and change batch) states its project outcome in at most 80 words and holds no credentials; every write follows the pattern and stable key in section 3 with locked schemas; each fixed check prints the row count of every table it validated |
+| Prompts and writes | Every core setup/create/run/pipeline/change-batch prompt states its outcome in at most 80 words and holds no credentials; every write follows section 3's stable key and locked schema; each fixed check prints the row count of every table it validated |
 | Change batch | Change CSV uploaded in Lab 4; one successful pipeline run; every stage reports the change-batch PASS |
 | Documentation | Every notebook has a markdown description and every generated cell is a `%%sql` cell with a `-- Stage: <stage> - ` header |
 | Layer isolation | Every exported cell contains only its stage's logic and applicable fixed checks, including unused definitions; only the fixed validator, baseline and check cells are Python |

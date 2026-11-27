@@ -3,8 +3,8 @@
 **Build a Microsoft Fabric lakehouse with AI: 15-minute introduction +
 45-minute hands-on lab.**
 
-*Agentic* means Copilot can plan, write code and use tools for an approved step.
-No prior experience is needed. **You decide;
+*Agentic* means Copilot plans, writes code and uses tools within your approval.
+**You decide;
 Copilot assists; Fabric executes; fixed checks test the result.**
 
 ## The story: the customer moved; the sale didn't
@@ -28,23 +28,25 @@ Amsterdam / Premium; O1003 still points to Utrecht / Plus.
 ## Get started
 
 Complete [pre-work](labs/bootcamp/pre-work.md): tools, clone, sign-in,
-access, **where to type** and a glossary. Start with an assigned **empty
-workspace on a dedicated active F2**. Create nothing and do not warm Spark.
+access and **where to type**. Start with an assigned **empty
+workspace on a dedicated active Fabric capacity**. Create nothing and do not warm Spark.
 
 Open [Lab 1](labs/bootcamp/01-bronze.md) beside Copilot at the repo root.
 Paste its setup prompt with your workspace name. Approve
 [setup](labs/bootcamp/setup.md), then use the separate Bronze prompt.
-Copilot reads the [spec](specs/bootcamp-lakehouse.spec.md) and
-[guardrails](.github/copilot-instructions.md); you review its plan.
+Review its plan against the [spec](specs/bootcamp-lakehouse.spec.md)
+and [guardrails](.github/copilot-instructions.md).
 
 ## Follow the labs in order
 
 Use **one Copilot conversation, one prompt at a time**. Ask what it will
 read, change and check before replying `approve`, `change: <what>` or `stop`.
-Approval permits only the displayed step. Code approval saves and runs one
-notebook; if submission is unavailable, use manual **Run all** instead,
-never both. Keep fixed cells unchanged. A running job or generated code is
-not a PASS; wait for your own actual output before continuing.
+Setup creates only the lakehouse/files. Each lab creates only its own
+notebook after approval. Inspect it in Fabric, then separately approve `run`.
+If submission is unavailable, use manual **Run all** instead, never both.
+Keep fixed cells unchanged. Check actual PASS/row counts in Fabric Monitor;
+then paste the next lab's prompt yourself. Copilot stops rather than
+starting the next layer.
 
 | Minutes | Lab | Build | Definition of done |
 |---|---|---|---|
@@ -54,13 +56,14 @@ not a PASS; wait for your own actual output before continuing.
 | 35–43 | [3. Gold from CDF](labs/bootcamp/03-gold-cdf.md) | Link O1003 to the version valid at purchase | Gold PASS; 9 facts, 16 units, 516.73 net; keys resolve. |
 | 43–60 | [4. MLVs + changes](labs/bootcamp/04-materialized-view.md) | Apply the batch and check current versus historical answers | MLVs reconcile; pipeline passes without rewriting O1003's history. |
 
-Use one Spark workload at a time; run the pipeline only **after all four checks pass**.
+One Spark workload at a time. Create the pipeline in Lab 4 only
+**after all four portal checks pass**; `go` separately authorizes its run.
 
 ## Finish
 
-Explain the two answers: **Chloe now = Amsterdam / Premium; O1003 at
+Explain: **Chloe now = Amsterdam / Premium; O1003 at
 purchase = Utrecht / Plus.** Show fixed-check output, retained history and
-MLV lineage; Lab 4 includes optional read-only queries for the comparison.
+MLV lineage; Lab 4 has optional comparison queries.
 
 **45 minutes is a time box, not a completion guarantee.** Stop at session
 minute 60. Keep notebooks, output and pending job IDs; stop only sessions you

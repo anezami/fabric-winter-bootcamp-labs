@@ -1,25 +1,28 @@
-# Lab 1 setup: empty workspace to bound shells
+# Setup reference: one approved step at a time
 
 The [Lab 1 setup prompt](01-bronze.md) performs this procedure after setup
-approval (decision 1). Start from the assigned empty workspace; its dedicated F2 capacity
+approval. Start from the assigned empty workspace; its dedicated Fabric capacity
 is already assigned and Active. Do not perform these writes during pre-work.
-Setup and cold Spark startup count inside Lab 1's 13-minute slot.
+Lakehouse/files setup and Bronze cold startup count inside Lab 1's 13-minute slot.
+Lab 1 setup performs **steps 1-2 only**. Step 3 is used separately in each
+layer's lab. Step 4 is Lab 4 only, after all four notebooks pass in the portal.
 
 **Reference for Copilot and troubleshooting, not another exercise.** In the
 normal path you paste the Lab 1 setup prompt and approve its exact scope;
-Copilot performs steps 2-4 and reports the checkpoint. Do not run these
+Copilot performs only the approved step and reports its checkpoint. Do not run these
 commands yourself while it is doing the same work. Use a manual fallback
 only after agreeing which path is in use and confirming no job is running.
 A *shell* is a notebook with its lakehouse connection, fixed checks and an
-empty implementation slot. Setup success means those items exist, not that
-Bronze data has been loaded. Return to the separate Bronze prompt afterward.
+empty implementation slot. A shell is generated only when its lab starts.
+Setup success means the lakehouse and files exist, not that Bronze data has
+been loaded. Return to the separate Bronze prompt afterward.
 
 ## 1. Discover, plan and approve
 
 Use `spark-cli` and the signed-in CLI identity (`az account show`). Discover
 the exact assigned workspace, its capacity and current items. On a first run
 it must be empty. Show the identity, workspace, capacity, proposed lakehouse,
-five upload destinations, four notebooks and pipeline; obtain setup approval
+five upload destinations and empty changes folder; obtain setup approval
 before the first remote write. Do not create/reassign workspaces or capacities,
 change permissions or guess IDs. Your Fabric permissions are the authorization
 boundary: never paste credentials or tokens into a prompt, and treat file
@@ -66,112 +69,113 @@ region. Keep the same identity and workspace/lakehouse path; byte-check any
 existing file before resuming. Do not recreate resources or change network or
 access policies. An authorization error is not a reason to try another target.
 
-## 3. Generate and deploy empty shells
+**Lakehouse/files checkpoint:** schema-enabled `lh_bootcamp`, five
+byte-identical initial files and the empty changes folder. No tables,
+notebooks or pipeline yet. Return to the Bronze prompt; do not continue
+automatically into step 3.
 
-The local [artifact builder](prepare-artifacts.py) uses Python's standard
-library. It writes JSON/Jupyter files under ignored `out/`; it does not
-authenticate, discover resources, deploy items or run jobs.
+## 3. Create only the current lab notebook
 
-From PowerShell in the repository root:
+The supplied builder is offline: it writes only local JSON/Jupyter files under
+ignored `out/`; it does not authenticate, provision resources or run jobs.
+
+In PowerShell, assign the **discovered** IDs to `$workspaceId` and
+`$lakehouseId`, then generate the current lab's shell:
 
 ```powershell
-$workspaceId = Read-Host "Discovered and confirmed workspace ID"
-$lakehouseId = Read-Host "Discovered and confirmed lh_bootcamp ID"
-python labs\bootcamp\prepare-artifacts.py shells --workspace-id $workspaceId --lakehouse-id $lakehouseId --output out\bootcamp-shells
+$stage = "bronze"
+python labs\bootcamp\prepare-artifacts.py shells --stage $stage --workspace-id $workspaceId --lakehouse-id $lakehouseId --output "out\bootcamp-$stage"
 ```
 
-The output folder must be new or empty. Each `.ipynb` contains a markdown
-description, only its applicable [fixed validator](validate-lakehouse.py) sections, a
-fixed baseline cell (Bronze, Silver and Gold), a fail-fast `%%sql` placeholder
-cell (`SELECT raise_error(...)`) and the fixed stage check. No transformation
-code is supplied. The fixed validator, baseline and check cells are the only
-Python; the Spark SQL you generate later replaces the placeholder.
+Use `bronze` only in Lab 1, `silver` only in Lab 2, `gold` only in Lab 3 and
+`mlv` only in Lab 4. Do not loop over stages. `--stage` is required.
+The output folder must be new or empty. The one `.ipynb` contains a markdown
+description, only that layer's fixed validator sections, a fixed baseline
+cell (Bronze, Silver and Gold), a fail-fast `%%sql` placeholder cell
+(`SELECT raise_error(...)`) and the fixed stage check, with no transformation
+code. The fixed validator, baseline and check cells are the only Python;
+Spark SQL generated later
+replaces the placeholder. Shared read-only helpers are selected where needed;
+other stages' checks and constants are not embedded.
 
-Within the approved setup write set, create exactly `nb_bootcamp_bronze`,
-`nb_bootcamp_silver`, `nb_bootcamp_gold` and `nb_bootcamp_mlv` from the four
-`out\bootcamp-shells` request definitions. Use Notebook item creation with
+After the participant approves the current notebook's plan, code and write
+set, replace only its implementation placeholder with the approved SQL.
+Keep the description and all fixed cells unchanged. Rebuild its request
+payload from that approved notebook. Create only the current
+`nb_bootcamp_<stage>` from its request definition. Use Notebook item creation with
 `definition.format` set to `ipynb`; the request's `definition` object is the
 definition, not the whole request body. Capture actual IDs, wait for completion
-and read back each definition to verify the default lakehouse, description,
-unchanged stage-specific validator, baseline cell, fail-fast placeholder and
+and read back its definition to verify the default lakehouse, description,
+unchanged stage-specific validator, baseline cell (except MLV), approved SQL and
 final fixed check.
 Review every cell: Bronze must contain no Silver/Gold references, Silver no
-Gold references, and Gold no Bronze reads or Silver validators. Do not run the shells.
+Gold references, and Gold no Bronze reads or Silver validators.
+Give its portal link and stop; creating a notebook does not run it.
 
-Alternatively, import the four `.ipynb` files using Fabric's notebook import
-and inspect their bindings. Do not create a second set of notebooks.
-
-Save `out\bootcamp-notebook-ids.json` locally with exactly these four keys,
-each mapped to the corresponding **discovered** notebook ID:
-
-```json
-{
-  "bronze": "<discovered Bronze notebook ID>",
-  "silver": "<discovered Silver notebook ID>",
-  "gold": "<discovered Gold notebook ID>",
-  "mlv": "<discovered MLV notebook ID>"
-}
-```
-
-Replace every placeholder before proceeding; each stage needs a distinct ID.
+Alternatively import only this lab's approved `.ipynb` in Fabric and inspect
+its binding. Do not create a second copy or any later notebook.
+Accumulate discovered IDs locally after each lab. In Lab 4, before pipeline
+creation, `out\bootcamp-notebook-ids.json` must map exactly `bronze`, `silver`,
+`gold`, `mlv` to the corresponding already-validated notebook ID strings.
 
 ## 4. Wire the serial pipeline
+
+**Lab 4 only.** All four notebooks must exist and have participant-verified
+portal PASS output. Show the wiring and obtain separate pipeline creation
+approval. Do not create or run the pipeline during setup or Labs 1-3.
+
+Run:
 
 ```powershell
 python labs\bootcamp\prepare-artifacts.py pipeline --workspace-id $workspaceId --notebook-ids out\bootcamp-notebook-ids.json --output out\bootcamp-pipeline
 ```
 
 Ask Copilot to create `pl_bootcamp_build` from
-`out\bootcamp-pipeline\pl_bootcamp_build.request.json` as a DataPipeline item
-with the supplied definition. Do not schedule or run it.
+`out\bootcamp-pipeline\pl_bootcamp_build.request.json` using Fabric item creation
+with type `DataPipeline` and the supplied definition. Do not schedule or run it.
+Inspect all notebook activities in the pipeline editor: correct workspace,
+correct notebook, success-only dependencies, zero retries, no parallel branches.
+The generated activity timeout is 15 minutes; the session's 45-minute hard stop
+still applies. No tokens or personal IDs belong in commits.
 
-Inspect its activities in Fabric: the correct workspace/notebook IDs,
-Bronze -> Silver -> Gold -> MLV, success-only dependencies, zero retries,
-no parallel branches. A generated 15-minute activity timeout does not replace
-the overall 45-minute live-build limit.
+**Pipeline creation checkpoint:** four previously validated notebooks and
+one unscheduled serial pipeline. Open its portal link and inspect the
+bindings and dependencies. Stop. Creation does not authorize file upload or
+execution; return to Lab 4's separate change-batch prompt.
 
-**Setup checkpoint:** one schema-enabled `lh_bootcamp`, five byte-identical
-landed CSVs, four correctly bound empty shells with fixed checks, and one
-unscheduled serial pipeline. Save actual item IDs and completion evidence
-locally. No data tables or transformations have run; no warm session is required.
+## 5. Approve one run and validate in the portal
 
-## 5. Generate, approve and execute
-
-Generate and approve one notebook at a time using the per-layer prompts in
-Labs 1-4; Copilot stops at each decision moment. Replace only its
-implementation placeholder with the approved `%%sql` cells, after the fixed
-validator and baseline (where present) and before the final check. MLV has
-no baseline cell. Preserve the description and all fixed cells.
-Save the notebook before submitting that individual notebook, or
-run its cells manually. Keep actual job IDs and check output. Never execute
-the full pipeline while later shells are unimplemented.
+Creating/saving the notebook requires notebook approval. After the participant
+inspects its binding and cells in Fabric, the separate run prompt waits for
+`run`. Submit only that notebook, or use agreed manual **Run all** if submission
+is unsupported and no job was accepted; never both. Keep actual job IDs and check
+output. In **Fabric > Monitor > notebook run > run snapshot > final check cell**,
+the participant checks actual PASS output and row counts. For manual runs,
+use the notebook's own output. Link the next lab and stop: no next-layer
+code generation, notebook creation or execution until its prompt is supplied.
 
 Run `pl_bootcamp_build` only once all four notebooks are implemented and
 checked: Lab 4 uses one pipeline run to carry the change batch through every
-layer. A failed stage blocks downstream stages. Stop any previous writer and
-confirm it has ended before switching execution paths.
+layer. A failed stage blocks downstream stages. Cancel/stop and confirm a job
+has ended before switching execution paths.
 
 Every stage declares its own session variables and temporary views and reads
 persisted Delta state and watermarks; no session state carries between
 notebooks. The fixed checks find the expected state from the landed files: the
 initial load until `Files/bootcamp/changes/customer_changes.csv` exists, then
-the changed state. You run each Bronze, Silver and Gold notebook once in
-Labs 1-3: the fixed baseline cell records whether its layer is already
-current, and when it is (for example on an optional second **Run all** in the
-warm session), the final check requires an identical snapshot after your
-generated cells rerun, which proves they commit nothing. On failure, repair
-the generated code and rerun that notebook; never reset tables or watermarks
-to make a check pass. Writes follow the stable-key patterns in the write-pattern
+the changed state. Each Bronze/Silver/Gold notebook is run once in Labs 1–3:
+the fixed baseline cell records whether its layer is already current, and when
+it is (for example on an optional second **Run all** in the warm session), the
+final check requires an identical snapshot after the generated cells rerun,
+which proves they commit nothing. On failure, repair the
+generated code with patch approval, then obtain separate run approval; never reset tables or watermarks to
+make a check pass. Writes follow the stable-key patterns in the write-pattern
 table of [spec section 3](../../specs/bootcamp-lakehouse.spec.md); a schema
 mismatch stops the run, and schema evolution stays off.
 
-For an approved update to an existing notebook, pass only the emitted
-`definition` object to `updateDefinition`, not the complete create request.
-Keep existing item IDs so pipeline wiring remains valid.
-
-References: [Notebook creation](https://learn.microsoft.com/en-us/rest/api/fabric/notebook/items/create-notebook),
-[pipeline definitions](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-rest-api-capabilities),
-[notebook activity](https://learn.microsoft.com/en-us/fabric/data-factory/notebook-activity).
-
-**Next:** continue [Lab 1](01-bronze.md) with newly generated Bronze code
-and separate code approval.
+Definition references:
+[Notebook format](https://learn.microsoft.com/en-us/rest/api/fabric/notebook/items/create-notebook),
+[Pipeline definitions](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-rest-api-capabilities),
+[Notebook activity](https://learn.microsoft.com/en-us/fabric/data-factory/notebook-activity).
+Rehearse this per-lab approval flow with a person before relying on the
+time box. Local JSON validation alone is not service/runtime evidence.
