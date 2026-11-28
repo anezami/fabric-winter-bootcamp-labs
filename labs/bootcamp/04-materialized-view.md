@@ -56,7 +56,7 @@ Creation does not run it and does not create the pipeline.
 Goal: run only nb_bootcamp_mlv once.
 Confirm Gold portal PASS, its binding and no active job.
 Stop for my run approval.
-On run, execute this notebook and monitor it; validate actual fixed output.
+On run, execute and monitor this notebook; validate its terminal job status.
 Preserve other resources. Give the Fabric run link.
 Then stop for my portal check; do not create or run the pipeline.
 ```
@@ -102,7 +102,7 @@ Confirm all four portal checks passed, pipeline wiring is correct,
 no job is running and Files/bootcamp/changes/ is empty.
 Stop for my go/no-go.
 On go, upload data/bootcamp/changes/customer_changes.csv there, verify bytes,
-and run this pipeline once. Validate each child's actual status and fixed output.
+and run this pipeline once. Validate every child's terminal job status.
 Preserve notebooks and wiring. Give portal run links and stop.
 ```
 
@@ -125,11 +125,15 @@ finish, use the saved fixed-check output and the table above. Do not start a
 new Spark session just to run extra queries.
 
 **Read-only story inspection:** after jobs finish, with no other workload
-and time remaining, use the lakehouse **SQL analytics endpoint** if these
-Gold objects are visible there. If synchronization is pending, retain the
-fixed-check evidence and inspect later; do not rebuild anything. These are
-inspection queries, not implementation cells to add to the four notebooks.
-They do not replace the fixed checks.
+and time remaining, open the lakehouse **SQL analytics endpoint** and first
+select **Refresh** in its Explorer toolbar. Right after the pipeline it can
+still show the old state without an error: Chloe in Utrecht, zero
+watermarks and missing views. Refresh syncs metadata only; it rebuilds
+nothing. If Copilot runs these queries for you, it refreshes the endpoint
+metadata first. If objects are still missing, retain the fixed-check
+evidence and inspect later; do not rebuild anything. These are inspection
+queries, not implementation cells to add to the four notebooks. They do not
+replace the fixed checks.
 
 **Who is Chloe now?**
 

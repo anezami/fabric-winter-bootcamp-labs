@@ -81,7 +81,7 @@ notebooks must still be absent. Then paste:
 Goal: run only nb_bootcamp_bronze once.
 Confirm its binding, reviewed cells and no active job.
 Stop for my run approval.
-On run, execute this notebook and monitor it; validate actual fixed output.
+On run, execute and monitor this notebook; validate its terminal job status.
 Preserve all other resources. Give the Fabric run link.
 Then stop and direct me to Lab 2; do not start it or create its notebook.
 ```
@@ -94,7 +94,9 @@ Keep the job ID and wait. Do not start another workload.
 
 Open **Fabric > Monitor > your notebook run > run snapshot > final check
 cell** (or the same notebook's output after manual Run all). A green job
-status or Copilot's summary alone is not enough. The fixed cells already call:
+status or Copilot's summary alone is not enough: Copilot reports the job
+status and run link, but Fabric's job API does not return cell output, so
+reading the PASS lines is your step. The fixed cells already call:
 
 ```python
 bootcamp_begin(spark, "bronze")

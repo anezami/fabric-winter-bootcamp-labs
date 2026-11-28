@@ -73,7 +73,7 @@ temporary views do not survive between notebooks.
 Goal: run only nb_bootcamp_silver once.
 Confirm Bronze portal PASS, this notebook's binding and no active job.
 Stop for my run approval.
-On run, execute this notebook and monitor it; validate actual fixed output.
+On run, execute and monitor this notebook; validate its terminal job status.
 Preserve other resources. Give the Fabric run link.
 Then stop and direct me to Lab 3; do not start it or create its notebook.
 ```

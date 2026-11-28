@@ -156,8 +156,10 @@ approval; inspect only saved definitions and existing output
 while it runs, and query changed data after completion.
 Final story queries use the SQL analytics endpoint only after its objects
 are visible and time permits; do not add them to the layer implementations
-or start extra Spark for inspection. Keep actual fixed-check evidence if
-endpoint synchronization is pending; do not rebuild tables or views.
+or start extra Spark for inspection. Select **Refresh** in the endpoint's
+Explorer first: right after the pipeline it can return the pre-batch state
+without an error. Refresh syncs metadata only. Keep actual fixed-check
+evidence if objects are still missing; do not rebuild tables or views.
 
 ### Prompts and major-step approvals
 
@@ -200,7 +202,9 @@ In Fabric: workspace -> notebook -> verify default `lh_bootcamp` and cells.
 For submitted jobs: **Monitor -> the notebook run -> run snapshot -> final
 fixed-check cell**. For manual runs, read the output of that same notebook.
 Inspect the PASS lines and `rows validated` counts, not just a green job
-status or a chat summary. After a PASS, Copilot links the next lab and stops.
+status or a chat summary. Copilot validates and reports the terminal job
+status and run link: the job API returns no cell output, and the fixed checks
+fail the job on any mismatch. After a PASS, Copilot links the next lab and stops.
 The participant checks the portal before pasting its prompt; no extra
 acceptance message or automatic downstream action is required.
 
