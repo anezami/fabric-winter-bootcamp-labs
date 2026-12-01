@@ -47,14 +47,12 @@ is empty. No tables, notebooks or pipeline should exist yet.
 ### 2. Create only the Bronze notebook
 
 ```text
-Use spark-cli.
-Goal: create only nb_bootcamp_bronze for lh_bootcamp; do not run it.
-Read spec sections 1, 3 and 4 and Files/bootcamp/initial/.
-Generate NEW Spark SQL %%sql cells to create only bronze tables;
-validate with fixed checks on run.
-Use scripts/prepare-artifacts.py shells --stage bronze.
-Preserve files and fixed checks; create no downstream notebooks or pipeline.
-Show plan, cells and write set. Stop for my notebook approval.
+Use spark-cli. Create only nb_bootcamp_bronze for lh_bootcamp; do not run it.
+Read spec sections 1, 3 and 4 and the repository CSV headers.
+Use scripts/prepare-artifacts.py shells --stage bronze. Generate new Bronze
+%%sql cells; declare each changes-folder column STRING in CSV header order.
+Preserve files and fixed checks. No downstream notebooks or pipeline.
+Show the plan, cells and write set. Stop for notebook approval.
 After approval save this notebook, give its portal link and stop.
 ```
 
@@ -62,7 +60,10 @@ After approval save this notebook, give its portal link and stop.
 `_source_file`, `_batch_id`; CDF enabled at table creation; stable-key MERGE
 with its source inline in `USING (...)`, never a temporary view. No
 `mergeSchema` or schema auto-merge, no extra cleansing, and no Silver/Gold
-references anywhere in the notebook. Generated cells start with `%%sql`
+references anywhere in the notebook. For the empty `Files/bootcamp/changes/`
+folder, the `USING csv` view must declare each column with its type (for
+example, `operation STRING`), in [change CSV header order](../data/bootcamp/changes/customer_changes.csv).
+A list of names alone fails at `USING`. Generated cells start with `%%sql`
 and `-- Stage: bronze - ...`. Reply `approve` to create/save it, **not run it**.
 
 ### 3. Inspect, then run Bronze

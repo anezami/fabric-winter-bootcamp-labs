@@ -36,9 +36,13 @@ Columns:
 
 ## Stages
 
-1. Create schema `bronze` if needed, and declare the run's batch ID.
+1. After the fixed baseline, create schema `bronze` if needed and declare
+   the run's batch ID.
 2. Create temporary CSV views over the five initial files (with header row,
-   all columns strings) and over the `changes/` folder (explicit columns).
+   all columns strings). For `changes/`, declare all seven columns as
+   `STRING` in [CSV header order](../../data/bootcamp/changes/customer_changes.csv)
+   before `USING csv`. This lets the view read the empty folder without
+   trying to infer its schema.
 3. Create the five raw tables, once, with audit columns and CDF.
 4. Create `customer_changes_source` empty, then insert only new events.
    Challenge 01 inserts 0 rows.
