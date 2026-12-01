@@ -24,12 +24,11 @@ keys but depends on batch order and a single writer.
 1. After the fixed baseline, create the `silver` and `lab_ops` schemas and
    `lab_ops.cdf_watermarks` if absent. Own only the five source/target pairs
    above. Create each target as Delta with CDF enabled on first use.
-   The approved Silver SQL quotes the watermark schema and table separately:
-   `` `lab_ops`.`cdf_watermarks` ``. The previous run reported a multipart-name
-   decoding error for `lab_ops` in the products cell; only a new run can
-   establish whether quoting resolves it.
-2. Read each pair from its saved version + 1 (zero for a new target) through
-   the latest Bronze change version. Show the bounds. Ignore `update_preimage`
+2. Set the lower bound with a direct aggregate on `lab_ops.cdf_watermarks`
+   filtered by both names. Zero matching rows gives 0 **only for bootstrap**;
+   one non-null, non-negative version gives that version + 1; anything else
+   is an error. Do not resolve the table through a temporary view. Set the
+   upper bound separately from the Bronze feed. Show the bounds. Ignore `update_preimage`
    and rank the remaining events by commit version within the stable key.
 3. MERGE the four typed tables: delete on a delete, update only differences,
    insert missing rows. Cast prices to DECIMAL(18,2), discount to DECIMAL(6,4),

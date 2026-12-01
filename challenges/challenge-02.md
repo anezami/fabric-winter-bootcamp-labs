@@ -48,6 +48,12 @@ Review the proposed code and write set:
 - It reads only Bronze through `table_changes()` from each watermark + 1,
   writes only `silver` and its five `lab_ops.cdf_watermarks` rows, and
   advances each watermark only after its target write.
+- In each target cell, read the matching `(source_table, target_table)` row
+  **directly from `lab_ops.cdf_watermarks`** into a session variable, then
+  read the Bronze upper bound in a separate statement. Do not put the
+  watermark table behind a temporary view: that view can be created
+  successfully but fail with `Failed to decode multipart name` when read.
+  Quoting the schema name alone does not remove that dependency.
 - Every MERGE source is inline in `USING (...)`.
 - Every MERGE uses the table's stable key from the write-pattern table in
   spec section 3, so a rerun with no new changes commits nothing, and there is

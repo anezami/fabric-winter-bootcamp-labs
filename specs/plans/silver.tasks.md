@@ -10,3 +10,10 @@ The quoted version failed on 2026-12-01 after 36 seconds. Fabric reported
 `System_Cancelled_Session_Statements_Failed`; the specific statement was not
 confirmed. No Silver PASS, row counts or consumed version ranges were verified.
 The run receipt and terminal status are under `out/silver-shell-creation/`.
+
+**Correction pending:** Spark history shows the quoted watermark DDL and
+bookmark view creation completed. No product write was recorded. OneLake
+contained no Silver target tables, and the watermark table had no data files.
+The revised cells read bookmarks directly, without the view. Review those
+cells before saving the replacement notebook in place; inspect it in Fabric
+before approving a new run. Step 5 stays open until the fixed checks pass.
