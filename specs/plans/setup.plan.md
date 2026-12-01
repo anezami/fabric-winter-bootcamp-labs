@@ -5,9 +5,9 @@ Sources: spec section 1 and `labs/bootcamp/setup.md` steps 1-4.
 ## Confirm the target (read-only)
 
 Confirm the signed-in identity and its access to the assigned empty
-workspace. Check that the assigned F2 is active and dedicated to that
-workspace. Show the participant the target and proposed `lh_bootcamp` before
-Decision 1. Keep actual IDs and preflight evidence in ignored `out/` files.
+workspace. Check that its assigned Fabric capacity is active; sharing is fine.
+Show the participant the target and proposed `lh_bootcamp` before Decision 1.
+Keep actual IDs and preflight evidence in ignored `out/` files.
 
 ## Engine
 
@@ -50,7 +50,7 @@ Excluded:
 ## Steps
 
 1. Immediately before W1, recheck the approved identity, the empty workspace
-   and its dedicated active F2. Stop if the target doesn't meet these conditions.
+   and its active Fabric capacity assignment. Stop if any check fails.
 2. W1, then verify schema support.
 3. W2 and W3, then verify every byte.
 4. Build the shells, then W4. Read each notebook back and save

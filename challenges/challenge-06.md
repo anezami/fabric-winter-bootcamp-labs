@@ -25,7 +25,7 @@ read-only; only the approved semantic-model item may be created.
 
 Check Power BI authoring licensing for your workspace (normally Pro/PPU),
 workspace access, Direct Lake availability and the model-authoring endpoint.
-An F2 capacity or GitHub Copilot subscription does not grant Power BI
+A Fabric capacity or GitHub Copilot subscription does not grant Power BI
 authoring rights. If blocked, retain the design and mark creation incomplete;
 do not change capacity, permissions or workspaces.
 

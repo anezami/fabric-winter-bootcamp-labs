@@ -29,8 +29,8 @@ current profile is Amsterdam / Premium; O1003 still points to Utrecht / Plus.
 
 Complete [Challenge 00: Get ready](challenges/challenge-00.md) before the
 session: tools, clone, sign-in, access, **where to type** and a glossary.
-Start with an assigned **empty workspace on a dedicated active F2**. Create
-nothing and do not warm Spark.
+Start with an assigned **empty workspace on an active Fabric capacity**.
+The capacity can be shared. Create nothing and do not warm Spark.
 
 Open [Challenge 01](challenges/challenge-01.md) beside Copilot at the repo
 root. Paste its setup prompt with your workspace name. Approve
@@ -49,7 +49,7 @@ not a PASS; wait for your own actual output before continuing.
 
 | Minutes | Challenge | Build | Success criteria |
 |---|---|---|---|
-| Before | [Challenge 00: Get ready (pre-work)](challenges/challenge-00.md) **<- Start here** | Check tools, sign-in and access; create nothing | Tools work; empty assigned workspace on an active F2 confirmed. |
+| Before | [Challenge 00: Get ready (pre-work)](challenges/challenge-00.md) **<- Start here** | Check tools, sign-in and access; create nothing | Tools work; empty assigned workspace on an active Fabric capacity confirmed. |
 | 0-15 | Introduction | Follow Chloe's order | Explain why history matters. |
 | 15–28 | [Challenge 01: Setup + Bronze](challenges/challenge-01.md) | Preserve the source and original customer row | Setup verified; Bronze PASS, audit intact; counts 6/4/2/7/9. |
 | 28–35 | [Challenge 02: Silver + SCD2](challenges/challenge-02.md) | Build history handling; load six initial versions | Silver PASS; unique keys, CDF and five watermarks. |

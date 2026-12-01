@@ -17,14 +17,14 @@ This challenge starts from the
 [Challenge 01 setup checkpoint](../labs/bootcamp/setup.md#4-wire-the-serial-pipeline):
 staged CSVs and empty notebook implementations, with no built tables.
 Do not overwrite your completed live build. For a separate replay, ask the
-instructor to assign a fresh empty workspace with its dedicated active capacity.
+instructor to assign a fresh empty workspace on an active Fabric capacity.
 Confirm the new target, then run only the
 [Challenge 01 setup prompt](challenge-01.md#1-set-up-the-lakehouse); skip the
 Bronze prompt.
 Do not reset resources, create workspaces or change capacity yourself.
 
 Confirm identity, assigned workspace, isolated schema-enabled `lh_bootcamp`,
-active F2 capacity, five staged initial CSVs, four bound shells and their
+active Fabric capacity, five staged initial CSVs, four bound shells and their
 serial pipeline. Do not overlap an Osmos task with other notebook/pipeline writers.
 
 Use the public `project-osmos` skill from
@@ -86,11 +86,11 @@ duplicates.
 **Capacity and cost.** Osmos consumes LLM tokens as well as Spark compute, so
 start with this one bounded task in one workspace and run it alone. Measure
 both: the Microsoft Fabric Capacity Metrics app for Spark and the Project
-Osmos consumption page for the agent. A separate workspace on a shared
-capacity gives no compute isolation, while a separately assigned capacity
-does; that is why each participant has a dedicated F2. If a capacity is
-shared, ask your instructor about on-demand (autoscale) billing for Spark. Its
-capacity-unit limit bounds Spark compute, not LLM tokens.
+Osmos consumption page for the agent. A fresh workspace keeps the replay
+separate from the live build, but other workspaces on the same capacity can
+still compete for compute. If needed, ask your instructor about on-demand
+(autoscale) billing for Spark. Its capacity-unit limit bounds Spark compute,
+not LLM tokens.
 
 ### 3. Check the result
 

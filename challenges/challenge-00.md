@@ -8,7 +8,7 @@
 ## Goal
 
 Prepare tools and access before the session. Begin the live build with an
-**empty workspace** and a dedicated active F2 capacity already assigned.
+**empty workspace** assigned to an active Fabric capacity. Shared capacity is fine.
 Challenge 01 creates the lakehouse, stages the five initial CSVs and provisions
 shells/pipeline; setup and cold Spark startup count inside the 45-minute build.
 
@@ -55,9 +55,9 @@ You need:
 
 - Git, Python 3.10+ and Azure CLI.
 - GitHub Copilot CLI with an active Copilot account.
-- Your assigned empty Fabric workspace, permission to create the lakehouse,
-  notebooks and pipeline, and its dedicated active F2 capacity with
-  Materialized Lake View support.
+- Your assigned empty workspace on an active Fabric capacity, a runtime that
+  supports materialized lake views, and permission to create the lakehouse,
+  notebooks and pipeline.
 - The public [Skills for Fabric](https://github.com/microsoft/skills-for-fabric)
   bundle, including `spark-cli`.
 
@@ -101,11 +101,11 @@ Do not create or change anything, upload files or start Spark.
 Report blockers and stop.
 ```
 
-Ask the instructor to confirm that the capacity is dedicated to your workspace
-and that the runtime supports MLVs. Do not test access by creating items. Your
-Fabric permissions are the authorization boundary: never paste credentials or
-tokens into a prompt. Because the F2 is dedicated to your workspace, nobody
-else's jobs compete with yours; run one workload at a time yourself.
+Ask the instructor to confirm that the runtime supports MLVs. Do not test
+access by creating items. Your Fabric permissions are the authorization
+boundary: never paste credentials or tokens into a prompt.
+Run one bootcamp workload at a time in your workspace. On shared capacity,
+other workloads can increase wait times; that does not block pre-work.
 
 Check that the workspace is empty and the local [CSV files](../data/bootcamp/)
 (five initial files and one change file) are present. If the workspace
@@ -142,8 +142,7 @@ Amsterdam / Premium.
 ## Success criteria
 
 * GitHub Copilot, `spark-cli`, Python and Azure CLI are available; sign-in works.
-* Correct identity and assigned **empty workspace**, with its dedicated F2
-  capacity already assigned and Active.
+* Correct identity and assigned **empty workspace** on an active Fabric capacity.
 * The five initial CSVs and the change CSV exist locally under
   `data/bootcamp/`; no upload is required yet.
 * No lakehouse, notebooks, pipeline, data tables or Spark session exist yet.

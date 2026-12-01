@@ -2,8 +2,8 @@
 
 The [Challenge 01 setup prompt](../../challenges/challenge-01.md#1-set-up-the-lakehouse)
 performs this procedure after setup approval (decision 1). Start from the
-assigned empty workspace; its dedicated F2 capacity is already assigned and
-Active. Do not perform these writes during pre-work.
+assigned empty workspace on an active Fabric capacity. Shared capacity is
+valid. Do not perform these writes during pre-work.
 Setup and cold Spark startup count inside Challenge 01's 13-minute slot.
 
 **Reference for Copilot and troubleshooting, not another exercise.** In the

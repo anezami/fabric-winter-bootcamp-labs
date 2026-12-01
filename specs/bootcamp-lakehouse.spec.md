@@ -3,7 +3,7 @@
 | Field | Contract |
 |---|---|
 | Goal | Explain daily Zava sales by date, store and channel while retaining customer history |
-| Target | An assigned empty workspace with its dedicated active F2 capacity; create schema-enabled `lh_bootcamp` in Challenge 01 |
+| Target | An assigned empty workspace on an active Fabric capacity (shared is fine); create schema-enabled `lh_bootcamp` in Challenge 01 |
 | Engine | Four layer notebooks (Bronze, Silver, Gold, MLV) written as native Spark SQL (`%%sql`) cells and chained by Change Data Feed, and one serial Data Pipeline |
 | Inputs | Five immutable initial CSVs (Challenge 01) and one customer change CSV (Challenge 04) under `Files/bootcamp/` |
 | Acceptance | Unchanged [fixed validator](../labs/bootcamp/validate-lakehouse.py) plus execution, CDF and MLV evidence |
@@ -65,8 +65,8 @@ expected check before approving. Restarting a conversation requires confirming
 existing resources and job state, not rerunning setup.
 
 Pre-work is tools, repository clone, sign-in and read-only access checks only.
-Each participant receives an empty workspace with a dedicated capacity already
-assigned and Active. No lakehouse, staged CSVs, notebooks, pipeline or warm
+Each participant receives an empty workspace already assigned to an active
+Fabric capacity. No lakehouse, staged CSVs, notebooks, pipeline or warm
 Spark session are required in advance.
 
 The Challenge 01 setup prompt confirms identity, workspace and capacity, shows the
@@ -258,7 +258,7 @@ algorithm for multiple business events between watermarks.
   five initial CSVs, create the empty `Files/bootcamp/changes/` folder and
   provision the four named shells and their serial
   pipeline. Challenge 04 may upload the change CSV. The organizer supplies the
-  empty workspace and its dedicated active capacity.
+  empty workspace already assigned to an active Fabric capacity.
 - Create only the tables and views specified below in `bronze`, `silver`,
   `gold` and `lab_ops`. Keep OneLake files read-only after staging.
 - Layer separation: the Bronze notebook writes only `bronze`; the Silver
@@ -322,14 +322,13 @@ before and after a rerun.
 
 ### Capacity and cost
 
-- Each participant's Spark work runs on their own dedicated F2, so other
-  participants cannot throttle it. A separate workspace on a shared capacity
-  gives no compute isolation; a separately assigned capacity does.
+- The capacity can serve multiple participant workspaces. Sharing is not a
+  setup blocker, but other workloads can affect queue times and throttling.
 - The Copilot-generated notebooks use Spark compute only. The optional Project
   Osmos replay also consumes LLM tokens, so start it bounded (one task, one
   workspace) and measure both: the Microsoft Fabric Capacity Metrics app for
   Spark, and the Project Osmos consumption page for the agent.
-- Run one workload at a time and stagger any parallel work. On a shared
+- Run one bootcamp workload at a time per workspace. On a shared
   capacity, consider on-demand (autoscale) billing for Spark; its capacity-unit
   limit bounds Spark compute, not LLM tokens.
 
@@ -573,7 +572,7 @@ instead of recreating the views.
 
 | Checkpoint | Required evidence |
 |---|---|
-| Pre-work | Tools and sign-in ready; assigned empty workspace with dedicated active capacity; five initial CSVs and one change CSV available locally |
+| Pre-work | Tools and sign-in ready; assigned empty workspace on an active Fabric capacity; five initial CSVs and one change CSV available locally |
 | Challenge 01 setup | Approved schema-enabled lakehouse, five exact uploads, the empty `changes/` folder, four bound shells with fixed checks and an unscheduled serial pipeline; actual IDs and completion evidence |
 | Bronze | Fixed `bronze` initial-load PASS and built-by-this-run PASS; source values, string types and audit lineage intact; CDF on every Bronze table |
 | Silver | Fixed `silver` initial-load PASS and built-by-this-run PASS; typed values exact; six initial history versions; CDF on every Silver table; five current Bronze-to-Silver watermarks |

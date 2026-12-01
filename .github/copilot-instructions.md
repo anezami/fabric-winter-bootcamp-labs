@@ -28,8 +28,8 @@ the change file and run the pipeline only after Challenge 04's `go`.
 
 ## Fabric boundaries
 
-- Start from the participant's assigned empty workspace with its dedicated
-  active F2 capacity already assigned. Pre-work is tools, clone, sign-in and
+- Start from the participant's assigned empty workspace on an active Fabric
+  capacity. A shared capacity is valid. Pre-work is tools, clone, sign-in and
   read-only access checks, not lakehouse/files/notebook/pipeline creation or
   Spark warm-up.
 - Confirm `az account show`, the assigned workspace/capacity and proposed
@@ -46,8 +46,8 @@ the change file and run the pipeline only after Challenge 04's `go`.
   named in the spec.
 - Keep OneLake CSVs immutable. Raw Bronze tables initialize once and
   preserve source values as strings plus audit columns.
-- Run one workload at a time on F2. Check for an existing job before
-  submission; monitor accepted jobs rather than submitting duplicates.
+- Run one bootcamp workload at a time in the assigned workspace. Check for
+  an existing job before submission; monitor it rather than submitting a duplicate.
   Notebook jobs have independent contexts: session variables and temporary
   views do not survive between notebooks.
 - Stop sessions you started when finished. Do not reset a lakehouse or drop

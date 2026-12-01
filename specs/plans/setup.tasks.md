@@ -1,6 +1,6 @@
 # Setup tasks (Challenge 01)
 
-- [ ] 1. Confirm identity, access, empty workspace and dedicated active F2 (read-only).
+- [ ] 1. Confirm identity, access, empty workspace and active Fabric capacity assignment (read-only).
 - [ ] 2. Decision 1: participant approves the setup write set.
 - [ ] 3. Recheck the target immediately before the first write.
 - [ ] 4. Create schema-enabled `lh_bootcamp`; verify `defaultSchema`.
