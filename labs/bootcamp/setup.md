@@ -1,12 +1,13 @@
-# Lab 1 setup: empty workspace to bound shells
+# Challenge 01 setup: empty workspace to bound shells
 
-The [Lab 1 setup prompt](01-bronze.md) performs this procedure after setup
-approval (decision 1). Start from the assigned empty workspace; its dedicated F2 capacity
-is already assigned and Active. Do not perform these writes during pre-work.
-Setup and cold Spark startup count inside Lab 1's 13-minute slot.
+The [Challenge 01 setup prompt](../../challenges/challenge-01.md#1-set-up-the-lakehouse)
+performs this procedure after setup approval (decision 1). Start from the
+assigned empty workspace; its dedicated F2 capacity is already assigned and
+Active. Do not perform these writes during pre-work.
+Setup and cold Spark startup count inside Challenge 01's 13-minute slot.
 
 **Reference for Copilot and troubleshooting, not another exercise.** In the
-normal path you paste the Lab 1 setup prompt and approve its exact scope;
+normal path you paste the Challenge 01 setup prompt and approve its exact scope;
 Copilot performs steps 2-4 and reports the checkpoint. Do not run these
 commands yourself while it is doing the same work. Use a manual fallback
 only after agreeing which path is in use and confirming no job is running.
@@ -58,7 +59,8 @@ On retry, skip identical uploads; stop on a mismatch. Files are immutable
 after landing. Also create the empty folder `lh_bootcamp/Files/bootcamp/changes/`
 (a OneLake directory create): the Bronze Spark SQL reads that folder, and a
 missing path fails with `PATH_NOT_FOUND`. Do not upload
-`data/bootcamp/changes/customer_changes.csv` yet: Lab 4 lands it as new data.
+`data/bootcamp/changes/customer_changes.csv` yet: Challenge 04 lands it as
+new data.
 
 On a connection timeout, retain the lakehouse ID and check reachability using
 the skill's documented regional OneLake endpoint for the verified capacity
@@ -138,7 +140,7 @@ locally. No data tables or transformations have run; no warm session is required
 ## 5. Generate, approve and execute
 
 Generate and approve one notebook at a time using the per-layer prompts in
-Labs 1-4; Copilot stops at each decision moment. Replace only its
+Challenges 01-04; Copilot stops at each decision moment. Replace only its
 implementation placeholder with the approved `%%sql` cells, after the fixed
 validator and baseline (where present) and before the final check. MLV has
 no baseline cell. Preserve the description and all fixed cells.
@@ -147,16 +149,16 @@ run its cells manually. Keep actual job IDs and check output. Never execute
 the full pipeline while later shells are unimplemented.
 
 Run `pl_bootcamp_build` only once all four notebooks are implemented and
-checked: Lab 4 uses one pipeline run to carry the change batch through every
-layer. A failed stage blocks downstream stages. Stop any previous writer and
-confirm it has ended before switching execution paths.
+checked: Challenge 04 uses one pipeline run to carry the change batch through
+every layer. A failed stage blocks downstream stages. Stop any previous writer
+and confirm it has ended before switching execution paths.
 
 Every stage declares its own session variables and temporary views and reads
 persisted Delta state and watermarks; no session state carries between
 notebooks. The fixed checks find the expected state from the landed files: the
 initial load until `Files/bootcamp/changes/customer_changes.csv` exists, then
 the changed state. You run each Bronze, Silver and Gold notebook once in
-Labs 1-3: the fixed baseline cell records whether its layer is already
+Challenges 01-03: the fixed baseline cell records whether its layer is already
 current, and when it is (for example on an optional second **Run all** in the
 warm session), the final check requires an identical snapshot after your
 generated cells rerun, which proves they commit nothing. On failure, repair
@@ -173,5 +175,6 @@ References: [Notebook creation](https://learn.microsoft.com/en-us/rest/api/fabri
 [pipeline definitions](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-rest-api-capabilities),
 [notebook activity](https://learn.microsoft.com/en-us/fabric/data-factory/notebook-activity).
 
-**Next:** continue [Lab 1](01-bronze.md) with newly generated Bronze code
-and separate code approval.
+**Next:** continue
+[Challenge 01](../../challenges/challenge-01.md#2-generate-and-run-bronze)
+with newly generated Bronze code and separate code approval.

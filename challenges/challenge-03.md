@@ -1,6 +1,10 @@
-# Lab 3: Gold from the Silver change feed
+# Challenge 03: Gold from the Silver change feed
 
-**8 minutes · session minutes 35–43.** Prerequisite: Lab 2 passes.
+**[Home](../README.md)** - [Previous Challenge](challenge-02.md) - [Next Challenge](challenge-04.md)
+
+> **8 minutes · session minutes 35–43.** Prerequisite: Challenge 02 passes.
+
+## Goal
 
 | Goal | Start | Open | Finish signal |
 |---|---|---|---|
@@ -10,12 +14,12 @@
 review your own cells. Run Gold only after Silver passes. Keep the actual
 CDF bounds as evidence; matching totals alone do not prove incremental processing.
 
-## The story behind the code
+### The story behind the code
 
 **Story now:** Chloe (`C003`) is still Utrecht / Plus. Gold links October
-order `O1003` to that version. **Later, in Lab 4,** Amsterdam / Premium will
-become current, but this sale must keep its original customer key.
-The time-range join makes that choice:
+order `O1003` to that version. **Later, in Challenge 04,**
+Amsterdam / Premium will become current, but this sale must keep its
+original customer key. The time-range join makes that choice:
 
 ```sql
 o.order_ts >= c.valid_from AND o.order_ts < c.valid_to
@@ -32,7 +36,9 @@ Open `nb_bootcamp_gold`. It reads only Silver; session variables and
 temporary views do not carry over from other notebooks, so the generated
 cells declare what they need. Keep the fixed cells unchanged.
 
-## 1. Generate and run
+## Prompts
+
+### 1. Generate and run
 
 Paste into the same **Copilot conversation**:
 
@@ -68,10 +74,10 @@ customer version valid at purchase, rather than today's profile?” Check:
   not delete unrelated facts.
 - Each watermark advances only after its target write.
 
-Reply `change: <what>` or `approve`: as in Lab 1, approval saves the cells and
-runs this notebook once, or gives you the cells to run manually.
+Reply `change: <what>` or `approve`: as in Challenge 01, approval saves the
+cells and runs this notebook once, or gives you the cells to run manually.
 
-## 2. Verify
+### 2. Verify
 
 These calls already wrap your generated cells in the shell; do not paste
 them as additional cells:
@@ -87,7 +93,7 @@ baseline find Gold current, so the check proves that your cells committed
 nothing.
 
 **Decision 8 · accept the result.** Compare the fixed output with the
-definition of done.
+success criteria.
 
 **Stretch inspection:** query the star only after the job ends, with time
 remaining in an existing session. Do not start Spark just for this query:
@@ -103,30 +109,38 @@ ORDER BY d.date;
 
 Output equality alone cannot prove the method used CDF: keep the generated
 code and the consumed version ranges (the `lab_ops.cdf_watermarks` rows) as
-evidence. Compare with the definition of done and accept by pasting the
-[Lab 4](04-materialized-view.md) prompt.
+evidence. Compare with the success criteria and accept by pasting the
+[Challenge 04](challenge-04.md) prompt.
 
-## Definition of done
+## Success criteria
 
-- Actual `PASS: bootcamp gold contract, initial load (fixed read-only checks)`
+* Actual `PASS: bootcamp gold contract, initial load (fixed read-only checks)`
   and `PASS: bootcamp gold was built or brought to contract by this run`.
   An optional second **Run all** in the warm session prints
   `PASS: bootcamp gold was already current and the rerun changed nothing`.
-- Gold dimensions equal Silver; `dim_date` covers 2026-10-10 to 2026-10-16.
-- `fact_sales` has 9 lines, 16 units and 516.73 net sales with as-of
+* Gold dimensions equal Silver; `dim_date` covers 2026-10-10 to 2026-10-16.
+* `fact_sales` has 9 lines, 16 units and 516.73 net sales with as-of
   customer keys.
-- The five Silver-to-Gold watermarks equal the Silver versions; the consumed
+* The five Silver-to-Gold watermarks equal the Silver versions; the consumed
   version ranges are in the generated code and the watermark rows.
-- The `bootcamp gold rows validated: ...` line lists the row count of every
+* The `bootcamp gold rows validated: ...` line lists the row count of every
   table the check read.
-- Gold tables and columns carry comments; code is documented native Spark
+* Gold tables and columns carry comments; code is documented native Spark
   SQL. Save evidence and tick your tasks.
 
 ## If blocked
 
 On failure, reply `repair: <actual error>`, approve the patch and rerun.
 Never reset watermarks, overwrite history or relax the contract to pass; see
-[repair and recovery](recovery.md). Do not run the full pipeline until Lab 4.
+[repair and recovery](../labs/bootcamp/recovery.md). Do not run the full
+pipeline until Challenge 04.
 
-**Next:** [Lab 4 - Materialized lake views and the change batch](04-materialized-view.md).
-If Gold has not passed, repair it or watch without starting Lab 4.
+Continue to [Challenge 04](challenge-04.md) only after your Gold PASS. If Gold
+has not passed, repair it or watch without starting Challenge 04.
+
+## Learning resources
+
+* [Delta Lake change data feed](https://docs.delta.io/delta-change-data-feed/)
+* [Delta Lake table deletes, updates and merges](https://docs.delta.io/delta-update/)
+* [Understand star schema](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema)
+* [Dimensional modeling in Fabric Data Warehouse](https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview)

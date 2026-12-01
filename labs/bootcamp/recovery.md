@@ -14,8 +14,8 @@ setup's items and bindings before retrying. Reuse matching items and skip
 identical uploads; stop on conflicts. Do not duplicate creates, overwrite
 files or reset another build. Ask the instructor about access/capacity blocks.
 
-The [Lab 1 setup checkpoint](setup.md#4-wire-the-serial-pipeline) must be
-complete before transformation recovery: supplied code cannot replace a
+The [Challenge 01 setup checkpoint](setup.md#4-wire-the-serial-pipeline) must
+be complete before transformation recovery: supplied code cannot replace a
 missing lakehouse, input files or notebook bindings.
 
 ## Repair your generated code
@@ -34,7 +34,7 @@ patch and exact write set. Stop for approval before executing it.
 
 Before the change-batch pipeline, approve the patch and run only the affected
 stage and its unchanged checks. After a terminal pipeline failure, use
-[Lab 4's repair and explicitly approved pipeline retry](04-materialized-view.md#if-blocked).
+[Challenge 04's repair and explicitly approved pipeline retry](../../challenges/challenge-04.md#if-blocked).
 Keep the error and result locally. Do not start a competing job, or retry
 because output retrieval failed.
 
@@ -76,4 +76,4 @@ after a rerun, not only row counts: when the baseline finds the layer
 current, the check fails if your generated cells changed any row or Delta
 version.
 
-[Back to the lab overview](../../README.md).
+[Back to the challenges](../../README.md#challenges).

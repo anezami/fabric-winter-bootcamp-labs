@@ -1,6 +1,10 @@
-# Lab 4: Materialized lake views and the change batch
+# Challenge 04: Materialized lake views and the change batch
 
-**17 minutes · session minutes 43–60.** Prerequisite: Labs 1-3 pass.
+**[Home](../README.md)** - [Previous Challenge](challenge-03.md) - [Next Challenge](challenge-05.md)
+
+> **17 minutes · session minutes 43–60.** Prerequisite: Challenges 01-03 pass.
+
+## Goal
 
 | Goal | Start | Open | Finish signal |
 |---|---|---|---|
@@ -11,7 +15,7 @@ run MLV once. As soon as it passes, make decision 10 and launch your pipeline.
 Aim to launch by session minute 47; this is a pacing target, not a runtime
 guarantee. If a prerequisite failed, stop and get help instead of skipping it.
 
-## Two steps, two different states
+### Two steps, two different states
 
 First create the materialized lake views (MLVs): query results that Fabric
 stores and manages. At this first check Chloe is **still Utrecht / Plus**.
@@ -33,7 +37,9 @@ already present. The goal is two real Fabric materialized lake views over
 Silver, not merely queries returning the same numbers. Then a customer change
 file arrives and one pipeline run carries it through every layer.
 
-## 1. Generate and run the materialized lake views
+## Prompts
+
+### 1. Generate and run the materialized lake views
 
 Paste into the same **Copilot conversation**:
 
@@ -74,7 +80,7 @@ constraints. Once the initial check passes, start the next step immediately.
 The MLV notebook reads Silver directly; it does not read Gold's star tables,
 even though the views are stored in the `gold` schema.
 
-## 2. Land the change batch and run the pipeline
+### 2. Land the change batch and run the pipeline
 
 Paste:
 
@@ -107,7 +113,7 @@ do not assume session reuse. Start it as soon as the MLV check passes.
 While it runs, inspect saved definitions, existing output and the pipeline
 dependency graph only. Do not start interactive Spark queries or another job.
 
-## 3. Inspect the completed build
+### 3. Inspect the completed build
 
 After the pipeline completes, open **Manage materialized lake views** to show
 lineage. Report refresh strategy only when Fabric exposes it. For the live
@@ -168,24 +174,24 @@ Do not assume the manual notebook-job exit-value endpoint exposes pipeline
 children. Report job status separately from any stdout actually retrieved;
 an output-retrieval failure must not trigger another pipeline run.
 
-**Decision 11 · accept the result.** Compare with the definition of done, or
+**Decision 11 · accept the result.** Compare with the success criteria, or
 label any stage that needed recovery.
 
-## Definition of done
+## Success criteria
 
-- Actual `PASS: bootcamp mlv contract, initial load (fixed read-only checks)`
+* Actual `PASS: bootcamp mlv contract, initial load (fixed read-only checks)`
   with both view definitions confirmed and lineage inspected; the
   `bootcamp mlv rows validated: ...` line gives the row count of each view.
-- `gold.sales_daily`: seven groups reconcile individually, totalling nine
+* `gold.sales_daily`: seven groups reconcile individually, totalling nine
   sales lines, 16 units and 516.73 net sales.
-- The change file is uploaded and verified; one `pl_bootcamp_build` run
+* The change file is uploaded and verified; one `pl_bootcamp_build` run
   succeeds and every stage reports
   `PASS: bootcamp <stage> contract, after the customer change batch (fixed read-only checks)`.
-- C003 has an expired and a current version (Amsterdam, Premium), C007 one
+* C003 has an expired and a current version (Amsterdam, Premium), C007 one
   current version and C002 no current version but retained history, in both
   `silver.customer_history` and `gold.dim_customer`; `gold.customer_current`
   has six customers.
-- Generated code and check output are saved in your notebooks. Tick the
+* Generated code and check output are saved in your notebooks. Tick the
   completed tasks.
 
 ## If blocked
@@ -197,16 +203,29 @@ explicitly approve one pipeline retry; do not launch a competing notebook.
 Already-current Bronze, Silver and Gold stages must no-op. An error retrieving
 output is not a failed execution and never authorizes a retry. If materialized lake views are
 unavailable, label the stage "query checked; materialized lake view not
-created"; that is not a pass. Follow [repair and recovery](recovery.md).
+created"; that is not a pass. Follow
+[repair and recovery](../labs/bootcamp/recovery.md).
 
 ## Finish the live build
 
 Stop at the end of the 45-minute build, even if a stage needs labelled
-[recovery](recovery.md). Record completed stages, actual output and any
-pending job ID; an unfinished job is not a PASS. Show the dependency graph and see
-[the setup execution guidance](setup.md#5-generate-approve-and-execute) for
-later reruns. Stop only sessions/jobs you started and confirm terminal status.
+[recovery](../labs/bootcamp/recovery.md). Record completed stages, actual
+output and any pending job ID; an unfinished job is not a PASS. Show the
+dependency graph and see
+[the setup execution guidance](../labs/bootcamp/setup.md#5-generate-approve-and-execute)
+for later reruns. Stop only sessions/jobs you started and confirm terminal
+status.
 
-**Optional next steps:** [Project Osmos](05-osmos-replay.md) in a fresh
-approved target, or [semantic model and Fabric IQ](06-semantic-model-fabric-iq.md)
-over this completed Gold layer.
+**Optional next steps:** [Challenge 05: Project Osmos](challenge-05.md) in a
+fresh approved target, or
+[Challenge 06: Semantic model and Fabric IQ](challenge-06.md) over this
+completed Gold layer.
+
+## Learning resources
+
+* [Materialized lake views overview](https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/overview-materialized-lake-view)
+* [Create materialized lake views](https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/create-materialized-lake-view)
+* [Data quality in materialized lake views](https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/data-quality)
+* [Materialized lake view lineage](https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/view-lineage)
+* [Notebook activity](https://learn.microsoft.com/en-us/fabric/data-factory/notebook-activity)
+* [Lakehouse SQL analytics endpoint](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint)

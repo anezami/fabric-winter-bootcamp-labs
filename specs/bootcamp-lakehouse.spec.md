@@ -3,9 +3,9 @@
 | Field | Contract |
 |---|---|
 | Goal | Explain daily Zava sales by date, store and channel while retaining customer history |
-| Target | An assigned empty workspace with its dedicated active F2 capacity; create schema-enabled `lh_bootcamp` in Lab 1 |
+| Target | An assigned empty workspace with its dedicated active F2 capacity; create schema-enabled `lh_bootcamp` in Challenge 01 |
 | Engine | Four layer notebooks (Bronze, Silver, Gold, MLV) written as native Spark SQL (`%%sql`) cells and chained by Change Data Feed, and one serial Data Pipeline |
-| Inputs | Five immutable initial CSVs (Lab 1) and one customer change CSV (Lab 4) under `Files/bootcamp/` |
+| Inputs | Five immutable initial CSVs (Challenge 01) and one customer change CSV (Challenge 04) under `Files/bootcamp/` |
 | Acceptance | Unchanged [fixed validator](../labs/bootcamp/validate-lakehouse.py) plus execution, CDF and MLV evidence |
 
 ## The customer story
@@ -15,17 +15,17 @@ Chloe (`C003`) places order `O1003` on 11 October while her profile is Utrecht
 changes; the October order must stay linked to Chloe's Utrecht / Plus
 version, which was valid on the order date.
 
-The four labs tell this one story: Bronze keeps what arrived; Silver preserves
-both customer versions; Gold matches a sale to the customer version valid at
-purchase; MLVs serve a current profile and reconciled sales totals. In the
-generated SQL, explain the key rule in plain language:
-`order_ts >= valid_from AND order_ts < valid_to`. Lab 4 also inserts C007 and
-removes C002's current state without deleting its history. Do not change
-fixtures, checks or outputs to make the narrative fit.
+The four live challenges tell this one story: Bronze keeps what arrived; Silver
+preserves both customer versions; Gold matches a sale to the customer version
+valid at purchase; MLVs serve a current profile and reconciled sales totals.
+In the generated SQL, explain the key rule in plain language:
+`order_ts >= valid_from AND order_ts < valid_to`. Challenge 04 also inserts
+C007 and removes C002's current state without deleting its history. Do not
+change fixtures, checks or outputs to make the narrative fit.
 
 This is a realistic lakehouse use case: customer profiles change, but
-historical sales must remain accurate and explainable. The lab goal is to build
-and verify a data path that answers both “Who is the customer now?” and
+historical sales must remain accurate and explainable. The bootcamp goal is to
+build and verify a data path that answers both “Who is the customer now?” and
 “Which version was valid when this sale happened?”
 
 Customer reward levels in `loyalty_tier` are **Standard**, **Plus** and
@@ -34,17 +34,17 @@ the change batch. These labels describe customers, not the Bronze, Silver
 and Gold lakehouse layers. No reward benefits or qualification rules are
 part of the exercise.
 
-**Exercise timeline:** Labs 1-3 and the first MLV run use only the initial
-snapshot. Chloe is still Utrecht / Plus, with one current version among six
-customer-history rows. Lab 2 builds the history-handling logic; it does not
-apply her move. Only Lab 4's approved file upload and pipeline make Amsterdam /
-Premium current. Afterward there are eight history rows and six current
-customers; O1003 remains Utrecht / Plus. Talk examples preview that ending,
-not data already loaded into your workspace.
+**Exercise timeline:** Challenges 01-03 and the first MLV run use only the
+initial snapshot. Chloe is still Utrecht / Plus, with one current version
+among six customer-history rows. Challenge 02 builds the history-handling
+logic; it does not apply her move. Only Challenge 04's approved file upload
+and pipeline make Amsterdam / Premium current. Afterward there are eight
+history rows and six current customers; O1003 remains Utrecht / Plus. Talk
+examples preview that ending, not data already loaded into your workspace.
 
-Use both customer CSVs from the same repository revision throughout a lab.
-Keep an in-progress build on its original fixture revision; do not overwrite
-already-landed source files or reset tables to adopt different labels.
+Use both customer CSVs from the same repository revision throughout the
+bootcamp. Keep an in-progress build on its original fixture revision; do not
+overwrite already-landed source files or reset tables to adopt different labels.
 
 ## 1. Authoring and execution
 
@@ -55,7 +55,7 @@ Use short plans and numbered tasks under `specs/plans/`, as described in the
 [guardrails](../.github/copilot-instructions.md).
 
 For participants new to agentic development, start with the
-[pre-work orientation and glossary](../labs/bootcamp/pre-work.md#how-you-and-copilot-work-together).
+[Challenge 00 orientation and glossary](../challenges/challenge-00.md#how-you-and-copilot-work-together).
 Copilot proposes and uses tools within the approved scope; the participant
 decides; Fabric executes; fixed checks test actual results. Use one
 conversation from the repository root and one prompt at a time. PowerShell
@@ -69,7 +69,7 @@ Each participant receives an empty workspace with a dedicated capacity already
 assigned and Active. No lakehouse, staged CSVs, notebooks, pipeline or warm
 Spark session are required in advance.
 
-The Lab 1 setup prompt confirms identity, workspace and capacity, shows the
+The Challenge 01 setup prompt confirms identity, workspace and capacity, shows the
 setup write set and waits for approval. Use Fabric skills and CLI to create
 `lh_bootcamp` with `creationPayload.enableSchemas=true`, wait for completion
 and verify schema support. Upload the five initial CSVs to the paths below,
@@ -80,7 +80,7 @@ then use the local builder to deploy
 fixed validator sections, a fixed baseline cell (Bronze, Silver and Gold), a
 fail-fast `%%sql` implementation placeholder and an unchanged final check.
 Capture actual IDs and create their serial `pl_bootcamp_build`; do not
-schedule it or run placeholders. See [Lab 1 setup](../labs/bootcamp/setup.md).
+schedule it or run placeholders. See [Challenge 01 setup](../labs/bootcamp/setup.md).
 
 On retry, reconcile only items from the same confirmed setup; poll accepted
 operations rather than duplicate submissions. Skip identical files and stop
@@ -112,7 +112,7 @@ revalidating its implementation, so a successful Silver run is its
 prerequisite. MLV checks compare only the two views with Silver. Shared
 read-only helpers are included only where needed.
 
-For each lab: propose, generate, approve, save, run and verify. Keep code,
+For each challenge: propose, generate, approve, save, run and verify. Keep code,
 job status and actual check output. A submission is not completion.
 Fix generated code after an error; do not edit the spec, fixtures, validator
 or expected values to obtain a pass.
@@ -120,10 +120,10 @@ or expected values to obtain a pass.
 `pl_bootcamp_build` runs Bronze, Silver, Gold and MLV serially with
 success-only dependencies. Trigger individual notebooks as they become
 ready. Run the full pipeline only after all four implementations are ready;
-Lab 4 uses one pipeline run to carry the customer change batch through every
-layer. Use one execution path per stage: a notebook job or manual interactive
-cells, never both concurrently. Include cold Spark startup; do not assume
-session reuse.
+Challenge 04 uses one pipeline run to carry the customer change batch through
+every layer. Use one execution path per stage: a notebook job or manual
+interactive cells, never both concurrently. Include cold Spark startup; do not
+assume session reuse.
 
 Bronze, Silver and Gold table writes are guarded so that a rerun without
 new input commits nothing (MLV definitions are replaced separately):
@@ -139,20 +139,21 @@ snapshot (rows and Delta versions) of the layer only if the layer already
 satisfies the contract. The final fixed check validates the contract and, when
 a baseline was recorded, requires an identical snapshot. Run each Bronze,
 Silver and Gold notebook once: that run brings its layer to the contract. A
-second **Run all** in the same warm session is an optional stretch for a lab
-that has time left: it must report that the already-current layer was left
-unchanged. It is not part of any lab's definition of done, and Lab 4's
-pipeline run is the mandatory rerun, with new input.
+second **Run all** in the same warm session is an optional stretch for a
+challenge that has time left: it must report that the already-current layer
+was left unchanged. It is not part of any challenge's definition of done, and
+Challenge 04's pipeline run is the mandatory rerun, with new input.
 
 The live build is limited to 45 minutes, including lakehouse creation, CSV
-uploads, shell/pipeline provisioning and cold startup in Lab 1's 13-minute
-slot. If setup is blocked, ask the instructor; recovery code cannot replace
-missing resources, uploads or bindings. For a blocked implementation, follow
-[repair and recovery](../labs/bootcamp/recovery.md) and identify supplied or
-incomplete stages. Optional Labs 5 and 6 are outside this time box.
-Allocate 13/7/8/17 minutes to Labs 1/2/3/4. Start Lab 4's pipeline immediately
-after the initial MLV check; inspect only saved definitions and existing output
-while it runs, and query changed data after completion.
+uploads, shell/pipeline provisioning and cold startup in Challenge 01's
+13-minute slot. If setup is blocked, ask the instructor; recovery code cannot
+replace missing resources, uploads or bindings. For a blocked implementation,
+follow [repair and recovery](../labs/bootcamp/recovery.md) and identify
+supplied or incomplete stages. Optional Challenges 05 and 06 are outside this
+time box. Allocate 13/7/8/17 minutes to Challenges 01/02/03/04. Start
+Challenge 04's pipeline immediately after the initial MLV check; inspect only
+saved definitions and existing output while it runs, and query changed data
+after completion.
 Final story queries use the SQL analytics endpoint only after its objects
 are visible and time permits; do not add them to the layer implementations
 or start extra Spark for inspection. Keep actual fixed-check evidence if
@@ -160,26 +161,27 @@ endpoint synchronization is pending; do not rebuild tables or views.
 
 ### Prompts and decision moments
 
-Each layer has its own short prompt: setup and Bronze in Lab 1, Silver in
-Lab 2, Gold in Lab 3, and MLV and the change batch in Lab 4. A prompt names
-the target notebook and the spec sections to use; the rules stay in this spec
-and in the Copilot instructions instead of being repeated in the prompt.
-Copilot ends its response at the next decision moment and waits for the
-participant. It never continues on its own to the next step or layer.
+Each layer has its own short prompt: setup and Bronze in Challenge 01, Silver
+in Challenge 02, Gold in Challenge 03, and MLV and the change batch in
+Challenge 04. A prompt names the target notebook and the spec sections to
+use; the rules stay in this spec and in the Copilot instructions instead of
+being repeated in the prompt. Copilot ends its response at the next decision
+moment and waits for the participant. It never continues on its own to the
+next step or layer.
 
-| # | Lab | Decision | Copilot shows, then stops | Participant replies |
+| # | Challenge | Decision | Copilot shows, then stops | Participant replies |
 |---|---|---|---|---|
-| 1 | 1 | Setup go/no-go | Identity, workspace, capacity, empty contents and the setup write set | `approve`, `change: …` or `stop` |
-| 2 | 1 | Bronze code | Plan, `%%sql` cells and exact write set | `approve`, `change: …` or `stop` |
-| 3 | 1 | Accept Bronze | Actual fixed-check output | The next prompt, or `repair` |
-| 4 | 2 | Customer key | Two `customer_sk` strategies, one trade-off each | `A` or `B` |
-| 5 | 2 | Silver code | Cells, SCD2 validity, watermark order and write set | `approve`, `change: …` or `stop` |
-| 6 | 2 | Accept Silver | Actual check output and `customer_history` | The next prompt, or `repair` |
-| 7 | 3 | Gold code | Cells, replay safety, the as-of customer join and write set | `approve`, `change: …` or `stop` |
-| 8 | 3 | Accept Gold | Actual check output | The next prompt, or `repair` |
-| 9 | 4 | MLV code | Both view definitions and how their refresh differs from explicit CDF | `approve`, `change: …` or `stop` |
-| 10 | 4 | Change-batch go/no-go | No running job, an empty `changes/` folder, the file and the one pipeline run | `go` or `stop` |
-| 11 | 4 | Final acceptance | Every stage's result and C002/C003/C007 history | Accept, or label recovery |
+| 1 | 01 | Setup go/no-go | Identity, workspace, capacity, empty contents and the setup write set | `approve`, `change: …` or `stop` |
+| 2 | 01 | Bronze code | Plan, `%%sql` cells and exact write set | `approve`, `change: …` or `stop` |
+| 3 | 01 | Accept Bronze | Actual fixed-check output | The next prompt, or `repair` |
+| 4 | 02 | Customer key | Two `customer_sk` strategies, one trade-off each | `A` or `B` |
+| 5 | 02 | Silver code | Cells, SCD2 validity, watermark order and write set | `approve`, `change: …` or `stop` |
+| 6 | 02 | Accept Silver | Actual check output and `customer_history` | The next prompt, or `repair` |
+| 7 | 03 | Gold code | Cells, replay safety, the as-of customer join and write set | `approve`, `change: …` or `stop` |
+| 8 | 03 | Accept Gold | Actual check output | The next prompt, or `repair` |
+| 9 | 04 | MLV code | Both view definitions and how their refresh differs from explicit CDF | `approve`, `change: …` or `stop` |
+| 10 | 04 | Change-batch go/no-go | No running job, an empty `changes/` folder, the file and the one pipeline run | `go` or `stop` |
+| 11 | 04 | Final acceptance | Every stage's result and C002/C003/C007 history | Accept, or label recovery |
 
 - Setup approval authorizes only the setup write set, never transformations.
   Code approval authorizes one run of that notebook: replace its implementation
@@ -209,20 +211,20 @@ participant. It never continues on its own to the next step or layer.
 
 ## 2. Inputs
 
-Lab 1 uploads the five initial `data/bootcamp/` CSVs into the newly created
-lakehouse before generating Bronze ingestion, and creates the empty folder
-`Files/bootcamp/changes/` so that Bronze can read the change source (as zero
-rows) before the file lands. Lab 4 uploads the change file, which represents
-new data arriving after the first build:
+Challenge 01 uploads the five initial `data/bootcamp/` CSVs into the newly
+created lakehouse before generating Bronze ingestion, and creates the empty
+folder `Files/bootcamp/changes/` so that Bronze can read the change source (as
+zero rows) before the file lands. Challenge 04 uploads the change file, which
+represents new data arriving after the first build:
 
 | OneLake path | Uploaded in | Grain | Rows |
 |---|---|---|---|
-| `Files/bootcamp/initial/customers.csv` | Lab 1 | one current customer | 6 |
-| `Files/bootcamp/initial/products.csv` | Lab 1 | one product | 4 |
-| `Files/bootcamp/initial/stores.csv` | Lab 1 | one store | 2 |
-| `Files/bootcamp/initial/orders.csv` | Lab 1 | one order | 7 |
-| `Files/bootcamp/initial/order_lines.csv` | Lab 1 | one order line | 9 |
-| `Files/bootcamp/changes/customer_changes.csv` | Lab 4 | one customer event | 3 |
+| `Files/bootcamp/initial/customers.csv` | Challenge 01 | one current customer | 6 |
+| `Files/bootcamp/initial/products.csv` | Challenge 01 | one product | 4 |
+| `Files/bootcamp/initial/stores.csv` | Challenge 01 | one store | 2 |
+| `Files/bootcamp/initial/orders.csv` | Challenge 01 | one order | 7 |
+| `Files/bootcamp/initial/order_lines.csv` | Challenge 01 | one order line | 9 |
+| `Files/bootcamp/changes/customer_changes.csv` | Challenge 04 | one customer event | 3 |
 
 Headers and values must match the [checked-in CSVs](../data/bootcamp/).
 Source files stay immutable after landing. Initial customer validity starts at
@@ -255,8 +257,8 @@ algorithm for multiple business events between watermarks.
 - After setup approval, the setup prompt may create `lh_bootcamp`, stage the
   five initial CSVs, create the empty `Files/bootcamp/changes/` folder and
   provision the four named shells and their serial
-  pipeline. Lab 4 may upload the change CSV. The organizer supplies the empty
-  workspace and its dedicated active capacity.
+  pipeline. Challenge 04 may upload the change CSV. The organizer supplies the
+  empty workspace and its dedicated active capacity.
 - Create only the tables and views specified below in `bronze`, `silver`,
   `gold` and `lab_ops`. Keep OneLake files read-only after staging.
 - Layer separation: the Bronze notebook writes only `bronze`; the Silver
@@ -572,14 +574,14 @@ instead of recreating the views.
 | Checkpoint | Required evidence |
 |---|---|
 | Pre-work | Tools and sign-in ready; assigned empty workspace with dedicated active capacity; five initial CSVs and one change CSV available locally |
-| Lab 1 setup | Approved schema-enabled lakehouse, five exact uploads, the empty `changes/` folder, four bound shells with fixed checks and an unscheduled serial pipeline; actual IDs and completion evidence |
+| Challenge 01 setup | Approved schema-enabled lakehouse, five exact uploads, the empty `changes/` folder, four bound shells with fixed checks and an unscheduled serial pipeline; actual IDs and completion evidence |
 | Bronze | Fixed `bronze` initial-load PASS and built-by-this-run PASS; source values, string types and audit lineage intact; CDF on every Bronze table |
 | Silver | Fixed `silver` initial-load PASS and built-by-this-run PASS; typed values exact; six initial history versions; CDF on every Silver table; five current Bronze-to-Silver watermarks |
 | Gold | Fixed `gold` initial-load PASS and built-by-this-run PASS; exact star, dates, as-of keys and facts; five current Silver-to-Gold watermarks; consumed version ranges in the generated code and watermark rows |
 | MLV | Fixed `mlv` PASS; two actual MLV definitions with FAIL constraints; all groups and totals; current customers; inspected lineage |
 | Decisions | Each layer ran from its own prompt; Copilot stopped at every decision moment in section 1, and no remote write or job ran without the matching decision |
 | Prompts and writes | Every layer prompt (setup, Bronze, Silver, Gold, MLV and change batch) states its project outcome in at most 80 words and holds no credentials; every write follows the pattern and stable key in section 3 with locked schemas; each fixed check prints the row count of every table it validated |
-| Change batch | Change CSV uploaded in Lab 4; one successful pipeline run; every stage reports the change-batch PASS |
+| Change batch | Change CSV uploaded in Challenge 04; one successful pipeline run; every stage reports the change-batch PASS |
 | Documentation | Every notebook has a markdown description and every generated cell is a `%%sql` cell with a `-- Stage: <stage> - ` header |
 | Layer isolation | Every exported cell contains only its stage's logic and applicable fixed checks, including unused definitions; only the fixed validator, baseline and check cells are Python |
 
@@ -609,7 +611,7 @@ nor are matching targets proof of CDF consumption.
 
 ### Working through the live session
 
-Each lab starts with its goal, starting state, notebook and finish signal.
+Each challenge starts with its goal, starting state, notebook and finish signal.
 Watch the brief demonstration, work in your own assigned workspace, then
 check your own output. The instructor's PASS is not your PASS. If a
 prerequisite fails, repair it or follow along without downstream writes.
@@ -625,13 +627,13 @@ checkpoints are pacing targets, not runtime guarantees. Record incomplete
 stages, actual output and pending job IDs before stopping only work you
 started. An accepted, running or unfinished job is not a PASS.
 
-## 9. Optional labs
+## 9. Optional challenges
 
-[Project Osmos](../labs/bootcamp/05-osmos-replay.md) builds the same contracts
+[Project Osmos](../challenges/challenge-05.md) builds the same contracts
 in a fresh approved target. Use separate layer notebooks and the same fixed
 checks; do not overwrite a completed live build.
 
-[Semantic model and Fabric IQ](../labs/bootcamp/06-semantic-model-fabric-iq.md)
+[Semantic model and Fabric IQ](../challenges/challenge-06.md)
 uses existing Gold read-only. AI proposes a model and measures from the
 business goal and actual schema; the participant approves before creation.
 Only that semantic-model item may be created; no report is required.

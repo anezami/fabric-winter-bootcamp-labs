@@ -1,18 +1,26 @@
-# Lab 5: Project Osmos
+# Challenge 05 (optional): Project Osmos
 
-**Optional, after the session; untimed.**
+**[Home](../README.md)** - [Previous Challenge](challenge-04.md) - [Next Challenge](challenge-06.md)
+
+> **Optional, after the session; untimed.**
+
+## Goal
 
 Ask Project Osmos to build the same lakehouse as one end-to-end task, then
 compare its actual outputs against the same fixed contracts.
 
-## 1. Prepare a fresh target
+## Prompts
 
-This lab starts from the [Lab 1 setup checkpoint](setup.md#4-wire-the-serial-pipeline):
+### 1. Prepare a fresh target
+
+This challenge starts from the
+[Challenge 01 setup checkpoint](../labs/bootcamp/setup.md#4-wire-the-serial-pipeline):
 staged CSVs and empty notebook implementations, with no built tables.
 Do not overwrite your completed live build. For a separate replay, ask the
 instructor to assign a fresh empty workspace with its dedicated active capacity.
 Confirm the new target, then run only the
-[Lab 1 setup prompt](01-bronze.md); skip the Bronze prompt.
+[Challenge 01 setup prompt](challenge-01.md#1-set-up-the-lakehouse); skip the
+Bronze prompt.
 Do not reset resources, create workspaces or change capacity yourself.
 
 Confirm identity, assigned workspace, isolated schema-enabled `lh_bootcamp`,
@@ -25,7 +33,7 @@ Verify it is installed, enabled and usable in your client. See
 [Project Osmos setup](https://github.com/microsoft/project-osmos) for
 prerequisites. Never send credentials in a prompt.
 
-## 2. Submit a bounded task
+### 2. Submit a bounded task
 
 Submit one task. It follows the
 [recommended outcome pattern](https://learn.microsoft.com/en-us/fabric/data-engineering/data-engineering-agent-best-practices):
@@ -84,9 +92,10 @@ does; that is why each participant has a dedicated F2. If a capacity is
 shared, ask your instructor about on-demand (autoscale) billing for Spark. Its
 capacity-unit limit bounds Spark compute, not LLM tokens.
 
-## 3. Check the result
+### 3. Check the result
 
-Use the unchanged fixed check cell in each stage notebook, as in Labs 1-4.
+Use the unchanged fixed check cell in each stage notebook, as in
+Challenges 01-04.
 Before the change file lands each stage prints its initial-load PASS; after
 the pipeline run it prints
 `PASS: bootcamp <stage> contract, after the customer change batch (fixed read-only checks)`.
@@ -99,22 +108,27 @@ Inspect real bounded reads, version ranges, watermark ordering, MLV DDL and
 Fabric lineage. Do not infer the method from matching counts, or incremental
 MLV refresh from a successful create.
 
-## Definition of done
+## Success criteria
 
-- The task actually completes and every fixed stage check passes, before and
+* The task actually completes and every fixed stage check passes, before and
   after the change batch.
-- History, facts, keys and all ten watermarks meet the same contract as
-  Labs 1-4; reruns without new input preserve them.
-- Osmos' reported row counts match the `rows validated` lines of the fixed
+* History, facts, keys and all ten watermarks meet the same contract as
+  Challenges 01-04; reruns without new input preserve them.
+* Osmos' reported row counts match the `rows validated` lines of the fixed
   checks.
-- Both real MLVs pass: `gold.sales_daily` has seven reconciled groups and six
+* Both real MLVs pass: `gold.sales_daily` has seven reconciled groups and six
   FAIL constraints, `gold.customer_current` six current customers, and
   lineage is inspected.
-- Keep generated notebooks, task ID, output and an explanation of how
+* Keep generated notebooks, task ID, output and an explanation of how
   Osmos approached the specification. Label unsupported/incomplete work.
 
 Stop sessions started for this exercise. The
-[semantic-model lab](06-semantic-model-fabric-iq.md) is a separate optional
-task, not part of this Osmos request.
+[semantic-model challenge](challenge-06.md) is a separate optional task, not
+part of this Osmos request.
 
-[Back to the lab overview](../../README.md).
+## Learning resources
+
+* [Data engineering agent best practices](https://learn.microsoft.com/en-us/fabric/data-engineering/data-engineering-agent-best-practices)
+* [Project Osmos](https://github.com/microsoft/project-osmos)
+* [Microsoft Fabric Capacity Metrics app](https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app)
+* [Skills for Fabric](https://github.com/microsoft/skills-for-fabric)

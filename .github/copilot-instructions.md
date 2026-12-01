@@ -24,7 +24,7 @@ with the approved cells, keeping all fixed cells unchanged (MLV has no baseline
 cell); confirm no job is running, trigger only that
 notebook, monitor it and show the actual check output. If submission is
 unsupported, hand over the cells for a manual **Run all**; never both. Land
-the change file and run the pipeline only after Lab 4's `go`.
+the change file and run the pipeline only after Challenge 04's `go`.
 
 ## Fabric boundaries
 
@@ -36,14 +36,14 @@ the change file and run the pipeline only after Lab 4's `go`.
   `lh_bootcamp` before the first remote write. Discover IDs; never guess them.
 - Use only that target. Never create/delete workspaces, resize/resume/pause
   capacities, change permissions, or touch another participant's resources.
-- After setup approval, the Lab 1 setup prompt may create schema-enabled
+- After setup approval, the Challenge 01 setup prompt may create schema-enabled
   `lh_bootcamp`, upload the five initial CSVs, deploy four bound empty layer
-  notebooks and wire the serial pipeline. Lab 4 uploads the customer change
-  CSV. Reconcile this setup's items on retry, skip identical uploads and stop
-  on conflicts; never duplicate or reset resources. Obtain separate code
-  approval before transformations. Table writes stay in `bronze`, `silver`,
-  `gold` and `lab_ops`, and only on tables and materialized views named in
-  the spec.
+  notebooks and wire the serial pipeline. Challenge 04 uploads the customer
+  change CSV. Reconcile this setup's items on retry, skip identical uploads
+  and stop on conflicts; never duplicate or reset resources. Obtain separate
+  code approval before transformations. Table writes stay in `bronze`,
+  `silver`, `gold` and `lab_ops`, and only on tables and materialized views
+  named in the spec.
 - Keep OneLake CSVs immutable. Raw Bronze tables initialize once and
   preserve source values as strings plus audit columns.
 - Run one workload at a time on F2. Check for an existing job before
@@ -90,14 +90,14 @@ the change file and run the pipeline only after Lab 4's `go`.
 
 ## Timing and optional work
 
-The four live labs have a hard 45-minute limit, including setup and cold Spark
-startup in Lab 1's 13-minute slot. Use
+The four live challenges have a hard 45-minute limit, including setup and
+cold Spark startup in Challenge 01's 13-minute slot. Use
 `labs/bootcamp/recovery.md` if blocked; distinguish generated, supplied and
 incomplete stages. Supplied code is not evidence of live generation.
 
-Use Project Osmos only when explicitly requested in its optional lab, in a
+Use Project Osmos only when explicitly requested in its optional challenge, in a
 fresh approved target. Do not run it concurrently with notebook writers.
 Osmos spends LLM tokens as well as Spark compute: start bounded and measure
 both.
-The optional semantic lab may create only the participant-approved model;
+The optional semantic challenge may create only the participant-approved model;
 Gold stays read-only. No report, permissions or capacity changes are allowed.

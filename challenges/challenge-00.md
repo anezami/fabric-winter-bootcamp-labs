@@ -1,11 +1,18 @@
-# Pre-work: get ready
+# Challenge 00: Get ready (pre-work)
+
+**[Home](../README.md)** - [Next Challenge](challenge-01.md)
+
+> **Before the session; untimed.** Create nothing in Fabric and do not start
+> Spark during this challenge.
+
+## Goal
 
 Prepare tools and access before the session. Begin the live build with an
 **empty workspace** and a dedicated active F2 capacity already assigned.
-Lab 1 creates the lakehouse, stages the five initial CSVs and provisions
+Challenge 01 creates the lakehouse, stages the five initial CSVs and provisions
 shells/pipeline; setup and cold Spark startup count inside the 45-minute build.
 
-## How you and Copilot work together
+### How you and Copilot work together
 
 You do not need to know agentic development already. An **agent** is an AI
 assistant that can plan, write code and use tools, not just suggest an answer.
@@ -18,26 +25,31 @@ Keep three places straight:
 | Where | What belongs there |
 |---|---|
 | PowerShell terminal | Commands such as `git clone`, `az login` and `copilot` |
-| Copilot conversation | The lab's `text` prompt blocks, `/plugin` commands and your decisions |
+| Copilot conversation | The challenge's `text` prompt blocks, `/plugin` commands and your decisions |
 | Fabric in the browser | Inspect the lakehouse, notebooks and run output in Monitor |
 
-Use one Copilot conversation from the repository root for Labs 1-4. Paste
-one prompt, not the whole lab page, then wait. Copilot reads the spec and
-writes the plan/tasks; you do not have to author those files yourself.
-If you restart, tell it which lab passed and ask it to confirm the existing
-target and job state before continuing; do not repeat setup.
+Use one Copilot conversation from the repository root for Challenges 01-04.
+Paste one prompt, not the whole challenge page, then wait. Copilot reads the
+spec and writes the plan/tasks; you do not have to author those files
+yourself. If you restart, tell it which challenge passed and ask it to
+confirm the existing target and job state before continuing; do not repeat
+setup.
 
 Before `approve`, ask Copilot to explain **what it reads, what it changes,
 and which check proves success**. For example: “Explain these cells in plain
 language and show why they cannot change Silver yet.” If you cannot explain
 the proposed action, use `change: <what>` or `stop` and get help. Approval
-is for the displayed step, not the rest of the lab. Tool-permission dialogs
-must match that scope; do not enable blanket approvals to save time.
+is for the displayed step, not the rest of the challenge. Tool-permission
+dialogs must match that scope; do not enable blanket approvals to save time.
 Here `stop` declines the pending step; it does not cancel an already-running
 Fabric job. Keep its job ID and monitor it or request a scoped cancellation;
 do not submit another job while it runs.
 
-## 1. Check tools and access
+## Prompts
+
+Run the commands in PowerShell and paste the `text` blocks into Copilot.
+
+### 1. Check tools and access
 
 You need:
 
@@ -77,7 +89,7 @@ Restart Copilot after installation and confirm `spark-cli` is available.
 If you use another supported Copilot client, follow the public package's
 client-specific setup. Do not copy CLI configuration into a different client.
 
-## 2. Check access only
+### 2. Check access only
 
 In Copilot, replace the placeholder and paste this read-only request:
 
@@ -95,20 +107,21 @@ Fabric permissions are the authorization boundary: never paste credentials or
 tokens into a prompt. Because the F2 is dedicated to your workspace, nobody
 else's jobs compete with yours; run one workload at a time yourself.
 
-Check that the workspace is empty and the local [CSV files](../../data/bootcamp/)
+Check that the workspace is empty and the local [CSV files](../data/bootcamp/)
 (five initial files and one change file) are present. If the workspace
 contains another build, stop and ask the instructor for the correct target.
 Do not delete, reset or overwrite anything.
 
 Do not create a lakehouse, upload CSVs, provision notebooks/pipelines, create
 tables or start Spark during pre-work. Do not load prepared transformations.
-The [Lab 1 setup prompt](01-bronze.md) performs [setup](setup.md) after
-approval and selects each shell's unchanged stage sections from the
-[validator](validate-lakehouse.py).
+The [Challenge 01 setup prompt](challenge-01.md) performs
+[setup](../labs/bootcamp/setup.md) after approval and selects each shell's
+unchanged stage sections from the
+[validator](../labs/bootcamp/validate-lakehouse.py).
 
 ## Terms you will meet
 
-| Term | Meaning in this lab |
+| Term | Meaning in this bootcamp |
 |---|---|
 | Spec / contract | The agreed goal, boundaries and exact expected results |
 | Write set | The complete list of items or tables a step may change |
@@ -121,20 +134,29 @@ approval and selects each shell's unchanged stage sections from the
 | MLV (materialized lake view) | A query whose result Fabric stores and manages |
 | Pipeline | The runner that executes Bronze, Silver, Gold and MLV in order |
 
-**Story checkpoint:** Labs 1-3 build from the initial files only. Chloe is
-Utrecht / Plus throughout those labs. Lab 4 introduces the November file;
-only then should her current profile become Amsterdam / Premium.
+**Story checkpoint:** Challenges 01-03 build from the initial files only.
+Chloe is Utrecht / Plus throughout those challenges. Challenge 04 introduces
+the November file; only then should her current profile become
+Amsterdam / Premium.
 
-## Ready check
+## Success criteria
 
-- GitHub Copilot, `spark-cli`, Python and Azure CLI are available; sign-in works.
-- Correct identity and assigned **empty workspace**, with its dedicated F2
+* GitHub Copilot, `spark-cli`, Python and Azure CLI are available; sign-in works.
+* Correct identity and assigned **empty workspace**, with its dedicated F2
   capacity already assigned and Active.
-- The five initial CSVs and the change CSV exist locally under
+* The five initial CSVs and the change CSV exist locally under
   `data/bootcamp/`; no upload is required yet.
-- No lakehouse, notebooks, pipeline, data tables or Spark session exist yet.
+* No lakehouse, notebooks, pipeline, data tables or Spark session exist yet.
+
+## If blocked
 
 If anything is blocked, ask the instructor before starting. Do not change
 workspaces, capacities or permissions yourself.
 
-**Next:** [Lab 1 - create the lakehouse and Bronze](01-bronze.md).
+## Learning resources
+
+* [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
+* [Sign in with the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli)
+* [Workspaces in Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/workspaces)
+* [Microsoft Fabric licenses](https://learn.microsoft.com/en-us/fabric/enterprise/licenses)
+* [Skills for Fabric](https://github.com/microsoft/skills-for-fabric)

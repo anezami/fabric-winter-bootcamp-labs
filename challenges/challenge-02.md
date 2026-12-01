@@ -1,6 +1,10 @@
-# Lab 2: Silver from the Bronze change feed
+# Challenge 02: Silver from the Bronze change feed
 
-**7 minutes · session minutes 28–35.** Prerequisite: Lab 1 passes.
+**[Home](../README.md)** - [Previous Challenge](challenge-01.md) - [Next Challenge](challenge-03.md)
+
+> **7 minutes · session minutes 28–35.** Prerequisite: Challenge 01 passes.
+
+## Goal
 
 | Goal | Start | Open | Finish signal |
 |---|---|---|---|
@@ -10,11 +14,11 @@
 Choose your strategy, approve your cells and run only Silver. Wait for your
 own PASS before Gold; do not copy another participant's keys or results.
 
-## The story behind the code
+### The story behind the code
 
 **Story now:** Chloe (`C003`) is Utrecht / Plus; her order `O1003` is dated
 11 October. This run creates six current customer versions, including hers.
-**Later, in Lab 4,** the November file will make the same code close her
+**Later, in Challenge 04,** the November file will make the same code close her
 Utrecht version and open Amsterdam / Premium without erasing the old one.
 
 Keeping dated versions is **SCD2**. CDF tells Silver which Bronze rows
@@ -25,7 +29,9 @@ Open `nb_bootcamp_silver`. It has its own description, validator, fixed
 baseline cell and fixed check cell; session variables and temporary views do
 not carry over from Bronze, so the generated cells declare what they need.
 
-## 1. Choose the key, generate and run
+## Prompts
+
+### 1. Choose the key, generate and run
 
 Paste into the same **Copilot conversation**:
 
@@ -70,10 +76,10 @@ version and move the bookmark only after saving the result?” Check:
 - No Gold or MLV code in any cell, including the fixed baseline and check
   cells.
 
-Reply `change: <what>` or `approve`: as in Lab 1, approval saves the cells and
-runs this notebook once, or gives you the cells to run manually.
+Reply `change: <what>` or `approve`: as in Challenge 01, approval saves the
+cells and runs this notebook once, or gives you the cells to run manually.
 
-## 2. Verify and explain
+### 2. Verify and explain
 
 These calls already wrap your generated cells in the shell; do not paste
 them as additional cells:
@@ -89,7 +95,7 @@ baseline find Silver current, so the check proves that your cells committed
 nothing.
 
 **Decision 6 · accept the result.** Compare the fixed output with the
-definition of done; inspect the outcome, not just the code.
+success criteria; inspect the outcome, not just the code.
 
 **Stretch inspection:** use this query only if the job has ended and time
 remains in an existing session. Do not start Spark just for this query:
@@ -103,29 +109,36 @@ ORDER BY customer_id, valid_from;
 
 Explain why an attribute change closes a version instead of overwriting it,
 and why facts will join on a surrogate key valid at the order timestamp.
-Compare with the definition of done and accept by pasting the
-[Lab 3](03-gold-cdf.md) prompt.
+Compare with the success criteria and accept by pasting the
+[Challenge 03](challenge-03.md) prompt.
 
-## Definition of done
+## Success criteria
 
-- Actual `PASS: bootcamp silver contract, initial load (fixed read-only checks)`
+* Actual `PASS: bootcamp silver contract, initial load (fixed read-only checks)`
   and `PASS: bootcamp silver was built or brought to contract by this run`.
   An optional second **Run all** in the warm session prints
   `PASS: bootcamp silver was already current and the rerun changed nothing`.
-- Typed products, stores, orders and order lines match every source value.
-- Six customer versions have unique BIGINT keys from your chosen strategy,
+* Typed products, stores, orders and order lines match every source value.
+* Six customer versions have unique BIGINT keys from your chosen strategy,
   exact validity bounds, current flags and Bronze source commit versions.
-- CDF is enabled on all five Silver tables; the five Bronze-to-Silver
+* CDF is enabled on all five Silver tables; the five Bronze-to-Silver
   watermarks equal the Bronze versions.
-- The `bootcamp silver rows validated: ...` line lists the row count of every
+* The `bootcamp silver rows validated: ...` line lists the row count of every
   table the check read.
-- Code is documented native Spark SQL. Save output and tick your tasks.
+* Code is documented native Spark SQL. Save output and tick your tasks.
 
 ## If blocked
 
 On failure, reply `repair: <actual error>`, approve the patch to the generated
 code and rerun the notebook. Never recreate history, reset watermarks or
-change expected results; see [repair and recovery](recovery.md).
+change expected results; see
+[repair and recovery](../labs/bootcamp/recovery.md).
 
-**Next:** [Lab 3 - Gold from the Silver change feed](03-gold-cdf.md).
-If Silver has not passed, repair it or watch without running Gold.
+Continue to [Challenge 03](challenge-03.md) only after your Silver PASS. If
+Silver has not passed, repair it or watch without running Gold.
+
+## Learning resources
+
+* [Delta Lake change data feed](https://docs.delta.io/delta-change-data-feed/)
+* [Delta Lake table deletes, updates and merges](https://docs.delta.io/delta-update/)
+* [Slowly changing dimension type 2](https://learn.microsoft.com/en-us/fabric/data-factory/slowly-changing-dimension-type-two)
