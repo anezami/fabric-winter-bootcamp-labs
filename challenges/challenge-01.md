@@ -11,18 +11,9 @@
 |---|---|---|---|
 | Keep the original evidence | Empty assigned workspace | `lh_bootcamp`, then `nb_bootcamp_bronze` | Bronze portal PASS; counts 6/4/2/7/9 |
 
-**Watch, work, check:** watch the target approval, create only Bronze,
-then check your own run output before opening Silver.
-
 **Story now:** Chloe (`C003`) is Utrecht / Plus and order `O1003` is in
 October. The November file that moves her to Amsterdam / Premium stays local
 until Challenge 04.
-
-**Your route:** approve lakehouse/files -> approve Bronze notebook -> inspect
-it in Fabric -> approve one run -> validate in the portal -> open Challenge 02.
-Use one interactive Copilot conversation at the repository root. Paste only
-the current prompt, not the whole page. No Silver, Gold or MLV notebooks,
-code or tables, and no pipeline, are created in this challenge.
 
 ## Prompts
 
@@ -35,7 +26,7 @@ Use spark-cli.
 Goal: set up lh_bootcamp in <assigned workspace name>, which starts empty
 on an active Fabric capacity. Shared capacity is valid.
 Run az account show; confirm identity, capacity and contents.
-Read specs/bootcamp-lakehouse.spec.md and labs/bootcamp/setup.md steps 1-2.
+Read specs/bootcamp-lakehouse.spec.md sections 1-2.
 Show the plan and lakehouse/files write set. Stop for my setup approval.
 After approval create only the lakehouse, five initial uploads and empty
 changes folder; validate their bytes and stop.
@@ -47,32 +38,32 @@ Preserve other resources. No notebooks, tables or pipeline yet.
 polling are one approved step, not a question for every API call.
 Setup approval does not authorize running transformations.
 
-In Fabric open the workspace and `lh_bootcamp`. Confirm
-`creationPayload.enableSchemas=true` was used; the lakehouse has schemas.
-Copilot uploads the five initial CSVs and verifies their bytes. In **Files >
-bootcamp > initial** check customers, products, stores, orders and order_lines.
-**Files > bootcamp > changes** must exist and be empty. No notebook or
-pipeline should exist yet. [Setup reference](../labs/bootcamp/setup.md).
+In Fabric, open `lh_bootcamp` and confirm schemas are enabled
+(`creationPayload.enableSchemas=true`). Copilot must verify the five
+[initial CSVs](../data/bootcamp/initial/) byte-for-byte in
+`Files/bootcamp/initial/`. Check that `Files/bootcamp/changes/` exists and
+is empty. No tables, notebooks or pipeline should exist yet.
 
 ### 2. Create only the Bronze notebook
 
 ```text
-Use spark-cli.
-Goal: create only nb_bootcamp_bronze for lh_bootcamp; do not run it.
-Read spec sections 1, 3 and 4 and Files/bootcamp/initial/.
-Generate NEW Spark SQL %%sql cells to create only bronze tables;
-validate with fixed checks on run.
-Use prepare-artifacts.py shells --stage bronze.
-Preserve files and fixed checks; create no downstream notebooks or pipeline.
-Show plan, cells and write set. Stop for my notebook approval.
+Use spark-cli. Create only nb_bootcamp_bronze for lh_bootcamp; do not run it.
+Read spec sections 1, 3 and 4 and the repository CSV headers.
+Use scripts/prepare-artifacts.py shells --stage bronze. Generate new Bronze
+%%sql cells; declare each changes-folder column STRING in CSV header order.
+Preserve files and fixed checks. No downstream notebooks or pipeline.
+Show the plan, cells and write set. Stop for notebook approval.
 After approval save this notebook, give its portal link and stop.
 ```
 
 **Approve notebook creation.** Review raw STRING columns plus `_ingested_at`,
 `_source_file`, `_batch_id`; CDF enabled at table creation; stable-key MERGE
 with its source inline in `USING (...)`, never a temporary view. No
-`mergeSchema` or schema auto-merge, no invented repairs, and no Silver/Gold
-references anywhere in the notebook. Generated cells start with `%%sql`
+`mergeSchema` or schema auto-merge, no extra cleansing, and no Silver/Gold
+references anywhere in the notebook. For the empty `Files/bootcamp/changes/`
+folder, the `USING csv` view must declare each column with its type (for
+example, `operation STRING`), in [change CSV header order](../data/bootcamp/changes/customer_changes.csv).
+A list of names alone fails at `USING`. Generated cells start with `%%sql`
 and `-- Stage: bronze - ...`. Reply `approve` to create/save it, **not run it**.
 
 ### 3. Inspect, then run Bronze
@@ -98,18 +89,8 @@ Keep the job ID and wait. Do not start another workload.
 ### 4. Validate in the portal, then stop
 
 Open **Fabric > Monitor > your notebook run > run snapshot > final check
-cell** (or the same notebook's output after manual Run all). A green job
-status or Copilot's summary alone is not enough: Copilot reports the job
-status and run link, but Fabric's job API does not return cell output, so
-reading the PASS lines is your step. The fixed cells already call:
-
-```python
-bootcamp_begin(spark, "bronze")
-# Your approved SQL runs between these fixed cells.
-validate_bootcamp(spark, "bronze")
-```
-
-Do not paste these calls again.
+cell** (or the same notebook's output after manual Run all). Read the PASS
+lines and row counts below; a green job status alone is not enough.
 
 ## Success criteria
 
@@ -121,16 +102,7 @@ Confirm your own actual output:
   2 stores, 7 orders and 9 lines; `customers_current` has 6 rows.
 - Source values, audit paths and CDF match; the changes folder is empty.
 
-Save code/output and tick the tasks. An optional second **Run all** with no
-new input must print `PASS: bootcamp bronze was already current and the rerun changed nothing`.
-Do not spend the next challenge's time on optional reruns.
-
-## If blocked
-
-Reply `repair: <actual error>`; approve the generated-code patch,
-then separately approve one run. `Failed to decode multipart name` means
-inspect MERGE sources and inline them in `USING (...)`. Never edit checks
-or reset state. Follow [repair and recovery](../labs/bootcamp/recovery.md).
+Save the output and tick the completed tasks.
 
 **Stop here.** Copilot must not start Silver. After your portal PASS,
 open [Challenge 02 - Silver](challenge-02.md) and paste its first prompt yourself.
@@ -139,9 +111,5 @@ open [Challenge 02 - Silver](challenge-02.md) and paste its first prompt yoursel
 
 * [Lakehouse overview](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview)
 * [Lakehouse schemas](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-schemas)
-* [Medallion lakehouse architecture](https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture)
 * [Develop, execute and manage notebooks](https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook)
-* [Create notebook REST API](https://learn.microsoft.com/en-us/rest/api/fabric/notebook/items/create-notebook)
-* [Pipeline REST API capabilities](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-rest-api-capabilities)
-* [Notebook activity](https://learn.microsoft.com/en-us/fabric/data-factory/notebook-activity)
 * [Delta Lake change data feed](https://docs.delta.io/delta-change-data-feed/)

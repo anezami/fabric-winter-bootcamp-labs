@@ -29,27 +29,12 @@ A Fabric capacity or GitHub Copilot subscription does not grant Power BI
 authoring rights. If blocked, retain the design and mark creation incomplete;
 do not change capacity, permissions or workspaces.
 
-Use `semantic-model-authoring` for creation and `fabriciq` for read-only
-querying. Fabric IQ cannot author a model. Prefer connected
-`powerbi-modeling-mcp` for authoring; otherwise follow the authoring skill's
-complete TMDL/Fabric REST route. Do not mix live MCP edits with stale local
-TMDL. Load the skill's modeling and Direct Lake guidelines before building.
-Check that both skills and their required connections are available before
-starting; installing a skill alone does not connect an endpoint.
-
-For GitHub Copilot CLI, follow Microsoft's
-[Fabric IQ MCP setup](https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp).
-Merge its HTTP server entry into your existing MCP configuration rather than
-replacing other servers. The endpoint is
-`https://fabriciq.svc.cloud.microsoft/v1/mcp/fabriciq`.
-Use interactive OAuth, not pasted bearer tokens. Restart the CLI, run
-`/mcp show FabricIQ`, sign in and verify actual connected tools.
-Consent is subject to tenant policy; do not change that policy.
-
-Use Microsoft 365 Copilot only if your instructor confirms an
-organization-approved integration, required licensing and successful model
-discovery/query in that client. A license alone is not a Fabric IQ connector.
-Otherwise use the GitHub Copilot CLI path.
+Use `semantic-model-authoring` to create the model and `fabriciq` to query
+it. For authoring, use the connected `powerbi-modeling-mcp` or the authoring
+skill's TMDL/Fabric REST route, not both. Follow Microsoft's
+[Fabric IQ MCP setup](https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp)
+for GitHub Copilot CLI. Sign in interactively and verify the connection
+before starting; installing a skill alone does not connect an endpoint.
 
 ### 2. Approve an AI-proposed model
 
@@ -90,10 +75,6 @@ Execute against the real model and cite it. Do not answer from memory or
 earlier notebook output. Resolve stored entity values before named filters.
 Explain any unavailable capability rather than inventing results.
 ```
-
-Inspect actual query output. Multirow DAX queries use `ORDER BY`; each query
-has one `EVALUATE`. Do not bypass model security or assume columns from this
-guide without schema discovery.
 
 ## Success criteria
 

@@ -6,7 +6,7 @@
 | Target | An assigned empty workspace on an active Fabric capacity (shared is fine); create schema-enabled `lh_bootcamp` in Challenge 01. F2 is not a prerequisite. |
 | Engine | Four layer notebooks (Bronze, Silver, Gold, MLV) written as native Spark SQL (`%%sql`) cells and chained by Change Data Feed, and one serial Data Pipeline |
 | Inputs | Five immutable initial CSVs (Challenge 01) and one customer change CSV (Challenge 04) under `Files/bootcamp/` |
-| Acceptance | Unchanged [fixed validator](../labs/bootcamp/validate-lakehouse.py) plus execution, CDF and MLV evidence |
+| Acceptance | Unchanged [fixed validator](../scripts/validate-lakehouse.py) plus execution, CDF and MLV evidence |
 
 ## The customer story
 
@@ -55,7 +55,7 @@ Use short plans and numbered tasks under `specs/plans/`, as described in the
 [guardrails](../.github/copilot-instructions.md).
 
 For participants new to agentic development, start with the
-[Challenge 00 orientation and glossary](../challenges/challenge-00.md#how-you-and-copilot-work-together).
+[Challenge 00 orientation](../challenges/challenge-00.md#how-you-and-copilot-work-together).
 Copilot proposes and uses tools within the approved scope; the participant
 decides; Fabric executes; fixed checks test actual results. Use one
 conversation from the repository root and one prompt at a time. PowerShell
@@ -75,11 +75,29 @@ setup write set and waits for approval. Use Fabric skills and CLI to create
 and verify schema support. Upload the five initial CSVs to the paths below,
 verifying exact bytes, and create the empty `Files/bootcamp/changes/` folder,
 then stop. No notebooks, tables or pipeline are created during setup.
-Each challenge uses the local builder's `shells --stage <stage>` mode to create only
-its own notebook with a description, stage-specific fixed validator, fixed
-baseline (Bronze/Silver/Gold only), approved NEW SQL and unchanged final check.
-Only Challenge 04 creates `pl_bootcamp_build`, after all four portal checks.
-See [setup and per-challenge provisioning](../labs/bootcamp/setup.md).
+The [artifact builder](../scripts/prepare-artifacts.py) writes local definitions,
+not Fabric items. From the repository root, use the discovered IDs, set `$stage`
+to the current approved stage, and choose a new or empty output directory:
+
+```powershell
+python scripts\prepare-artifacts.py shells --stage $stage --workspace-id $workspaceId --lakehouse-id $lakehouseId --output "out\bootcamp-$stage"
+```
+
+Replace only the implementation placeholder with the approved SQL. Package
+that notebook (not the empty shell) as the `notebook-content.ipynb` definition
+part, create it in Fabric and verify its saved cells and default lakehouse.
+Preserve the fixed validator, baseline (except MLV) and final check.
+
+Only [Challenge 04](../challenges/challenge-04.md#2-create-and-inspect-the-pipeline)
+uses pipeline mode, after all four portal checks. Map `bronze`, `silver`,
+`gold` and `mlv` to their actual notebook IDs in `out\bootcamp-notebook-ids.json`:
+
+```powershell
+python scripts\prepare-artifacts.py pipeline --workspace-id $workspaceId --notebook-ids out\bootcamp-notebook-ids.json --output out\bootcamp-pipeline
+```
+
+On pipeline creation approval, deploy `pl_bootcamp_build.request.json` from
+that directory, verify its wiring and stop. Do not schedule or run it.
 
 On retry, reconcile only items from the same confirmed setup; poll accepted
 operations rather than duplicate submissions. Skip identical files and stop
@@ -114,8 +132,8 @@ read-only helpers are included only where needed.
 For each challenge: propose, generate, approve creation, save, inspect in the portal,
 separately approve running, run and validate in the portal; then stop. Keep code,
 job status and actual check output. A submission is not completion.
-Fix generated code after an error; do not edit the spec, fixtures, validator
-or expected values to obtain a pass.
+On an error, report the failed step. Do not edit the spec, fixtures,
+validator or expected values to obtain a pass.
 
 `pl_bootcamp_build` runs Bronze, Silver, Gold and MLV serially with
 success-only dependencies. Trigger individual notebooks as they become
@@ -146,10 +164,9 @@ pipeline run is the mandatory rerun, with new input.
 
 The live build is limited to 45 minutes, including lakehouse creation, CSV
 uploads and Bronze creation/startup in Challenge 01's 13-minute slot. Each later
-notebook is created in its own challenge; Challenge 04 includes pipeline creation. If setup is blocked, ask the instructor; recovery code cannot replace
-missing resources, uploads or bindings. For a blocked implementation, follow
-[repair and recovery](../labs/bootcamp/recovery.md) and identify supplied or
-incomplete stages. Optional Challenges 05 and 06 are outside this time box.
+notebook is created in its own challenge; Challenge 04 includes pipeline
+creation. Mark unfinished stages incomplete. Optional Challenges 05 and 06
+are outside this time box.
 Allocate 13/7/8/17 minutes to Challenges 01/02/03/04. Start Challenge 04's pipeline immediately
 after the initial MLV portal check and separate pipeline creation/wiring
 approval; inspect only saved definitions and existing output
@@ -173,7 +190,7 @@ to implement it all.
 | Main step | Approval | Authorized work | Stop and inspect in Fabric |
 |---|---|---|---|
 | Challenge 01 lakehouse/files setup | `approve` | Create schema-enabled `lh_bootcamp`, five initial uploads and empty `changes/` | Verify files and schema support; no notebooks, tables or pipeline yet |
-| Current challenge's notebook | `approve` | Create only that notebook with reviewed NEW SQL and unchanged fixed cells, or update the same confirmed notebook after a repair | Open its binding and cells; do not run automatically |
+| Current challenge's notebook | `approve` | Save only that notebook with reviewed NEW SQL and unchanged fixed cells | Open its binding and cells; do not run automatically |
 | Current notebook run | `run` | Save any already-approved cells, check no writer is active, submit that notebook once and monitor it | Participant opens the completed run and reads the final fixed checks in the portal |
 | Challenge 04 pipeline creation | `approve` | After all four portal checks, create only the unscheduled serial pipeline using discovered notebook IDs | Inspect Bronze -> Silver -> Gold -> MLV, success-only edges, zero retries |
 | Challenge 04 change batch | `go` | Verify bytes, land the one immutable change file, run the existing pipeline once | Inspect each child's fixed output and the resulting history/MLV lineage |
@@ -185,7 +202,7 @@ blanket approval or change tenant/workspace permissions.
 
 Notebook creation is NOT run approval. The create prompt shows the plan,
 code, exact write set and proposed notebook before any remote write. After
-approval, use `prepare-artifacts.py shells --stage <current-stage>`, replace
+approval, use `scripts/prepare-artifacts.py shells --stage <current-stage>`, replace
 only its implementation placeholder with the reviewed SQL, preserve the
 description and fixed validator/baseline/check cells, deploy and stop.
 MLV has no baseline cell. Never create later challenges' shells, even empty ones.
@@ -208,10 +225,8 @@ fail the job on any mismatch. After a PASS, Copilot links the next challenge and
 The participant checks the portal before pasting its prompt; no extra
 acceptance message or automatic downstream action is required.
 
-Use `change: <what>` or `stop` instead of approving. For
-`repair: <actual exception>`, wait for terminal status, inspect persisted
-state, propose the smallest patch to generated SQL and obtain approval to
-save it, followed by a separate `run` approval. Never change fixtures,
+Use `change: <what>` or `stop` instead of approving. Any notebook edit
+requires approval to save and separate approval to run. Never change fixtures,
 specification, fixed checks, history or watermarks to manufacture a PASS.
 An output-retrieval failure is not an execution failure and does not authorize
 rerunning anything.
@@ -304,9 +319,7 @@ algorithm for multiple business events between watermarks.
 
 `lh_bootcamp` is an isolated staging lakehouse that can be rebuilt from the
 immutable CSVs, so there is no clone-and-promote step: each notebook iterates
-in place. The recovery plan is the explicit stage recovery in
-[repair and recovery](../labs/bootcamp/recovery.md), or a fresh empty
-workspace. Never delete or reset another layer's tables to make a rerun pass.
+in place. Never delete or reset another layer's tables to make a rerun pass.
 
 Every write has a stable business key and a stated rerun behavior. With no
 new input, Bronze, Silver and Gold table writes commit nothing; MLV definitions
@@ -620,10 +633,8 @@ After the change batch and one pipeline run, C003 has an expired and a
 current version (Amsterdam, Premium), C007 has one current version and C002 has
 no current version but keeps its history, in both `silver.customer_history`
 and `gold.dim_customer`; `gold.customer_current` has six rows. A partial change state
-is not a valid checkpoint. After a terminal pipeline failure, preserve the
-child error, approve a scoped repair to the failing notebook and explicitly
-approve one pipeline retry. Resume from persisted watermarks, with no
-competing writer. Failed output retrieval never authorizes a retry.
+is not a valid checkpoint. If a child fails, preserve its error and stop.
+Failed output retrieval never authorizes a retry.
 
 Idempotence means unchanged results: rerunning any Bronze, Silver or Gold
 notebook without new
@@ -636,7 +647,7 @@ nor are matching targets proof of CDF consumption.
 Each challenge starts with its goal, starting state, notebook and finish signal.
 Watch the brief demonstration, work in your own assigned workspace, then
 check your own output. The instructor's PASS is not your PASS. If a
-prerequisite fails, repair it or follow along without downstream writes.
+prerequisite fails, stop before any downstream writes.
 
 Fixed checks are mandatory. Extra inspection queries and warm no-op reruns
 are stretch work when they would delay the next stage; never start another
