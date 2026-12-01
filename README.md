@@ -42,10 +42,12 @@ Copilot reads the [spec](specs/bootcamp-lakehouse.spec.md) and
 
 Use **one Copilot conversation, one prompt at a time**. Ask what it will
 read, change and check before replying `approve`, `change: <what>` or `stop`.
-Approval permits only the displayed step. Code approval saves and runs one
-notebook; if submission is unavailable, use manual **Run all** instead,
-never both. Keep fixed cells unchanged. A running job or generated code is
-not a PASS; wait for your own actual output before continuing.
+Setup creates only the lakehouse/files. Each challenge creates only its own
+notebook after approval. Inspect it in Fabric, then separately approve `run`.
+If submission is unavailable, use manual **Run all** instead, never both.
+Keep fixed cells unchanged. Check actual PASS/row counts in Fabric Monitor;
+then paste the next challenge's prompt yourself. Copilot stops rather than
+starting the next layer.
 
 | Minutes | Challenge | Build | Success criteria |
 |---|---|---|---|
@@ -56,7 +58,8 @@ not a PASS; wait for your own actual output before continuing.
 | 35–43 | [Challenge 03: Gold from CDF](challenges/challenge-03.md) | Link O1003 to the version valid at purchase | Gold PASS; 9 facts, 16 units, 516.73 net; keys resolve. |
 | 43–60 | [Challenge 04: MLVs + changes](challenges/challenge-04.md) | Apply the batch and check current versus historical answers | MLVs reconcile; pipeline passes without rewriting O1003's history. |
 
-Use one Spark workload at a time; run the pipeline only **after all four checks pass**.
+Create the serial pipeline in Challenge 04 only **after all four portal checks pass**.
+Inspect its wiring first; `go` separately authorizes landing the change file and running it.
 
 ## Finish
 

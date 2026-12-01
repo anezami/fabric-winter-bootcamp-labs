@@ -8,55 +8,45 @@
 
 | Goal | Start | Open | Finish signal |
 |---|---|---|---|
-| Report each sale using the customer version valid at order time | Silver initial-load PASS | `nb_bootcamp_gold` | Gold PASS: 9 facts, 16 units, 516.73 net and five current watermarks |
+| Link sales to the customer version at purchase | Silver portal PASS | `nb_bootcamp_gold` | Gold portal PASS; 9 lines, 16 units, 516.73 net |
 
-**Watch, work, check:** watch the as-of join and touched-order filter, then
-review your own cells. Run Gold only after Silver passes. Keep the actual
-CDF bounds as evidence; matching totals alone do not prove incremental processing.
+**Watch, work, check:** watch the as-of join, approve only Gold creation,
+then separately run it and verify your own output.
+
+**Your route:** create only this notebook -> inspect -> approve one run ->
+validate in Fabric -> stop. The next notebook does not exist yet.
 
 ### The story behind the code
 
-**Story now:** Chloe (`C003`) is still Utrecht / Plus. Gold links October
-order `O1003` to that version. **Later, in Challenge 04,**
-Amsterdam / Premium will become current, but this sale must keep its
-original customer key. The time-range join makes that choice:
-
-```sql
-o.order_ts >= c.valid_from AND o.order_ts < c.valid_to
-```
-
-In plain language: use the customer row whose effective dates include the
-order date.
-
-The **grain** is one order line, not one customer. The star schema combines
-sales facts (what was sold) with dimensions (customer, product, store and
-date). This is how the business story becomes a reportable answer.
-
-Open `nb_bootcamp_gold`. It reads only Silver; session variables and
-temporary views do not carry over from other notebooks, so the generated
-cells declare what they need. Keep the fixed cells unchanged.
+**Story now:** O1003 is an October order. Its one-row-per-order-line facts must use
+Utrecht / Plus even after Chloe (`C003`) moves to Amsterdam / Premium in Challenge 04.
+The date-range join is
+`o.order_ts >= c.valid_from AND o.order_ts < c.valid_to`.
+In plain language: choose the customer row whose effective dates contain
+the order date.
+The grain is one order line. Facts record sales; dimensions describe the
+customer, product, store and date. This star schema makes the story reportable.
 
 ## Prompts
 
-### 1. Generate and run
+### 1. Propose this notebook
 
-Paste into the same **Copilot conversation**:
+Paste into the same Copilot conversation only after the previous challenge passes.
 
 ```text
-Use the spark-cli skill.
-Goal: build Gold in lh_bootcamp.
-Read Silver through table_changes().
-Generate NEW native Spark SQL as %%sql cells in nb_bootcamp_gold from spec
-sections 3, 6 and 8.
-Create only gold tables and their lab_ops watermarks.
-Validate with the fixed check and report its row counts.
-Preserve Bronze and Silver.
-Explain why O1003 links to Utrecht / Plus. Show cells and write set.
-Stop for my code approval.
+Use spark-cli.
+Goal: link each sale to the version valid at purchase in lh_bootcamp.
+Confirm Silver portal PASS. Read spec sections 1, 3, 6 and 8 and Silver table_changes().
+Generate NEW %%sql in only nb_bootcamp_gold; do not run it.
+Use prepare-artifacts.py shells --stage gold.
+Validate with fixed checks. Preserve other layers and fixed cells.
+Show plan, cells and write set. Stop for my notebook approval.
+After approval create/save only this notebook, give its portal link and stop.
 ```
 
-**Decision 7 · approve the Gold code.** Ask: “Does each sales line use the
-customer version valid at purchase, rather than today's profile?” Check:
+### 2. Approve creation, not execution
+
+Review the proposed code and write set:
 
 - Each generated cell is `%%sql` with a `-- Stage: gold - …` header.
 - It uses Silver `table_changes()` from each watermark + 1 to identify
@@ -74,10 +64,29 @@ customer version valid at purchase, rather than today's profile?” Check:
   not delete unrelated facts.
 - Each watermark advances only after its target write.
 
-Reply `change: <what>` or `approve`: as in Challenge 01, approval saves the
-cells and runs this notebook once, or gives you the cells to run manually.
+Reply `approve`, `change: <what>` or `stop`. Approval creates/saves only
+this notebook with the fixed cells; no run or downstream provisioning.
+Routine implementation details do not need separate approvals.
 
-### 2. Verify
+In Fabric open **nb_bootcamp_gold**, verify the default `lh_bootcamp`,
+reviewed SQL and unchanged fixed cells. It declares its own session state;
+temporary views do not survive between notebooks.
+
+### 3. Approve one run
+
+```text
+Goal: run only nb_bootcamp_gold once.
+Confirm Silver portal PASS, this notebook's binding and no active job.
+Stop for my run approval.
+On run, execute and monitor this notebook; validate its terminal job status.
+Preserve other resources. Give the Fabric run link.
+Then stop and direct me to Challenge 04; do not start it or create its notebook.
+```
+
+Reply `run`. If submission is unavailable and no job was accepted, use
+manual **Run all** instead; never both. Wait for completion.
+
+### 4. Verify
 
 These calls already wrap your generated cells in the shell; do not paste
 them as additional cells:
@@ -92,51 +101,36 @@ If time remains, an optional second **Run all** in the warm session lets the
 baseline find Gold current, so the check proves that your cells committed
 nothing.
 
-**Decision 8 · accept the result.** Compare the fixed output with the
-success criteria.
-
-**Stretch inspection:** query the star only after the job ends, with time
-remaining in an existing session. Do not start Spark just for this query:
-
-```sql
-SELECT d.date, f.store_id, f.channel, c.city, SUM(f.net_amount) AS net_amount
-FROM gold.fact_sales f
-JOIN gold.dim_date d ON d.date_key = f.date_key
-JOIN gold.dim_customer c ON c.customer_sk = f.customer_sk
-GROUP BY d.date, f.store_id, f.channel, c.city
-ORDER BY d.date;
-```
-
-Output equality alone cannot prove the method used CDF: keep the generated
-code and the consumed version ranges (the `lab_ops.cdf_watermarks` rows) as
-evidence. Compare with the success criteria and accept by pasting the
-[Challenge 04](challenge-04.md) prompt.
+In **Fabric > Monitor > your notebook run > run snapshot > final check
+cell**, read the actual PASS lines and row counts below. For a manual run,
+use that notebook's output. A Completed status or chat summary is not proof.
+**Stretch inspection:** inspect tables through the lakehouse explorer after completion; extra
+queries are stretch work, not reasons to start another Spark session.
 
 ## Success criteria
 
-* Actual `PASS: bootcamp gold contract, initial load (fixed read-only checks)`
+- Actual `PASS: bootcamp gold contract, initial load (fixed read-only checks)`
   and `PASS: bootcamp gold was built or brought to contract by this run`.
   An optional second **Run all** in the warm session prints
   `PASS: bootcamp gold was already current and the rerun changed nothing`.
-* Gold dimensions equal Silver; `dim_date` covers 2026-10-10 to 2026-10-16.
-* `fact_sales` has 9 lines, 16 units and 516.73 net sales with as-of
+- Gold dimensions equal Silver; `dim_date` covers 2026-10-10 to 2026-10-16.
+- `fact_sales` has 9 lines, 16 units and 516.73 net sales with as-of
   customer keys.
-* The five Silver-to-Gold watermarks equal the Silver versions; the consumed
+- The five Silver-to-Gold watermarks equal the Silver versions; the consumed
   version ranges are in the generated code and the watermark rows.
-* The `bootcamp gold rows validated: ...` line lists the row count of every
+- The `bootcamp gold rows validated: ...` line lists the row count of every
   table the check read.
-* Gold tables and columns carry comments; code is documented native Spark
+- Gold tables and columns carry comments; code is documented native Spark
   SQL. Save evidence and tick your tasks.
 
 ## If blocked
 
-On failure, reply `repair: <actual error>`, approve the patch and rerun.
+On failure, reply `repair: <actual error>`, approve the patch to save it, then separately approve one run.
 Never reset watermarks, overwrite history or relax the contract to pass; see
-[repair and recovery](../labs/bootcamp/recovery.md). Do not run the full
-pipeline until Challenge 04.
+[repair and recovery](../labs/bootcamp/recovery.md). Do not run the full pipeline until Challenge 04.
 
-Continue to [Challenge 04](challenge-04.md) only after your Gold PASS. If Gold
-has not passed, repair it or watch without starting Challenge 04.
+**Stop here.** Copilot links [Challenge 04](challenge-04.md) and stops. After
+your portal check, open it and paste the next prompt yourself.
 
 ## Learning resources
 

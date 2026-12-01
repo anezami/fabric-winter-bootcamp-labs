@@ -1,14 +1,14 @@
 # Bronze plan (Challenge 01, part 2)
 
 Sources: spec sections 3 and 4. Status: design only. The cells are generated
-at the Bronze prompt, which then stops at Decision 2.
+at the Bronze prompt, which then stops for notebook creation approval.
 
 ## Engine
 
 - Notebook: `nb_bootcamp_bronze`, bound to `lh_bootcamp`.
 - Language: native Spark SQL `%%sql` cells, each with a
   `-- Stage: bronze - ...` header.
-- Execution: one RunNotebook job after code approval.
+- Execution: one RunNotebook job after separate `run` approval.
 
 ## Tables
 
@@ -54,12 +54,15 @@ of properties.
 
 ## Run and evidence
 
-After approval:
-1. Replace only the placeholder cell, then read the notebook back.
-2. Confirm that no job is running.
-3. Submit RunNotebook once and poll every 10-30 seconds.
-4. Record the job ID, the status and the actual fixed-check output.
-5. Stop at Decision 3.
+1. After notebook approval, use `prepare-artifacts.py shells --stage bronze`,
+   replace only the placeholder and create the reviewed notebook. Read back
+   its binding and fixed cells, give the portal link, and stop.
+2. The participant inspects the notebook and separately approves `run`.
+3. Check there is no active job; submit only Bronze once and monitor it.
+   If submission is unsupported and no job was accepted, use manual **Run all**
+   instead, never both.
+4. Report terminal status and the run link. The participant inspects the
+   actual PASS lines and row counts in the portal before starting Challenge 02.
 
 ## Risks
 

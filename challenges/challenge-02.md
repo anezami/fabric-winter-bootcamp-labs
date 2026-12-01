@@ -8,59 +8,49 @@
 
 | Goal | Start | Open | Finish signal |
 |---|---|---|---|
-| Give each customer version a stable key and preserve history | Bronze initial-load PASS | `nb_bootcamp_silver` | Silver PASS, six history versions and five current watermarks |
+| Keep dated customer versions | Bronze portal PASS | `nb_bootcamp_silver` | Silver portal PASS; six history rows |
 
-**Watch, work, check:** watch the key choice and one SCD2 close/open operation.
-Choose your strategy, approve your cells and run only Silver. Wait for your
-own PASS before Gold; do not copy another participant's keys or results.
+**Watch, work, check:** watch the customer-key trade-off, approve your
+Silver notebook, then separately run it and inspect the output.
+
+**Your route:** create only this notebook -> inspect -> approve one run ->
+validate in Fabric -> stop. The next notebook does not exist yet.
 
 ### The story behind the code
 
-**Story now:** Chloe (`C003`) is Utrecht / Plus; her order `O1003` is dated
-11 October. This run creates six current customer versions, including hers.
-**Later, in Challenge 04,** the November file will make the same code close her
-Utrecht version and open Amsterdam / Premium without erasing the old one.
-
-Keeping dated versions is **SCD2**. CDF tells Silver which Bronze rows
-changed; a watermark is its saved processing bookmark. Build that handling
-now; do not expect two Chloe rows yet.
-
-Open `nb_bootcamp_silver`. It has its own description, validator, fixed
-baseline cell and fixed check cell; session variables and temporary views do
-not carry over from Bronze, so the generated cells declare what they need.
+**Story now:** Chloe (`C003`) is still Utrecht / Plus, one of six current
+versions; her October order is `O1003`. Build the SCD2 close/open logic now.
+Only Challenge 04's change file makes Amsterdam / Premium current.
+SCD2 keeps dated versions instead of overwriting history. CDF lists changed
+Bronze rows; each watermark is Silver's saved processing bookmark.
 
 ## Prompts
 
-### 1. Choose the key, generate and run
+### 1. Propose this notebook
 
-Paste into the same **Copilot conversation**:
+Paste into the same Copilot conversation only after the previous challenge passes.
 
 ```text
-Use the spark-cli skill.
-Goal: build Silver in lh_bootcamp. First ask me to choose the customer_sk
-strategy (decision 4).
-Read Bronze through table_changes().
-Generate NEW Spark SQL as %%sql cells in nb_bootcamp_silver from spec
-sections 3 and 5.
-Create only silver tables and their lab_ops watermarks.
-Validate with the fixed check and report its row counts.
-Preserve Bronze.
-Explain the close/open of C003's Utrecht history.
-Show the cells and exact write set. Stop for my code approval.
+Use spark-cli.
+Goal: preserve dated customer versions in lh_bootcamp.
+Confirm Bronze portal PASS. Read spec sections 1, 3 and 5 and Bronze table_changes().
+Generate NEW %%sql in only nb_bootcamp_silver; do not run it.
+Use prepare-artifacts.py shells --stage silver.
+Include a recommended customer_sk strategy and explain the alternative.
+Validate with fixed checks. Preserve other layers and fixed cells.
+Show plan, cells and write set. Stop for my notebook approval.
+After approval create/save only this notebook, give its portal link and stop.
 ```
 
-**Decision 4 · choose the customer key.** `customer_id` identifies Chloe;
-`customer_sk` identifies one dated version of Chloe. Both options satisfy the
-contract (a unique, non-null BIGINT); Gold copies the key unchanged. Ask
-Copilot to explain the trade-off before replying `A` or `B`:
+### 2. Approve creation, not execution
 
-- **A:** `xxhash64(customer_id, valid_from)`: deterministic, so a rebuild
-  reproduces the same keys.
-- **B:** the current maximum `customer_sk` plus `row_number()`: a compact
-  sequence whose values depend on processing order.
+The plan recommends **A:** `xxhash64(customer_id, valid_from)` for
+deterministic rebuilds. **B:** current maximum plus `row_number()` is a
+compact sequence dependent on processing order. Both are unique non-null
+BIGINT keys. Accept A with notebook approval or request B using `change:`
+before approving. There is no separate compulsory key-choice question.
 
-**Decision 5 · approve the Silver code.** Ask: “Does this preserve the old
-version and move the bookmark only after saving the result?” Check:
+Review the proposed code and write set:
 
 - Each generated cell is `%%sql` with a `-- Stage: silver - …` header.
 - It reads only Bronze through `table_changes()` from each watermark + 1,
@@ -72,14 +62,33 @@ version and move the bookmark only after saving the result?” Check:
   no `mergeSchema` or schema auto-merge.
 - SCD2: a MERGE closes the current version, then an INSERT opens the new one;
   `valid_from`/`valid_to` come from `effective_at`; an open version ends at
-  `9999-12-31`; `customer_sk` follows your decision 4.
+  `9999-12-31`; `customer_sk` follows your approved strategy.
 - No Gold or MLV code in any cell, including the fixed baseline and check
   cells.
 
-Reply `change: <what>` or `approve`: as in Challenge 01, approval saves the
-cells and runs this notebook once, or gives you the cells to run manually.
+Reply `approve`, `change: <what>` or `stop`. Approval creates/saves only
+this notebook with the fixed cells; no run or downstream provisioning.
+Routine implementation details do not need separate approvals.
 
-### 2. Verify and explain
+In Fabric open **nb_bootcamp_silver**, verify the default `lh_bootcamp`,
+reviewed SQL and unchanged fixed cells. It declares its own session state;
+temporary views do not survive between notebooks.
+
+### 3. Approve one run
+
+```text
+Goal: run only nb_bootcamp_silver once.
+Confirm Bronze portal PASS, this notebook's binding and no active job.
+Stop for my run approval.
+On run, execute and monitor this notebook; validate its terminal job status.
+Preserve other resources. Give the Fabric run link.
+Then stop and direct me to Challenge 03; do not start it or create its notebook.
+```
+
+Reply `run`. If submission is unavailable and no job was accepted, use
+manual **Run all** instead; never both. Wait for completion.
+
+### 4. Verify and explain
 
 These calls already wrap your generated cells in the shell; do not paste
 them as additional cells:
@@ -94,48 +103,34 @@ If time remains, an optional second **Run all** in the warm session lets the
 baseline find Silver current, so the check proves that your cells committed
 nothing.
 
-**Decision 6 · accept the result.** Compare the fixed output with the
-success criteria; inspect the outcome, not just the code.
-
-**Stretch inspection:** use this query only if the job has ended and time
-remains in an existing session. Do not start Spark just for this query:
-
-```sql
-SELECT customer_id, customer_sk, city, loyalty_tier,
-       valid_from, valid_to, is_current, source_commit_version
-FROM silver.customer_history
-ORDER BY customer_id, valid_from;
-```
-
-Explain why an attribute change closes a version instead of overwriting it,
-and why facts will join on a surrogate key valid at the order timestamp.
-Compare with the success criteria and accept by pasting the
-[Challenge 03](challenge-03.md) prompt.
+In **Fabric > Monitor > your notebook run > run snapshot > final check
+cell**, read the actual PASS lines and row counts below. For a manual run,
+use that notebook's output. A Completed status or chat summary is not proof.
+**Stretch inspection:** inspect tables through the lakehouse explorer after completion; extra
+queries are stretch work, not reasons to start another Spark session.
 
 ## Success criteria
 
-* Actual `PASS: bootcamp silver contract, initial load (fixed read-only checks)`
+- Actual `PASS: bootcamp silver contract, initial load (fixed read-only checks)`
   and `PASS: bootcamp silver was built or brought to contract by this run`.
   An optional second **Run all** in the warm session prints
   `PASS: bootcamp silver was already current and the rerun changed nothing`.
-* Typed products, stores, orders and order lines match every source value.
-* Six customer versions have unique BIGINT keys from your chosen strategy,
+- Typed products, stores, orders and order lines match every source value.
+- Six customer versions have unique BIGINT keys from your chosen strategy,
   exact validity bounds, current flags and Bronze source commit versions.
-* CDF is enabled on all five Silver tables; the five Bronze-to-Silver
+- CDF is enabled on all five Silver tables; the five Bronze-to-Silver
   watermarks equal the Bronze versions.
-* The `bootcamp silver rows validated: ...` line lists the row count of every
+- The `bootcamp silver rows validated: ...` line lists the row count of every
   table the check read.
-* Code is documented native Spark SQL. Save output and tick your tasks.
+- Code is documented native Spark SQL. Save output and tick your tasks.
 
 ## If blocked
 
-On failure, reply `repair: <actual error>`, approve the patch to the generated
-code and rerun the notebook. Never recreate history, reset watermarks or
-change expected results; see
-[repair and recovery](../labs/bootcamp/recovery.md).
+On failure, reply `repair: <actual error>`, approve the generated-code patch, then separately approve one run. Never recreate history, reset watermarks or
+change expected results; see [repair and recovery](../labs/bootcamp/recovery.md).
 
-Continue to [Challenge 03](challenge-03.md) only after your Silver PASS. If
-Silver has not passed, repair it or watch without running Gold.
+**Stop here.** Copilot links [Challenge 03](challenge-03.md) and stops. After
+your portal check, open it and paste the next prompt yourself.
 
 ## Learning resources
 

@@ -1,12 +1,12 @@
 # Setup plan (Challenge 01, part 1)
 
-Sources: spec section 1 and `labs/bootcamp/setup.md` steps 1-4.
+Sources: spec section 1 and `labs/bootcamp/setup.md` steps 1-2.
 
 ## Confirm the target (read-only)
 
 Confirm the signed-in identity and its access to the assigned empty
 workspace. Check that its assigned Fabric capacity is active; sharing is fine.
-Show the participant the target and proposed `lh_bootcamp` before Decision 1.
+Show the participant the target and proposed `lh_bootcamp` before setup approval.
 Keep actual IDs and preflight evidence in ignored `out/` files.
 
 ## Engine
@@ -16,8 +16,6 @@ Keep actual IDs and preflight evidence in ignored `out/` files.
 - OneLake DFS uses the storage token audience.
 - The signed-in CLI identity supplies tokens at runtime. They stay in
   memory and are never printed or saved.
-- `labs/bootcamp/prepare-artifacts.py` builds the shells and the pipeline
-  payload locally.
 - Setup starts no Spark.
 
 ## Write set (exactly)
@@ -27,22 +25,12 @@ Keep actual IDs and preflight evidence in ignored `out/` files.
 | W1 | Lakehouse `lh_bootcamp` with `creationPayload.enableSchemas=true`. Fabric adds its SQL analytics endpoint automatically. | Operation Succeeded; `properties.defaultSchema` present |
 | W2 | Folders `Files/bootcamp/initial/` and `Files/bootcamp/changes/` (the latter stays empty) | Directory listing |
 | W3 | `customers.csv`, `products.csv`, `stores.csv`, `orders.csv` and `order_lines.csv` in `Files/bootcamp/initial/` | Read back; size and SHA-256 equal the committed bytes |
-| W4 | Notebooks `nb_bootcamp_bronze`, `nb_bootcamp_silver`, `nb_bootcamp_gold` and `nb_bootcamp_mlv`, from `out\bootcamp-shells` | `getDefinition` (see W4 checks below) |
-| W5 | DataPipeline `pl_bootcamp_build`, from `out\bootcamp-pipeline` | `getDefinition` (see W5 checks below) |
 
-W4 checks: the `lh_bootcamp` binding; description, validator, baseline,
-placeholder and check cells in order; fixed cells byte-equal to the local
-shell; layer isolation.
-
-W5 checks: Bronze -> Silver -> Gold -> MLV; success-only dependencies;
-0 retries; unscheduled.
-
-Local only: `out\` holds the shells, the pipeline payload, the upload bytes,
-`bootcamp-notebook-ids.json` and `bootcamp-setup.json`.
+Local only: keep the upload bytes and `bootcamp-setup.json` in `out\`.
 
 Excluded:
 - Spark sessions
-- notebook or pipeline runs, and schedules
+- notebook and pipeline creation, runs and schedules
 - tables
 - `customer_changes.csv` (Challenge 04)
 - permissions, capacities and other workspaces
@@ -53,10 +41,8 @@ Excluded:
    and its active Fabric capacity assignment. Stop if any check fails.
 2. W1, then verify schema support.
 3. W2 and W3, then verify every byte.
-4. Build the shells, then W4. Read each notebook back and save
-   `out\bootcamp-notebook-ids.json`.
-5. Build the pipeline, then W5. Read it back.
-6. At the setup checkpoint, save `out\bootcamp-setup.json` and stop.
+4. Save `out\bootcamp-setup.json` and stop for inspection of the lakehouse
+   and files. Only the separate Bronze prompt starts notebook creation.
 
 ## Risks
 

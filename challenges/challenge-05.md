@@ -14,8 +14,8 @@ compare its actual outputs against the same fixed contracts.
 ### 1. Prepare a fresh target
 
 This challenge starts from the
-[Challenge 01 setup checkpoint](../labs/bootcamp/setup.md#4-wire-the-serial-pipeline):
-staged CSVs and empty notebook implementations, with no built tables.
+[Challenge 01 setup checkpoint](../labs/bootcamp/setup.md#2-create-the-lakehouse-and-stage-inputs):
+five staged CSVs and an empty changes folder, with no notebooks, tables or pipeline yet.
 Do not overwrite your completed live build. For a separate replay, ask the
 instructor to assign a fresh empty workspace on an active Fabric capacity.
 Confirm the new target, then run only the
@@ -24,8 +24,7 @@ Bronze prompt.
 Do not reset resources, create workspaces or change capacity yourself.
 
 Confirm identity, assigned workspace, isolated schema-enabled `lh_bootcamp`,
-active Fabric capacity, five staged initial CSVs, four bound shells and their
-serial pipeline. Do not overlap an Osmos task with other notebook/pipeline writers.
+active Fabric capacity and staged initial CSVs. Do not overlap an Osmos task with other notebook/pipeline writers.
 
 Use the public `project-osmos` skill from
 [Skills for Fabric](https://github.com/microsoft/skills-for-fabric).
@@ -41,8 +40,8 @@ goal, sources, transformations, outputs, validation and constraints.
 
 ```text
 Use project-osmos.
-Goal: build the isolated Zava sales lakehouse in my confirmed assigned
-workspace and fresh lh_bootcamp, following specs/bootcamp-lakehouse.spec.md.
+Goal: build the isolated Zava sales lakehouse in my assigned workspace and
+lh_bootcamp, following specs/bootcamp-lakehouse.spec.md.
 Read the CSVs in Files/bootcamp/initial/ and, after the first build, land and
 read data/bootcamp/changes/customer_changes.csv in Files/bootcamp/changes/.
 Apply raw Bronze with CDF; typed Silver with SCD2 customer history fed by
@@ -50,8 +49,9 @@ Bronze CDF; a documented Gold star maintained from Silver CDF and current
 Silver rows.
 Create or update the Bronze, Silver, Gold and lab_ops tables, and
 gold.sales_daily and gold.customer_current as Fabric materialized lake views
-over Silver. Use the four setup notebooks (Bronze, Silver, Gold, MLV), each
-writing only its own layer, as native Spark SQL (%%sql cells with -- Stage:
+over Silver. Create each notebook only at its own approved layer gate
+(prepare-artifacts.py shells --stage <stage>), each writing only its own
+layer, as native Spark SQL (%%sql cells with -- Stage:
 comments; PySpark only where SQL cannot), with fixed validation in each.
 Keep the fixed validator, baseline and check cells unchanged.
 Write pattern: create each Bronze table once; merge Silver and Gold on stable
@@ -65,19 +65,23 @@ watermarks, replay, and MLV totals and lineage, using only each stage's fixed
 checks, even among unused definitions. Report row counts per table and
 inserted, updated, deleted and unchanged counts per MERGE where Spark returns
 them; rejected: none.
-Preserve the OneLake CSVs and the setup pipeline wiring. Write only to
-lh_bootcamp schemas bronze, silver, gold and lab_ops. Touch no other
+Preserve the OneLake CSVs, existing notebook bindings and lh_zava. Write only
+to lh_bootcamp schemas bronze, silver, gold and lab_ops. Touch no other
 workspace, capacity or permission. Add no data-quality quarantine. Do not rely
 on shared session state or promise session reuse.
 Confirm the plan and exact write set before execution; stop on a CDF
 retention gap or unsupported MLV feature.
-Keep the spec's decision moments: ask for the customer-key choice, stop for
-each layer's code approval, and wait for my go before landing the change file
-and running the pipeline. Continue within this same task after each approval.
+Keep the spec's major-step approvals. Recommend a customer key with its
+alternative in the Silver plan. Stop for each notebook's creation approval,
+then separately for run approval. Show its portal link; stop until I confirm
+the actual portal PASS and explicitly start the next layer. Create no later
+notebook early. After four checks, stop for pipeline creation approval;
+only my later go permits landing changes and running it. Use the same task.
 ```
 
 One task does not mean unrestricted execution. Review the plan, choose the
-key and approve each layer separately. The initial four checks must pass
+key and approve each notebook's creation and run separately. Inspect each portal
+result before starting the next layer in the same task. The initial four checks must pass
 before the change-file `go`. If the connected executor cannot pause at those
 boundaries, stop and report that limitation rather than waive approval.
 Keep the task ID for follow-up; inspect its status rather than submitting

@@ -9,8 +9,10 @@
 
 Prepare tools and access before the session. Begin the live build with an
 **empty workspace** assigned to an active Fabric capacity. Shared capacity is fine.
-Challenge 01 creates the lakehouse, stages the five initial CSVs and provisions
-shells/pipeline; setup and cold Spark startup count inside the 45-minute build.
+Challenge 01 sets up the lakehouse and files, then creates Bronze. Each later
+notebook is created in its own challenge; the pipeline is created in
+Challenge 04. All provisioning, approvals and cold startup count inside the
+45-minute build.
 
 ### How you and Copilot work together
 
@@ -44,6 +46,12 @@ dialogs must match that scope; do not enable blanket approvals to save time.
 Here `stop` declines the pending step; it does not cancel an already-running
 Fabric job. Keep its job ID and monitor it or request a scoped cancellation;
 do not submit another job while it runs.
+
+Notebook approval creates/saves only the current notebook. Inspect it in
+Fabric, then use the separate run prompt and reply `run`. After completion,
+open **Monitor > notebook run > run snapshot > final check cell** and verify
+actual PASS lines and row counts. Paste the next challenge's prompt yourself only
+after this check; Copilot must stop rather than start the next layer.
 
 ## Prompts
 
@@ -115,8 +123,8 @@ Do not delete, reset or overwrite anything.
 Do not create a lakehouse, upload CSVs, provision notebooks/pipelines, create
 tables or start Spark during pre-work. Do not load prepared transformations.
 The [Challenge 01 setup prompt](challenge-01.md) performs
-[setup](../labs/bootcamp/setup.md) after approval and selects each shell's
-unchanged stage sections from the
+steps 1-2 of [setup](../labs/bootcamp/setup.md) after approval. Each
+notebook-creation prompt selects only its stage's unchanged sections from the
 [validator](../labs/bootcamp/validate-lakehouse.py).
 
 ## Terms you will meet
@@ -151,6 +159,14 @@ Amsterdam / Premium.
 
 If anything is blocked, ask the instructor before starting. Do not change
 workspaces, capacities or permissions yourself.
+
+The facilitator must rehearse the **empty-workspace setup prompt through
+final checks**, including every decision moment and cold startup. Historical
+rehearsals do not establish the completion time of this beginner-paced route.
+
+The [stage recovery procedure](../labs/bootcamp/recovery.md) is a recovery option only.
+Record supplied stages, keep fixed checks, and respect the hard stop at minute
+60. Never silently replace a failed live build with prepared code.
 
 ## Learning resources
 

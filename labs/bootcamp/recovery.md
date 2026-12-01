@@ -14,9 +14,10 @@ setup's items and bindings before retrying. Reuse matching items and skip
 identical uploads; stop on conflicts. Do not duplicate creates, overwrite
 files or reset another build. Ask the instructor about access/capacity blocks.
 
-The [Challenge 01 setup checkpoint](setup.md#4-wire-the-serial-pipeline) must
-be complete before transformation recovery: supplied code cannot replace a
-missing lakehouse, input files or notebook bindings.
+The [lakehouse/files checkpoint](setup.md#2-create-the-lakehouse-and-stage-inputs)
+and current challenge's notebook creation must be complete before transformation
+recovery: supplied code cannot replace missing resources or bindings.
+No pipeline is required before Challenge 04; do not create later notebooks early.
 
 ## Repair your generated code
 
@@ -29,11 +30,14 @@ Fix only my generated implementation to satisfy the unchanged bootcamp spec
 and validator. Use the actual error below and inspect persisted state.
 Do not edit source CSVs/checks, drop tables, reset history or watermarks,
 or create another workspace. Explain the root cause and show the smallest
-patch and exact write set. Stop for approval before executing it.
+patch and exact write set. Stop for patch approval to save it.
+Do not run it; wait for separate run approval afterward.
 ```
 
-Before the change-batch pipeline, approve the patch and run only the affected
-stage and its unchanged checks. After a terminal pipeline failure, use
+Before the change-batch pipeline, approve the patch to save it, then separately
+approve running only the affected stage and its unchanged checks. Verify
+actual portal PASS and stop until you paste the next challenge's prompt.
+After a terminal pipeline failure, use
 [Challenge 04's repair and explicitly approved pipeline retry](../../challenges/challenge-04.md#if-blocked).
 Keep the error and result locally. Do not start a competing job, or retry
 because output retrieval failed.

@@ -191,8 +191,13 @@ def main():
     parser.add_argument("--workspace-id", required=True, type=guid)
     parser.add_argument("--lakehouse-id", type=guid)
     parser.add_argument("--notebook-ids", type=Path, help="Local JSON mapping stage names to discovered item IDs")
+    parser.add_argument("--stage", choices=STAGES, help="Required for shells: emit only this lab's notebook")
     parser.add_argument("--output", type=Path, required=True, help="New or empty local output folder")
     args = parser.parse_args()
+    if args.mode == "shells" and not args.stage:
+        parser.error("--stage is required for shells; create only the current lab's notebook")
+    if args.mode != "shells" and args.stage:
+        parser.error("--stage is only supported for shells")
     if args.output.exists() and any(args.output.iterdir()):
         parser.error("--output must be a new or empty folder; existing artifacts are not overwritten")
     if args.mode == "shells" and not args.lakehouse_id:
@@ -209,7 +214,7 @@ def main():
             "definition": envelope(content, "pipeline-content.json"),
         })
     else:
-        for stage in STAGES:
+        for stage in (args.stage,):
             content = notebook(stage, args.workspace_id, args.lakehouse_id)
             write_new(args.output / f"{NAMES[stage]}.ipynb", content)
             write_new(args.output / f"{NAMES[stage]}.request.json", {

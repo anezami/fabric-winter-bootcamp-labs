@@ -9,164 +9,131 @@
 
 | Goal | Start | Open | Finish signal |
 |---|---|---|---|
-| Land a replayable source, without changing its meaning | Empty assigned workspace on an active Fabric capacity | Copilot at repo root, then `nb_bootcamp_bronze` | Setup verified and Bronze initial-load PASS |
+| Keep the original evidence | Empty assigned workspace | `lh_bootcamp`, then `nb_bootcamp_bronze` | Bronze portal PASS; counts 6/4/2/7/9 |
 
-**Watch, work, check:** watch the instructor's setup approval, then use your
-own workspace name. While your job runs, review the generated cells and wait;
-do not launch another run. Your own PASS, not the instructor's, unlocks
-Challenge 02.
+**Watch, work, check:** watch the target approval, create only Bronze,
+then check your own run output before opening Silver.
 
-**Story now:** keep Chloe (`C003`)'s original Utrecht / Plus row and October
-order `O1003` as received. Her Amsterdam / Premium change is still only a
-local file; do not upload it until Challenge 04.
+**Story now:** Chloe (`C003`) is Utrecht / Plus and order `O1003` is in
+October. The November file that moves her to Amsterdam / Premium stays local
+until Challenge 04.
 
-Start Copilot from the repo root with your assigned **empty workspace**.
-No lakehouse, uploaded files, notebooks or warm Spark session are required yet.
-This slot includes
-[setup](../labs/bootcamp/setup.md), cold startup and the generated Bronze
-ingestion.
+**Your route:** approve lakehouse/files -> approve Bronze notebook -> inspect
+it in Fabric -> approve one run -> validate in the portal -> open Challenge 02.
+Use one interactive Copilot conversation at the repository root. Paste only
+the current prompt, not the whole page. No Silver, Gold or MLV notebooks,
+code or tables, and no pipeline, are created in this challenge.
 
 ## Prompts
 
-**Your actions:** paste setup → review and approve → wait for the setup
-checkpoint → paste Bronze → review and approve → wait for your Bronze PASS.
-Paste the `text` blocks into **Copilot**, not PowerShell or a Fabric cell.
-Use the same conversation for all four challenges. Copilot reads the
-[spec](../specs/bootcamp-lakehouse.spec.md), writes the plan/tasks and
-stops for your decision; you do not need to memorize its eleven checkpoints.
-See [how to work with Copilot](challenge-00.md#how-you-and-copilot-work-together)
-if this is new to you.
-
 ### 1. Set up the lakehouse
 
-Replace the workspace placeholder and paste:
+Replace the placeholder with your assigned empty workspace's name.
 
 ```text
-Use the spark-cli skill.
-Goal: set up lh_bootcamp in my assigned workspace <assigned workspace name>,
-which starts empty on an active Fabric capacity. Shared capacity is valid.
-Run az account show; confirm workspace, capacity assignment, Active status and contents.
-Propose the plan and tasks from specs/bootcamp-lakehouse.spec.md, save them
-under specs/plans/ and show the setup write set from labs/bootcamp/setup.md.
-Stop for my setup approval.
-Then run setup.md steps 2-4; validate the setup checkpoint.
-Preserve other workspaces, capacities and permissions.
-Do not generate Bronze code yet.
+Use spark-cli.
+Goal: set up lh_bootcamp in <assigned workspace name>, which starts empty
+on an active Fabric capacity. Shared capacity is valid.
+Run az account show; confirm identity, capacity and contents.
+Read specs/bootcamp-lakehouse.spec.md and labs/bootcamp/setup.md steps 1-2.
+Show the plan and lakehouse/files write set. Stop for my setup approval.
+After approval create only the lakehouse, five initial uploads and empty
+changes folder; validate their bytes and stop.
+Preserve other resources. No notebooks, tables or pipeline yet.
 ```
 
-**Decision 1 · setup go/no-go.** Check the signed-in identity, the assigned
-empty workspace and its active capacity. The write set must be exactly one
-schema-enabled `lh_bootcamp`, five uploads, an empty `changes/` folder, four
-empty notebooks and their pipeline, in your assigned workspace only. Then
-reply `approve`. Setup approval does not authorize running transformations.
+**Approve setup.** Check your identity, workspace and active capacity. Reply
+`approve`, `change: <what>` or `stop`. Routine discovery, file checks and
+polling are one approved step, not a question for every API call.
+Setup approval does not authorize running transformations.
 
-Copilot creates the lakehouse with `creationPayload.enableSchemas=true`,
-uploads the five initial CSVs, deploys the bound shells with
-`prepare-artifacts.py shells`, wires the pipeline with
-`prepare-artifacts.py pipeline` and stops at the setup checkpoint.
-The four notebooks contain checks and a placeholder, not finished
-transformations. Do not click **Run all** yet.
+In Fabric open the workspace and `lh_bootcamp`. Confirm
+`creationPayload.enableSchemas=true` was used; the lakehouse has schemas.
+Copilot uploads the five initial CSVs and verifies their bytes. In **Files >
+bootcamp > initial** check customers, products, stores, orders and order_lines.
+**Files > bootcamp > changes** must exist and be empty. No notebook or
+pipeline should exist yet. [Setup reference](../labs/bootcamp/setup.md).
 
-### 2. Generate and run Bronze
+### 2. Create only the Bronze notebook
 
 ```text
-Use the spark-cli skill.
-Goal: build Bronze in lh_bootcamp.
-Read the five CSVs in Files/bootcamp/initial/.
-Generate NEW native Spark SQL as %%sql cells in nb_bootcamp_bronze from spec
-sections 3 and 4.
-Create only bronze tables.
-Validate with the fixed check and report its row counts.
-Preserve the CSVs and the other notebooks.
-Show the plan, cells and exact write set. Stop for my code approval.
+Use spark-cli.
+Goal: create only nb_bootcamp_bronze for lh_bootcamp; do not run it.
+Read spec sections 1, 3 and 4 and Files/bootcamp/initial/.
+Generate NEW Spark SQL %%sql cells to create only bronze tables;
+validate with fixed checks on run.
+Use prepare-artifacts.py shells --stage bronze.
+Preserve files and fixed checks; create no downstream notebooks or pipeline.
+Show plan, cells and write set. Stop for my notebook approval.
+After approval save this notebook, give its portal link and stop.
 ```
 
-**Decision 2 · approve the Bronze code.** First ask: “Does this keep the
-source unchanged, write only Bronze and check the result?” Review Copilot's
-proposed cells against this checklist. The notebook still contains its placeholder until
-you approve; Copilot saves the new cells only after approval:
+**Approve notebook creation.** Review raw STRING columns plus `_ingested_at`,
+`_source_file`, `_batch_id`; CDF enabled at table creation; stable-key MERGE
+with its source inline in `USING (...)`, never a temporary view. No
+`mergeSchema` or schema auto-merge, no invented repairs, and no Silver/Gold
+references anywhere in the notebook. Generated cells start with `%%sql`
+and `-- Stage: bronze - ...`. Reply `approve` to create/save it, **not run it**.
 
-- Native Spark SQL: each cell starts with `%%sql` and a
-  `-- Stage: bronze - …` header; any PySpark is justified in that header.
-- Writes only `bronze`, keeps source Files immutable, preserves raw values as
-  strings with the audit columns and invents no DQ-repair rules; CDF is
-  enabled when each table is created.
-- Reruns are safe and schemas stay locked: raw tables are created only if
-  missing, change events are inserted only if new, and there is no
-  `mergeSchema` or schema auto-merge. A header mismatch stops the run.
-- `customers_current` is applied with a keyed MERGE whose source is written
-  inline in `USING (...)`, never a temporary view.
-- No Silver, Gold or MLV code or table references in any cell, including the
-  fixed baseline and check cells.
+### 3. Inspect, then run Bronze
 
-Reply `change: <what>` to regenerate, or `approve`. Approval authorizes one
-run: Copilot saves the cells between the fixed baseline cell and the final
-fixed check cell, confirms no job is running, triggers only
-`nb_bootcamp_bronze`, monitors it and shows the actual check output. The same
-applies to every challenge.
+In the portal open **nb_bootcamp_bronze**. Verify its default lakehouse is
+your `lh_bootcamp`, its reviewed SQL is present, and the description and
+fixed validator, baseline and final check cells are unchanged. Later
+notebooks must still be absent. Then paste:
 
-If notebook submission is unavailable, Copilot gives you the cells instead:
-paste them in place of the placeholder, between the fixed baseline cell and
-the final check, and run all cells in order. Do not execute both paths. Keep
-code and output.
+```text
+Goal: run only nb_bootcamp_bronze once.
+Confirm its binding, reviewed cells and no active job.
+Stop for my run approval.
+On run, execute and monitor this notebook; validate its terminal job status.
+Preserve all other resources. Give the Fabric run link.
+Then stop and direct me to Challenge 02; do not start it or create its notebook.
+```
 
-### 3. Verify
+Reply `run`. If job submission is unavailable and no job was accepted,
+use the agreed manual **Run all** in this notebook instead; never both.
+Keep the job ID and wait. Do not start another workload.
 
-The shell's fixed validator, baseline and check cells are Python because they
-read Delta history and assert exact values; they never change. The baseline
-cell records whether Bronze is already current, and the final check validates
-Bronze and, if you run the notebook again, proves the generated cells
-committed nothing:
+### 4. Validate in the portal, then stop
 
-These calls are already in the shell; do not paste them as additional cells.
+Open **Fabric > Monitor > your notebook run > run snapshot > final check
+cell** (or the same notebook's output after manual Run all). A green job
+status or Copilot's summary alone is not enough: Copilot reports the job
+status and run link, but Fabric's job API does not return cell output, so
+reading the PASS lines is your step. The fixed cells already call:
 
 ```python
-bootcamp_begin(spark, "bronze")       # fixed baseline cell, before the generated cells
-# ... your NEW %%sql cells run here ...
-validate_bootcamp(spark, "bronze")    # fixed check cell, after the generated cells
+bootcamp_begin(spark, "bronze")
+# Your approved SQL runs between these fixed cells.
+validate_bootcamp(spark, "bronze")
 ```
 
-**Decision 3 · accept the result.** Compare the output with the success
-criteria below. Accept by pasting the [Challenge 02](challenge-02.md) prompt;
-otherwise follow the failure notes. If time remains, an optional second
-**Run all** in the warm session shows the rerun proof.
+Do not paste these calls again.
 
 ## Success criteria
 
-* Schema-enabled `lh_bootcamp`, five verified uploads, the empty `changes/`
-  folder, four correctly bound shells with fixed checks and an unscheduled
-  serial pipeline; setup IDs saved.
-* Actual `PASS: bootcamp bronze contract, initial load (fixed read-only checks)`
-  and `PASS: bootcamp bronze was built or brought to contract by this run`.
-  An optional second **Run all** in the warm session prints
-  `PASS: bootcamp bronze was already current and the rerun changed nothing`.
-* Five raw tables: 6 customers, 4 products, 2 stores, 7 orders and 9 order
-  lines as strings; every source value and audit path matches.
-* CDF enabled on every Bronze table; `customers_current` matches the 6 source
-  customers.
-* The `bootcamp bronze rows validated: ...` line lists the row count of every
-  table the check read; no row is rejected.
-* Code is documented native Spark SQL. Save code/output and tick your tasks.
+Confirm your own actual output:
+
+- `PASS: bootcamp bronze contract, initial load (fixed read-only checks)`
+- `PASS: bootcamp bronze was built or brought to contract by this run`
+- `bootcamp bronze rows validated: ...` shows 6 customers, 4 products,
+  2 stores, 7 orders and 9 lines; `customers_current` has 6 rows.
+- Source values, audit paths and CDF match; the changes folder is empty.
+
+Save code/output and tick the tasks. An optional second **Run all** with no
+new input must print `PASS: bootcamp bronze was already current and the rerun changed nothing`.
+Do not spend the next challenge's time on optional reruns.
 
 ## If blocked
 
-If setup fails, retain returned IDs, resume/poll the accepted operation and
-reconcile only this approved setup. Do not duplicate creates or overwrite
-conflicting items/files. Ask the instructor about access/capacity blocks.
+Reply `repair: <actual error>`; approve the generated-code patch,
+then separately approve one run. `Failed to decode multipart name` means
+inspect MERGE sources and inline them in `USING (...)`. Never edit checks
+or reset state. Follow [repair and recovery](../labs/bootcamp/recovery.md).
 
-If a job fails, reply `repair: <actual error>`. Copilot fixes only the
-generated code to satisfy the unchanged spec and validator, shows the patch
-and write set, and stops at the code decision again; approve to rerun. The
-same reply works in every challenge. Get the actual notebook exception from
-the run snapshot in Fabric Monitor; a generic job failure is not enough to
-diagnose it. `Failed to decode multipart name` means a MERGE reads a
-temporary view over a Delta table; the fix is to write that source inline in
-`USING (...)`. Follow [repair and recovery](../labs/bootcamp/recovery.md),
-without weakening the checks.
-
-Continue to [Challenge 02](challenge-02.md) only after your PASS. If blocked,
-keep your error and follow the instructor's walkthrough without running
-downstream layers.
+**Stop here.** Copilot must not start Silver. After your portal PASS,
+open [Challenge 02 - Silver](challenge-02.md) and paste its first prompt yourself.
 
 ## Learning resources
 
