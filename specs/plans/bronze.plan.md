@@ -54,7 +54,7 @@ of properties.
 
 ## Run and evidence
 
-1. After notebook approval, use `prepare-artifacts.py shells --stage bronze`,
+1. After notebook approval, use `scripts/prepare-artifacts.py shells --stage bronze`,
    replace only the placeholder and create the reviewed notebook. Read back
    its binding and fixed cells, give the portal link, and stop.
 2. The participant inspects the notebook and separately approves `run`.

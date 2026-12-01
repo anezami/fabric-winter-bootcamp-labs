@@ -27,14 +27,14 @@ current profile is Amsterdam / Premium; O1003 still points to Utrecht / Plus.
 
 ## Get started
 
-Complete [Challenge 00: Get ready](challenges/challenge-00.md) before the
-session: tools, clone, sign-in, access, **where to type** and a glossary.
-Start with an assigned **empty workspace on an active Fabric capacity**.
-The capacity can be shared. Create nothing and do not warm Spark.
+Start with [Challenge 00: Get ready](challenges/challenge-00.md) to clone
+this repository, sign in and check your assigned **empty workspace on an
+active Fabric capacity**. The capacity can be shared. Create nothing and
+do not start Spark during pre-work.
 
 Open [Challenge 01](challenges/challenge-01.md) beside Copilot at the repo
-root. Paste its setup prompt with your workspace name. Approve
-[setup](labs/bootcamp/setup.md), then use the separate Bronze prompt.
+root. Paste its setup prompt with your workspace name. After approving and
+verifying lakehouse setup, use the separate Bronze prompt.
 Copilot reads the [spec](specs/bootcamp-lakehouse.spec.md) and
 [guardrails](.github/copilot-instructions.md); you review its plan.
 
@@ -70,8 +70,7 @@ comparison.
 
 **45 minutes is a time box, not a completion guarantee.** Stop at session
 minute 60. Keep notebooks, output and pending job IDs; stop only sessions you
-started. If blocked, use [recovery](labs/bootcamp/recovery.md) and label
-supplied or incomplete stages. Never change fixtures or checks to force a pass.
+started. Mark any stage without fixed PASS output as incomplete.
 
 ## Optional challenges after the session
 
@@ -79,19 +78,3 @@ supplied or incomplete stages. Never change fixtures or checks to force a pass.
 |---|---|
 | [Challenge 05: Project Osmos](challenges/challenge-05.md) | Replay in a fresh approved target; the same fixed checks pass. |
 | [Challenge 06: Semantic model + Fabric IQ](challenges/challenge-06.md) | Approve, create and query a model; answers reconcile to Gold. |
-
-## Good to know
-
-- Every challenge page has a **Goal**, **Prompts**, **Success criteria** and
-  **Learning resources**; Challenges 00-04 also say what to do **If blocked**.
-- There are no solution pages. Copilot generates each layer's code with you,
-  and the fixed checks decide the result. If you are blocked, follow
-  [repair and recovery](labs/bootcamp/recovery.md): the instructor can supply
-  a stage's recovery cells, which you label as supplied, not generated.
-- [Setup](labs/bootcamp/setup.md) is the reference for what the Challenge 01
-  setup prompt creates. The [spec](specs/bootcamp-lakehouse.spec.md) is the
-  contract and the [guardrails](.github/copilot-instructions.md) bound what
-  Copilot may do.
-- Keep source files immutable. Use only your confirmed workspace and
-  lakehouse; change no capacity or permissions. Never paste credentials into
-  prompts or commit credentials or environment-specific IDs.

@@ -1,6 +1,7 @@
 # Setup plan (Challenge 01, part 1)
 
-Sources: spec section 1 and `labs/bootcamp/setup.md` steps 1-2.
+Sources: [spec section 1](../bootcamp-lakehouse.spec.md#1-authoring-and-execution)
+and [Challenge 01 setup](../../challenges/challenge-01.md#1-set-up-the-lakehouse).
 
 ## Confirm the target (read-only)
 

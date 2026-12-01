@@ -5,4 +5,4 @@
 - [ ] 3. Generate only the Bronze shell, replace its placeholder, create `nb_bootcamp_bronze` and verify its binding and unchanged fixed cells. Give the portal link and stop.
 - [ ] 4. After the participant inspects the notebook and replies `run`, check for an active job and submit once if idle.
 - [ ] 5. Monitor the accepted job; give its terminal status and portal run link.
-- [ ] 6. The participant inspects the fixed PASS lines and row counts, or requests a scoped repair. Do not start Silver automatically.
+- [ ] 6. The participant inspects the fixed PASS lines and row counts. If a check fails, stop. Do not start Silver automatically.

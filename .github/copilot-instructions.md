@@ -20,7 +20,7 @@ Each layer has its own short prompt. Stop at every decision moment in
 section 1 of the spec, end with the reply options, and never continue to the
 next step or layer on your own. Setup approval authorizes only the setup
 writes. Each challenge generates only its own shell with
-`prepare-artifacts.py shells --stage <stage>`. Notebook approval creates/saves
+`scripts/prepare-artifacts.py shells --stage <stage>`. Notebook approval creates/saves
 only that notebook with approved implementation cells; keep all fixed cells
 unchanged (MLV has no baseline cell). It does not authorize execution.
 After the participant inspects its binding/cells in Fabric, wait for separate
@@ -30,8 +30,8 @@ alternative only if submission is unsupported and no job was accepted; never bot
 The participant checks actual PASS lines and row counts in the portal. Link the
 next challenge and stop until they paste its prompt; do not generate its code or
 create its notebook early. Batch routine checks within main approvals; no
-per-cell/API confirmations. Repairs require patch approval to save and separate
-run approval to execute. Only after all four portal checks may Challenge 04's pipeline
+per-cell/API confirmations. Any later edit still requires approval to save and
+separate approval to run. Only after all four portal checks may Challenge 04's pipeline
 approval create the serial pipeline. Land the change file and run it only
 after Challenge 04's separate `go`.
 
@@ -59,8 +59,8 @@ after Challenge 04's separate `go`.
   an existing job before submission; monitor it rather than submitting a duplicate.
   Notebook jobs have independent contexts: session variables and temporary
   views do not survive between notebooks.
-- Stop sessions you started when finished. Do not reset a lakehouse or drop
-  tables to hide a failed check; request an explicit scoped repair decision.
+- Stop sessions you started when finished. If a fixed check fails, stop and
+  report it; never reset a lakehouse or drop tables to hide a failed check.
 - Use the public Skills for Fabric, including `spark-cli`, rather than
   inventing APIs. Use signed-in identity and runtime tokens; never paste or
   commit credentials. Fabric and OneLake permissions are the authorization
@@ -89,20 +89,18 @@ after Challenge 04's separate `go`.
   sources by rewriting raw tables or resetting properties. Each table's
   stable key and write pattern are stated in the spec; schemas stay locked,
   with no schema auto-merge or evolution.
-- Keep `labs/bootcamp/validate-lakehouse.py`, the source CSVs and the fixed
-  validator, baseline and check cells unchanged. Repair the generated
-  implementation, not the specification or expected results, to obtain a
-  pass.
+- Keep `scripts/validate-lakehouse.py`, the source CSVs and the fixed
+  validator, baseline and check cells unchanged. Never change the
+  specification or expected results to obtain a pass.
 - Report success only after actual execution and fixed PASS output.
   Matching table values alone do not prove CDF consumption or MLV creation.
   Keep version ranges, DDL, lineage and job results as applicable.
 
 ## Timing and optional work
 
-The four live challenges have a hard 45-minute limit, including setup and cold Spark
-startup in Challenge 01's 13-minute slot. Use
-`labs/bootcamp/recovery.md` if blocked; distinguish generated, supplied and
-incomplete stages. Supplied code is not evidence of live generation.
+The four live challenges have a hard 45-minute limit, including setup and
+cold Spark startup in Challenge 01's 13-minute slot. Record actual output
+and mark unfinished stages incomplete.
 
 Use Project Osmos only when explicitly requested in its optional challenge, in a
 fresh approved target. Do not run it concurrently with notebook writers.

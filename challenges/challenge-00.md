@@ -7,22 +7,11 @@
 
 ## Goal
 
-Prepare tools and access before the session. Begin the live build with an
-**empty workspace** assigned to an active Fabric capacity. Shared capacity is fine.
-Challenge 01 sets up the lakehouse and files, then creates Bronze. Each later
-notebook is created in its own challenge; the pipeline is created in
-Challenge 04. All provisioning, approvals and cold startup count inside the
-45-minute build.
+Open the participant repository on your computer and confirm read-only access
+to your assigned **empty workspace** on an active Fabric capacity. Shared
+capacity is fine.
 
 ### How you and Copilot work together
-
-You do not need to know agentic development already. An **agent** is an AI
-assistant that can plan, write code and use tools, not just suggest an answer.
-Here Copilot proposes one step, you review it, and Fabric executes it only
-after approval. A **skill** is a reusable set of instructions for Copilot;
-`spark-cli` helps it use Fabric correctly, but grants no extra permissions.
-
-Keep three places straight:
 
 | Where | What belongs there |
 |---|---|
@@ -30,61 +19,41 @@ Keep three places straight:
 | Copilot conversation | The challenge's `text` prompt blocks, `/plugin` commands and your decisions |
 | Fabric in the browser | Inspect the lakehouse, notebooks and run output in Monitor |
 
-Use one Copilot conversation from the repository root for Challenges 01-04.
-Paste one prompt, not the whole challenge page, then wait. Copilot reads the
-spec and writes the plan/tasks; you do not have to author those files
-yourself. If you restart, tell it which challenge passed and ask it to
-confirm the existing target and job state before continuing; do not repeat
-setup.
-
-Before `approve`, ask Copilot to explain **what it reads, what it changes,
-and which check proves success**. For example: “Explain these cells in plain
-language and show why they cannot change Silver yet.” If you cannot explain
-the proposed action, use `change: <what>` or `stop` and get help. Approval
-is for the displayed step, not the rest of the challenge. Tool-permission
-dialogs must match that scope; do not enable blanket approvals to save time.
-Here `stop` declines the pending step; it does not cancel an already-running
-Fabric job. Keep its job ID and monitor it or request a scoped cancellation;
-do not submit another job while it runs.
-
-Notebook approval creates/saves only the current notebook. Inspect it in
-Fabric, then use the separate run prompt and reply `run`. After completion,
-open **Monitor > notebook run > run snapshot > final check cell** and verify
-actual PASS lines and row counts. Paste the next challenge's prompt yourself only
-after this check; Copilot must stop rather than start the next layer.
+Use one Copilot conversation from the repository root. Paste one prompt at a
+time. Copilot reads the [spec](../specs/bootcamp-lakehouse.spec.md) and proposes
+what it will read, change and check. `approve` covers only that step;
+`change: <what>` requests a revision and `stop` declines it. Approving a
+notebook saves it, but does not run it. Inspect it in Fabric before replying
+`run`, then check the PASS lines and row counts in Monitor before continuing.
 
 ## Prompts
 
-Run the commands in PowerShell and paste the `text` blocks into Copilot.
+### 1. Clone the participant repository
 
-### 1. Check tools and access
-
-You need:
-
-- Git, Python 3.10+ and Azure CLI.
-- GitHub Copilot CLI with an active Copilot account.
-- Your assigned empty workspace on an active Fabric capacity, a runtime that
-  supports materialized lake views, and permission to create the lakehouse,
-  notebooks and pipeline.
-- The public [Skills for Fabric](https://github.com/microsoft/skills-for-fabric)
-  bundle, including `spark-cli`.
-
-From PowerShell:
+With Git installed, run these two commands in PowerShell:
 
 ```powershell
 git clone https://github.com/anezami/fabric-winter-bootcamp-labs.git
 cd fabric-winter-bootcamp-labs
+```
+
+Stay in `fabric-winter-bootcamp-labs` for all challenges. If you already
+cloned this repository, open PowerShell in that folder instead.
+
+### 2. Sign in and start Copilot
+
+You need Python 3.10+, Azure CLI and GitHub Copilot CLI. Sign in with your
+assigned Fabric identity, check the account shown, then launch Copilot:
+
+```powershell
 az login
 az account show
 copilot
 ```
 
-If already cloned, open that folder instead of cloning again. Your GitHub
-sign-in enables Copilot; `az login` selects the identity for Fabric. These
-are separate sign-ins, so follow Copilot's sign-in prompt as well.
 If your Fabric identity has no Azure subscription, use
-`az login --allow-no-subscriptions`. Confirm the correct tenant and identity
-with your instructor; do not paste tokens into chat.
+`az login --allow-no-subscriptions`. Sign in to Copilot separately with
+your GitHub account. Never paste credentials or tokens into chat.
 
 Inside Copilot, check installed plugins. If the Fabric bundle is missing:
 
@@ -93,11 +62,9 @@ Inside Copilot, check installed plugins. If the Fabric bundle is missing:
 /plugin install fabric-skills@fabric-collection
 ```
 
-Restart Copilot after installation and confirm `spark-cli` is available.
-If you use another supported Copilot client, follow the public package's
-client-specific setup. Do not copy CLI configuration into a different client.
+Restart Copilot from the repository root after installing the plugin.
 
-### 2. Check access only
+### 3. Check access only
 
 In Copilot, replace the placeholder and paste this read-only request:
 
@@ -109,69 +76,21 @@ Do not create or change anything, upload files or start Spark.
 Report blockers and stop.
 ```
 
-Ask the instructor to confirm that the runtime supports MLVs. Do not test
-access by creating items. Your Fabric permissions are the authorization
-boundary: never paste credentials or tokens into a prompt.
-Run one bootcamp workload at a time in your workspace. On shared capacity,
-other workloads can increase wait times; that does not block pre-work.
-
-Check that the workspace is empty and the local [CSV files](../data/bootcamp/)
-(five initial files and one change file) are present. If the workspace
-contains another build, stop and ask the instructor for the correct target.
-Do not delete, reset or overwrite anything.
-
-Do not create a lakehouse, upload CSVs, provision notebooks/pipelines, create
-tables or start Spark during pre-work. Do not load prepared transformations.
-The [Challenge 01 setup prompt](challenge-01.md) performs
-steps 1-2 of [setup](../labs/bootcamp/setup.md) after approval. Each
-notebook-creation prompt selects only its stage's unchanged sections from the
-[validator](../labs/bootcamp/validate-lakehouse.py).
-
-## Terms you will meet
-
-| Term | Meaning in this bootcamp |
-|---|---|
-| Spec / contract | The agreed goal, boundaries and exact expected results |
-| Write set | The complete list of items or tables a step may change |
-| Notebook shell | A bound notebook with fixed checks and a placeholder, not finished code |
-| Grain | What one row represents; one sales fact is one order line |
-| SCD2 (Slowly Changing Dimension Type 2) | Keep dated customer versions instead of overwriting history |
-| Surrogate key (`customer_sk`) | An ID for one customer version, not for the person across all time |
-| CDF (Change Data Feed) | A Delta table's inserted, updated and deleted rows |
-| Watermark | A saved bookmark recording which change versions were processed |
-| MLV (materialized lake view) | A query whose result Fabric stores and manages |
-| Pipeline | The runner that executes Bronze, Silver, Gold and MLV in order |
-
-**Story checkpoint:** Challenges 01-03 build from the initial files only.
-Chloe is Utrecht / Plus throughout those challenges. Challenge 04 introduces
-the November file; only then should her current profile become
-Amsterdam / Premium.
+Confirm with the instructor that the runtime supports materialized lake views
+and your role allows lakehouse, notebook and pipeline creation. Do not create
+items to test access. If the workspace isn't empty, stop.
 
 ## Success criteria
 
 * GitHub Copilot, `spark-cli`, Python and Azure CLI are available; sign-in works.
 * Correct identity and assigned **empty workspace** on an active Fabric capacity.
-* The five initial CSVs and the change CSV exist locally under
-  `data/bootcamp/`; no upload is required yet.
-* No lakehouse, notebooks, pipeline, data tables or Spark session exist yet.
+* The five initial CSVs and one change CSV are present [locally](../data/bootcamp/).
+  Nothing has been uploaded or created and Spark has not been started.
 
-## If blocked
-
-If anything is blocked, ask the instructor before starting. Do not change
-workspaces, capacities or permissions yourself.
-
-The facilitator must rehearse the **empty-workspace setup prompt through
-final checks**, including every decision moment and cold startup. Historical
-rehearsals do not establish the completion time of this beginner-paced route.
-
-The [stage recovery procedure](../labs/bootcamp/recovery.md) is a recovery option only.
-Record supplied stages, keep fixed checks, and respect the hard stop at minute
-60. Never silently replace a failed live build with prepared code.
+When these checks pass, open [Challenge 01: Set up the lakehouse](challenge-01.md#1-set-up-the-lakehouse).
 
 ## Learning resources
 
 * [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
 * [Sign in with the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli)
-* [Workspaces in Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/workspaces)
-* [Microsoft Fabric licenses](https://learn.microsoft.com/en-us/fabric/enterprise/licenses)
 * [Skills for Fabric](https://github.com/microsoft/skills-for-fabric)

@@ -10,14 +10,6 @@
 |---|---|---|---|
 | Link sales to the customer version at purchase | Silver portal PASS | `nb_bootcamp_gold` | Gold portal PASS; 9 lines, 16 units, 516.73 net |
 
-**Watch, work, check:** watch the as-of join, approve only Gold creation,
-then separately run it and verify your own output.
-
-**Your route:** create only this notebook -> inspect -> approve one run ->
-validate in Fabric -> stop. The next notebook does not exist yet.
-
-### The story behind the code
-
 **Story now:** O1003 is an October order. Its one-row-per-order-line facts must use
 Utrecht / Plus even after Chloe (`C003`) moves to Amsterdam / Premium in Challenge 04.
 The date-range join is
@@ -38,7 +30,7 @@ Use spark-cli.
 Goal: link each sale to the version valid at purchase in lh_bootcamp.
 Confirm Silver portal PASS. Read spec sections 1, 3, 6 and 8 and Silver table_changes().
 Generate NEW %%sql in only nb_bootcamp_gold; do not run it.
-Use prepare-artifacts.py shells --stage gold.
+Use scripts/prepare-artifacts.py shells --stage gold.
 Validate with fixed checks. Preserve other layers and fixed cells.
 Show plan, cells and write set. Stop for my notebook approval.
 After approval create/save only this notebook, give its portal link and stop.
@@ -66,7 +58,6 @@ Review the proposed code and write set:
 
 Reply `approve`, `change: <what>` or `stop`. Approval creates/saves only
 this notebook with the fixed cells; no run or downstream provisioning.
-Routine implementation details do not need separate approvals.
 
 In Fabric open **nb_bootcamp_gold**, verify the default `lh_bootcamp`,
 reviewed SQL and unchanged fixed cells. It declares its own session state;
@@ -88,31 +79,14 @@ manual **Run all** instead; never both. Wait for completion.
 
 ### 4. Verify
 
-These calls already wrap your generated cells in the shell; do not paste
-them as additional cells:
-
-```python
-bootcamp_begin(spark, "gold")         # fixed baseline cell, before the generated cells
-# ... your NEW %%sql cells run here ...
-validate_bootcamp(spark, "gold")      # fixed check cell, after the generated cells
-```
-
-If time remains, an optional second **Run all** in the warm session lets the
-baseline find Gold current, so the check proves that your cells committed
-nothing.
-
 In **Fabric > Monitor > your notebook run > run snapshot > final check
 cell**, read the actual PASS lines and row counts below. For a manual run,
 use that notebook's output. A Completed status or chat summary is not proof.
-**Stretch inspection:** inspect tables through the lakehouse explorer after completion; extra
-queries are stretch work, not reasons to start another Spark session.
 
 ## Success criteria
 
 - Actual `PASS: bootcamp gold contract, initial load (fixed read-only checks)`
   and `PASS: bootcamp gold was built or brought to contract by this run`.
-  An optional second **Run all** in the warm session prints
-  `PASS: bootcamp gold was already current and the rerun changed nothing`.
 - Gold dimensions equal Silver; `dim_date` covers 2026-10-10 to 2026-10-16.
 - `fact_sales` has 9 lines, 16 units and 516.73 net sales with as-of
   customer keys.
@@ -122,12 +96,6 @@ queries are stretch work, not reasons to start another Spark session.
   table the check read.
 - Gold tables and columns carry comments; code is documented native Spark
   SQL. Save evidence and tick your tasks.
-
-## If blocked
-
-On failure, reply `repair: <actual error>`, approve the patch to save it, then separately approve one run.
-Never reset watermarks, overwrite history or relax the contract to pass; see
-[repair and recovery](../labs/bootcamp/recovery.md). Do not run the full pipeline until Challenge 04.
 
 **Stop here.** Copilot links [Challenge 04](challenge-04.md) and stops. After
 your portal check, open it and paste the next prompt yourself.
