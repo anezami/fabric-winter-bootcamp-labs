@@ -1,8 +1,11 @@
-# Lab 1: create the lakehouse and Bronze
+# Challenge 01: Create the lakehouse and Bronze
 
-**13 minutes · session minutes 15–28**
+**[Home](../README.md)** - [Previous Challenge](challenge-00.md) - [Next Challenge](challenge-02.md)
 
-Start after the [pre-work ready check](pre-work.md#ready-check).
+> **13 minutes · session minutes 15–28.** Prerequisite: the
+> [Challenge 00 success criteria](challenge-00.md#success-criteria).
+
+## Goal
 
 | Goal | Start | Open | Finish signal |
 |---|---|---|---|
@@ -13,22 +16,24 @@ then check your own run output before opening Silver.
 
 **Story now:** Chloe (`C003`) is Utrecht / Plus and order `O1003` is in
 October. The November file that moves her to Amsterdam / Premium stays local
-until Lab 4.
+until Challenge 04.
 
 **Your route:** approve lakehouse/files -> approve Bronze notebook -> inspect
-it in Fabric -> approve one run -> validate in the portal -> open Lab 2.
+it in Fabric -> approve one run -> validate in the portal -> open Challenge 02.
 Use one interactive Copilot conversation at the repository root. Paste only
 the current prompt, not the whole page. No Silver, Gold or MLV notebooks,
-code or tables, and no pipeline, are created in this lab.
+code or tables, and no pipeline, are created in this challenge.
 
-## 1. Create the lakehouse and land the initial files
+## Prompts
+
+### 1. Set up the lakehouse
 
 Replace the placeholder with your assigned empty workspace's name.
 
 ```text
 Use spark-cli.
 Goal: set up lh_bootcamp in <assigned workspace name>, which starts empty
-with a dedicated Fabric capacity already assigned.
+on an active Fabric capacity. Shared capacity is valid.
 Run az account show; confirm identity, capacity and contents.
 Read specs/bootcamp-lakehouse.spec.md and labs/bootcamp/setup.md steps 1-2.
 Show the plan and lakehouse/files write set. Stop for my setup approval.
@@ -47,9 +52,9 @@ In Fabric open the workspace and `lh_bootcamp`. Confirm
 Copilot uploads the five initial CSVs and verifies their bytes. In **Files >
 bootcamp > initial** check customers, products, stores, orders and order_lines.
 **Files > bootcamp > changes** must exist and be empty. No notebook or
-pipeline should exist yet. [Setup reference](setup.md).
+pipeline should exist yet. [Setup reference](../labs/bootcamp/setup.md).
 
-## 2. Create only the Bronze notebook
+### 2. Create only the Bronze notebook
 
 ```text
 Use spark-cli.
@@ -70,7 +75,7 @@ with its source inline in `USING (...)`, never a temporary view. No
 references anywhere in the notebook. Generated cells start with `%%sql`
 and `-- Stage: bronze - ...`. Reply `approve` to create/save it, **not run it**.
 
-## 3. Inspect, then run Bronze
+### 3. Inspect, then run Bronze
 
 In the portal open **nb_bootcamp_bronze**. Verify its default lakehouse is
 your `lh_bootcamp`, its reviewed SQL is present, and the description and
@@ -83,14 +88,14 @@ Confirm its binding, reviewed cells and no active job.
 Stop for my run approval.
 On run, execute and monitor this notebook; validate its terminal job status.
 Preserve all other resources. Give the Fabric run link.
-Then stop and direct me to Lab 2; do not start it or create its notebook.
+Then stop and direct me to Challenge 02; do not start it or create its notebook.
 ```
 
 Reply `run`. If job submission is unavailable and no job was accepted,
 use the agreed manual **Run all** in this notebook instead; never both.
 Keep the job ID and wait. Do not start another workload.
 
-## 4. Validate in the portal, then stop
+### 4. Validate in the portal, then stop
 
 Open **Fabric > Monitor > your notebook run > run snapshot > final check
 cell** (or the same notebook's output after manual Run all). A green job
@@ -106,7 +111,7 @@ validate_bootcamp(spark, "bronze")
 
 Do not paste these calls again.
 
-## Definition of done
+## Success criteria
 
 Confirm your own actual output:
 
@@ -118,14 +123,25 @@ Confirm your own actual output:
 
 Save code/output and tick the tasks. An optional second **Run all** with no
 new input must print `PASS: bootcamp bronze was already current and the rerun changed nothing`.
-Do not spend the next lab's time on optional reruns.
+Do not spend the next challenge's time on optional reruns.
 
 ## If blocked
 
 Reply `repair: <actual error>`; approve the generated-code patch,
 then separately approve one run. `Failed to decode multipart name` means
 inspect MERGE sources and inline them in `USING (...)`. Never edit checks
-or reset state. Follow [repair and recovery](recovery.md).
+or reset state. Follow [repair and recovery](../labs/bootcamp/recovery.md).
 
 **Stop here.** Copilot must not start Silver. After your portal PASS,
-open [Lab 2 - Silver](02-silver-scd2.md) and paste its first prompt yourself.
+open [Challenge 02 - Silver](challenge-02.md) and paste its first prompt yourself.
+
+## Learning resources
+
+* [Lakehouse overview](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview)
+* [Lakehouse schemas](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-schemas)
+* [Medallion lakehouse architecture](https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture)
+* [Develop, execute and manage notebooks](https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook)
+* [Create notebook REST API](https://learn.microsoft.com/en-us/rest/api/fabric/notebook/items/create-notebook)
+* [Pipeline REST API capabilities](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-rest-api-capabilities)
+* [Notebook activity](https://learn.microsoft.com/en-us/fabric/data-factory/notebook-activity)
+* [Delta Lake change data feed](https://docs.delta.io/delta-change-data-feed/)

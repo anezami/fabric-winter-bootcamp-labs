@@ -1,6 +1,10 @@
-# Lab 3: Gold from the Silver change feed
+# Challenge 03: Gold from the Silver change feed
 
-**8 minutes · session minutes 35–43**
+**[Home](../README.md)** - [Previous Challenge](challenge-02.md) - [Next Challenge](challenge-04.md)
+
+> **8 minutes · session minutes 35–43.** Prerequisite: Challenge 02 passes.
+
+## Goal
 
 | Goal | Start | Open | Finish signal |
 |---|---|---|---|
@@ -12,8 +16,10 @@ then separately run it and verify your own output.
 **Your route:** create only this notebook -> inspect -> approve one run ->
 validate in Fabric -> stop. The next notebook does not exist yet.
 
+### The story behind the code
+
 **Story now:** O1003 is an October order. Its one-row-per-order-line facts must use
-Utrecht / Plus even after Chloe (`C003`) moves to Amsterdam / Premium in Lab 4.
+Utrecht / Plus even after Chloe (`C003`) moves to Amsterdam / Premium in Challenge 04.
 The date-range join is
 `o.order_ts >= c.valid_from AND o.order_ts < c.valid_to`.
 In plain language: choose the customer row whose effective dates contain
@@ -21,9 +27,11 @@ the order date.
 The grain is one order line. Facts record sales; dimensions describe the
 customer, product, store and date. This star schema makes the story reportable.
 
-## 1. Propose this notebook
+## Prompts
 
-Paste into the same Copilot conversation only after the previous lab passes.
+### 1. Propose this notebook
+
+Paste into the same Copilot conversation only after the previous challenge passes.
 
 ```text
 Use spark-cli.
@@ -36,7 +44,7 @@ Show plan, cells and write set. Stop for my notebook approval.
 After approval create/save only this notebook, give its portal link and stop.
 ```
 
-## 2. Approve creation, not execution
+### 2. Approve creation, not execution
 
 Review the proposed code and write set:
 
@@ -56,7 +64,6 @@ Review the proposed code and write set:
   not delete unrelated facts.
 - Each watermark advances only after its target write.
 
-
 Reply `approve`, `change: <what>` or `stop`. Approval creates/saves only
 this notebook with the fixed cells; no run or downstream provisioning.
 Routine implementation details do not need separate approvals.
@@ -65,7 +72,7 @@ In Fabric open **nb_bootcamp_gold**, verify the default `lh_bootcamp`,
 reviewed SQL and unchanged fixed cells. It declares its own session state;
 temporary views do not survive between notebooks.
 
-## 3. Approve one run
+### 3. Approve one run
 
 ```text
 Goal: run only nb_bootcamp_gold once.
@@ -73,13 +80,13 @@ Confirm Silver portal PASS, this notebook's binding and no active job.
 Stop for my run approval.
 On run, execute and monitor this notebook; validate its terminal job status.
 Preserve other resources. Give the Fabric run link.
-Then stop and direct me to Lab 4; do not start it or create its notebook.
+Then stop and direct me to Challenge 04; do not start it or create its notebook.
 ```
 
 Reply `run`. If submission is unavailable and no job was accepted, use
 manual **Run all** instead; never both. Wait for completion.
 
-## 4. Verify
+### 4. Verify
 
 These calls already wrap your generated cells in the shell; do not paste
 them as additional cells:
@@ -94,14 +101,13 @@ If time remains, an optional second **Run all** in the warm session lets the
 baseline find Gold current, so the check proves that your cells committed
 nothing.
 
-
 In **Fabric > Monitor > your notebook run > run snapshot > final check
 cell**, read the actual PASS lines and row counts below. For a manual run,
 use that notebook's output. A Completed status or chat summary is not proof.
 **Stretch inspection:** inspect tables through the lakehouse explorer after completion; extra
 queries are stretch work, not reasons to start another Spark session.
 
-## Definition of done
+## Success criteria
 
 - Actual `PASS: bootcamp gold contract, initial load (fixed read-only checks)`
   and `PASS: bootcamp gold was built or brought to contract by this run`.
@@ -121,8 +127,14 @@ queries are stretch work, not reasons to start another Spark session.
 
 On failure, reply `repair: <actual error>`, approve the patch to save it, then separately approve one run.
 Never reset watermarks, overwrite history or relax the contract to pass; see
-[repair and recovery](recovery.md). Do not run the full pipeline until Lab 4.
+[repair and recovery](../labs/bootcamp/recovery.md). Do not run the full pipeline until Challenge 04.
 
-
-**Stop here.** Copilot links [Lab 4](04-materialized-view.md) and stops. After
+**Stop here.** Copilot links [Challenge 04](challenge-04.md) and stops. After
 your portal check, open it and paste the next prompt yourself.
+
+## Learning resources
+
+* [Delta Lake change data feed](https://docs.delta.io/delta-change-data-feed/)
+* [Delta Lake table deletes, updates and merges](https://docs.delta.io/delta-update/)
+* [Understand star schema](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema)
+* [Dimensional modeling in Fabric Data Warehouse](https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview)

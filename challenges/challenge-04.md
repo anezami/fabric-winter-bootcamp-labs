@@ -1,6 +1,10 @@
-# Lab 4: Materialized lake views and the change batch
+# Challenge 04: Materialized lake views and the change batch
 
-**17 minutes · session minutes 43–60**
+**[Home](../README.md)** - [Previous Challenge](challenge-03.md) - [Next Challenge](challenge-05.md)
+
+> **17 minutes · session minutes 43–60.** Prerequisite: Challenges 01-03 pass.
+
+## Goal
 
 | Goal | Start | Open | Finish signal |
 |---|---|---|---|
@@ -11,9 +15,9 @@ the pipeline before authorizing the change-file run.
 
 **Your route:** create MLV notebook -> inspect -> run -> portal check ->
 create pipeline -> inspect -> approve file and pipeline run -> portal checks.
-No automatic execution or optional-lab handoff.
+No automatic execution or optional-challenge handoff.
 
-## Two steps, two different states
+### Two steps, two different states
 
 First create the materialized lake views (MLVs): query results that Fabric
 stores and manages. At this first check Chloe is **still Utrecht / Plus**.
@@ -30,7 +34,9 @@ results be:
 C007 joins; C002 loses its current row but keeps its history. The story is
 about preserving the right customer version, not changing the sales total.
 
-## 1. Create only the MLV notebook
+## Prompts
+
+### 1. Create only the MLV notebook
 
 ```text
 Use spark-cli.
@@ -76,7 +82,7 @@ The views reconcile every group/value to Silver, not to Gold's star.
 Recreating definitions does not prove incremental refresh or unchanged Delta
 versions. Save the output; Chloe is still Utrecht / Plus.
 
-## 2. Create and inspect the pipeline
+### 2. Create and inspect the pipeline
 
 Only after your MLV portal check, paste:
 
@@ -94,7 +100,7 @@ Reply `approve`. In Fabric open **pl_bootcamp_build** and inspect the
 existing notebook bindings: Bronze -> Silver -> Gold -> MLV, success-only
 dependencies, zero retries, no parallel branches and no schedule.
 
-## 3. Land the file and run once
+### 3. Land the file and run once
 
 ```text
 Goal: land the customer change batch and run pl_bootcamp_build once.
@@ -113,11 +119,11 @@ already reviewed and run separately, not new downstream implementations.
 **Timing:** allow about 10-13 minutes on F2 for the serial jobs, without
 assuming session reuse. Start it as soon as the MLV check passes **and**
 pipeline creation/wiring approval is complete. Aim for session minute 47,
-not at the expense of review. Per-lab creation and approvals count inside
+not at the expense of review. Per-challenge creation and approvals count inside
 the time box; rehearse the complete flow with a person. While it runs, inspect only
 saved definitions and the graph. No concurrent notebooks or Spark queries.
 
-## 4. Inspect the completed build
+### 4. Inspect the completed build
 
 After the pipeline completes, open **Manage materialized lake views** to show
 lineage. Report refresh strategy only when Fabric exposes it. For the live
@@ -187,7 +193,7 @@ notebook run and final fixed check. Bronze, Silver and Gold also print the
 built-by-this-run or already-current result; MLV has no baseline/no-op result.
 An output-retrieval failure must not cause another pipeline submission.
 
-## Definition of done
+## Success criteria
 
 - Actual `PASS: bootcamp mlv contract, initial load (fixed read-only checks)`
   with both view definitions confirmed and lineage inspected; the
@@ -213,16 +219,25 @@ explicitly approve one pipeline retry; do not launch a competing notebook.
 Already-current Bronze, Silver and Gold stages must no-op. An error retrieving
 output is not a failed execution and never authorizes a retry. If materialized lake views are
 unavailable, label the stage "query checked; materialized lake view not
-created"; that is not a pass. Follow [repair and recovery](recovery.md).
+created"; that is not a pass. Follow [repair and recovery](../labs/bootcamp/recovery.md).
 
 ## Finish the live build
 
 Stop at the end of the 45-minute build, even if a stage needs labelled
-[recovery](recovery.md). Record completed stages, actual output and any
+[recovery](../labs/bootcamp/recovery.md). Record completed stages, actual output and any
 pending job ID; an unfinished job is not a PASS. Show the dependency graph and see
-[the setup execution guidance](setup.md#5-approve-one-run-and-validate-in-the-portal) for
+[the setup execution guidance](../labs/bootcamp/setup.md#5-approve-one-run-and-validate-in-the-portal) for
 later reruns. Stop only sessions/jobs you started and confirm terminal status.
 
-**Optional next steps:** [Project Osmos](05-osmos-replay.md) in a fresh
-approved target, or [semantic model and Fabric IQ](06-semantic-model-fabric-iq.md)
+**Optional next steps:** [Project Osmos](challenge-05.md) in a fresh
+approved target, or [semantic model and Fabric IQ](challenge-06.md)
 over this completed Gold layer.
+
+## Learning resources
+
+* [Materialized lake views overview](https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/overview-materialized-lake-view)
+* [Create materialized lake views](https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/create-materialized-lake-view)
+* [Data quality in materialized lake views](https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/data-quality)
+* [Materialized lake view lineage](https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/view-lineage)
+* [Notebook activity](https://learn.microsoft.com/en-us/fabric/data-factory/notebook-activity)
+* [Lakehouse SQL analytics endpoint](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint)

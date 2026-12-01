@@ -1,19 +1,19 @@
 # Setup reference: one approved step at a time
 
-The [Lab 1 setup prompt](01-bronze.md) performs this procedure after setup
-approval. Start from the assigned empty workspace; its dedicated Fabric capacity
-is already assigned and Active. Do not perform these writes during pre-work.
-Lakehouse/files setup and Bronze cold startup count inside Lab 1's 13-minute slot.
-Lab 1 setup performs **steps 1-2 only**. Step 3 is used separately in each
-layer's lab. Step 4 is Lab 4 only, after all four notebooks pass in the portal.
+The [Challenge 01 setup prompt](../../challenges/challenge-01.md) performs this procedure after setup
+approval. Start from the assigned empty workspace; it must be assigned to an active
+Fabric capacity. Shared capacity is valid. Do not perform these writes during pre-work.
+Lakehouse/files setup and Bronze cold startup count inside Challenge 01's 13-minute slot.
+Challenge 01 setup performs **steps 1-2 only**. Step 3 is used separately in each
+layer's challenge. Step 4 is Challenge 04 only, after all four notebooks pass in the portal.
 
 **Reference for Copilot and troubleshooting, not another exercise.** In the
-normal path you paste the Lab 1 setup prompt and approve its exact scope;
+normal path you paste the Challenge 01 setup prompt and approve its exact scope;
 Copilot performs only the approved step and reports its checkpoint. Do not run these
 commands yourself while it is doing the same work. Use a manual fallback
 only after agreeing which path is in use and confirming no job is running.
 A *shell* is a notebook with its lakehouse connection, fixed checks and an
-empty implementation slot. A shell is generated only when its lab starts.
+empty implementation slot. A shell is generated only when its challenge starts.
 Setup success means the lakehouse and files exist, not that Bronze data has
 been loaded. Return to the separate Bronze prompt afterward.
 
@@ -61,7 +61,7 @@ On retry, skip identical uploads; stop on a mismatch. Files are immutable
 after landing. Also create the empty folder `lh_bootcamp/Files/bootcamp/changes/`
 (a OneLake directory create): the Bronze Spark SQL reads that folder, and a
 missing path fails with `PATH_NOT_FOUND`. Do not upload
-`data/bootcamp/changes/customer_changes.csv` yet: Lab 4 lands it as new data.
+`data/bootcamp/changes/customer_changes.csv` yet: Challenge 04 lands it as new data.
 
 On a connection timeout, retain the lakehouse ID and check reachability using
 the skill's documented regional OneLake endpoint for the verified capacity
@@ -74,21 +74,21 @@ byte-identical initial files and the empty changes folder. No tables,
 notebooks or pipeline yet. Return to the Bronze prompt; do not continue
 automatically into step 3.
 
-## 3. Create only the current lab notebook
+## 3. Create only the current challenge notebook
 
 The supplied builder is offline: it writes only local JSON/Jupyter files under
 ignored `out/`; it does not authenticate, provision resources or run jobs.
 
 In PowerShell, assign the **discovered** IDs to `$workspaceId` and
-`$lakehouseId`, then generate the current lab's shell:
+`$lakehouseId`, then generate the current challenge's shell:
 
 ```powershell
 $stage = "bronze"
 python labs\bootcamp\prepare-artifacts.py shells --stage $stage --workspace-id $workspaceId --lakehouse-id $lakehouseId --output "out\bootcamp-$stage"
 ```
 
-Use `bronze` only in Lab 1, `silver` only in Lab 2, `gold` only in Lab 3 and
-`mlv` only in Lab 4. Do not loop over stages. `--stage` is required.
+Use `bronze` only in Challenge 01, `silver` only in Challenge 02, `gold` only in Challenge 03 and
+`mlv` only in Challenge 04. Do not loop over stages. `--stage` is required.
 The output folder must be new or empty. The one `.ipynb` contains a markdown
 description, only that layer's fixed validator sections, a fixed baseline
 cell (Bronze, Silver and Gold), a fail-fast `%%sql` placeholder cell
@@ -112,17 +112,17 @@ Review every cell: Bronze must contain no Silver/Gold references, Silver no
 Gold references, and Gold no Bronze reads or Silver validators.
 Give its portal link and stop; creating a notebook does not run it.
 
-Alternatively import only this lab's approved `.ipynb` in Fabric and inspect
+Alternatively import only this challenge's approved `.ipynb` in Fabric and inspect
 its binding. Do not create a second copy or any later notebook.
-Accumulate discovered IDs locally after each lab. In Lab 4, before pipeline
+Accumulate discovered IDs locally after each challenge. In Challenge 04, before pipeline
 creation, `out\bootcamp-notebook-ids.json` must map exactly `bronze`, `silver`,
 `gold`, `mlv` to the corresponding already-validated notebook ID strings.
 
 ## 4. Wire the serial pipeline
 
-**Lab 4 only.** All four notebooks must exist and have participant-verified
+**Challenge 04 only.** All four notebooks must exist and have participant-verified
 portal PASS output. Show the wiring and obtain separate pipeline creation
-approval. Do not create or run the pipeline during setup or Labs 1-3.
+approval. Do not create or run the pipeline during setup or Challenges 01-03.
 
 Run:
 
@@ -141,7 +141,7 @@ still applies. No tokens or personal IDs belong in commits.
 **Pipeline creation checkpoint:** four previously validated notebooks and
 one unscheduled serial pipeline. Open its portal link and inspect the
 bindings and dependencies. Stop. Creation does not authorize file upload or
-execution; return to Lab 4's separate change-batch prompt.
+execution; return to Challenge 04's separate change-batch prompt.
 
 ## 5. Approve one run and validate in the portal
 
@@ -151,11 +151,11 @@ inspects its binding and cells in Fabric, the separate run prompt waits for
 is unsupported and no job was accepted; never both. Keep actual job IDs and check
 output. In **Fabric > Monitor > notebook run > run snapshot > final check cell**,
 the participant checks actual PASS output and row counts. For manual runs,
-use the notebook's own output. Link the next lab and stop: no next-layer
+use the notebook's own output. Link the next challenge and stop: no next-layer
 code generation, notebook creation or execution until its prompt is supplied.
 
 Run `pl_bootcamp_build` only once all four notebooks are implemented and
-checked: Lab 4 uses one pipeline run to carry the change batch through every
+checked: Challenge 04 uses one pipeline run to carry the change batch through every
 layer. A failed stage blocks downstream stages. Cancel/stop and confirm a job
 has ended before switching execution paths.
 
@@ -163,7 +163,7 @@ Every stage declares its own session variables and temporary views and reads
 persisted Delta state and watermarks; no session state carries between
 notebooks. The fixed checks find the expected state from the landed files: the
 initial load until `Files/bootcamp/changes/customer_changes.csv` exists, then
-the changed state. Each Bronze/Silver/Gold notebook is run once in Labs 1–3:
+the changed state. Each Bronze/Silver/Gold notebook is run once in Challenges 01–03:
 the fixed baseline cell records whether its layer is already current, and when
 it is (for example on an optional second **Run all** in the warm session), the
 final check requires an identical snapshot after the generated cells rerun,
@@ -177,5 +177,5 @@ Definition references:
 [Notebook format](https://learn.microsoft.com/en-us/rest/api/fabric/notebook/items/create-notebook),
 [Pipeline definitions](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-rest-api-capabilities),
 [Notebook activity](https://learn.microsoft.com/en-us/fabric/data-factory/notebook-activity).
-Rehearse this per-lab approval flow with a person before relying on the
+Rehearse this per-challenge approval flow with a person before relying on the
 time box. Local JSON validation alone is not service/runtime evidence.

@@ -15,9 +15,9 @@ identical uploads; stop on conflicts. Do not duplicate creates, overwrite
 files or reset another build. Ask the instructor about access/capacity blocks.
 
 The [lakehouse/files checkpoint](setup.md#2-create-the-lakehouse-and-stage-inputs)
-and current lab's notebook creation must be complete before transformation
+and current challenge's notebook creation must be complete before transformation
 recovery: supplied code cannot replace missing resources or bindings.
-No pipeline is required before Lab 4; do not create later notebooks early.
+No pipeline is required before Challenge 04; do not create later notebooks early.
 
 ## Repair your generated code
 
@@ -36,9 +36,9 @@ Do not run it; wait for separate run approval afterward.
 
 Before the change-batch pipeline, approve the patch to save it, then separately
 approve running only the affected stage and its unchanged checks. Verify
-actual portal PASS and stop until you paste the next lab's prompt.
+actual portal PASS and stop until you paste the next challenge's prompt.
 After a terminal pipeline failure, use
-[Lab 4's repair and explicitly approved pipeline retry](04-materialized-view.md#if-blocked).
+[Challenge 04's repair and explicitly approved pipeline retry](../../challenges/challenge-04.md#if-blocked).
 Keep the error and result locally. Do not start a competing job, or retry
 because output retrieval failed.
 
@@ -80,4 +80,4 @@ after a rerun, not only row counts: when the baseline finds the layer
 current, the check fails if your generated cells changed any row or Delta
 version.
 
-[Back to the lab overview](../../README.md).
+[Back to the challenges](../../README.md#challenges).
