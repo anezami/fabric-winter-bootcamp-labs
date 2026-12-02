@@ -40,7 +40,7 @@ You completed [Challenge 00](../challenges/challenge-00.md): Copilot confirmed y
 
 1. Open the notebook link. The notebook shows its default lakehouse `lh_bootcamp` on the left.
 2. Select the **Run** tab. Open the session dropdown (it shows **Standard**) and select **New high concurrency session**.
-3. Select **Run all**. The first Spark start can take a minute.
+3. Select **Run all**. The first Spark start can take a few minutes on a small capacity.
 4. Scroll to the last cell. When it finishes, it shows:
 
    ```text
@@ -86,7 +86,7 @@ Every table also has `_ingested_at`, `_source_file` and `_batch_id`.
 | What you see | What it means | What to do |
 |---|---|---|
 | Copilot can't find your workspace | Wrong account or name | Run `az account show`, sign in again with `az login`, check the name with the instructor |
-| The first Spark start takes minutes | Fabric is starting compute | Normal once; later notebooks reuse the session |
+| The first Spark start takes a few minutes | Fabric is starting compute | Normal once; later notebooks reuse the session |
 | `TooManyRequestsForCapacity` or HTTP 430 | The shared capacity is busy | Wait a minute, then select Run all again |
 | A cell turns red with `AssertionError` | A built-in check found a difference | Paste into Copilot: "The last cell of nb_bootcamp_bronze failed with: <error>. Explain it in plain words and propose a fix." Approve, then Run all again. Never edit the check cells |
 | `PATH_NOT_FOUND`, `UNRESOLVED_COLUMN`, `Failed to decode multipart name`, `DELTA_UNSUPPORTED_SUBQUERY` | A known Spark SQL pitfall; the lab rules know the fix | Paste the error into Copilot and ask for a fix |

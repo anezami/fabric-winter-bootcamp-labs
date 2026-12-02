@@ -93,7 +93,7 @@ Everything else is installed in Challenge 00.
 - Work only in your own workspace.
 - Never paste passwords or tokens into the chat.
 - Paste one prompt at a time and wait for Copilot to finish.
-- The first Spark start can take a minute. Later notebooks reuse the same session, so they start right away.
+- The first Spark start can take a few minutes. Later notebooks reuse the same session, so they start right away. The pipeline in Challenge 04 starts fresh compute and takes about 10 minutes.
 - Falling behind is fine: the walkthrough shows every step.
 
 For instructors: see [instructor/README.md](instructor/README.md).

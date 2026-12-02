@@ -70,7 +70,7 @@ Each command prints a version number. Python must be 3.10 or newer. On macOS, us
    az login
    ```
 
-   A browser opens. Pick the Fabric account. If you see "No subscriptions found", run `az login --allow-no-subscriptions` instead.
+   A browser opens. Pick the Fabric account. If you see "No subscriptions found", run `az login --allow-no-subscriptions` instead. If you have accounts in several organizations, add `--tenant <tenant from the instructor>` so you sign in to the right one.
 
 2. Check that the right account is signed in: `az account show` shows it under `user` → `name`.
 3. Sign in to Copilot with your **GitHub account**:
@@ -122,6 +122,6 @@ Each command prints a version number. Python must be 3.10 or newer. On macOS, us
 |---|---|---|
 | `copilot`, `az` or `git` not found | Tool missing or terminal not restarted | Reopen the terminal; repeat the install step |
 | `fabric-skills` missing from `copilot plugin list` | Plugin not installed | Repeat the two `copilot plugin` commands |
-| Copilot can't find your workspace | Wrong account or name | Run `az account show`, sign in again with `az login`, check the name with the instructor |
+| Copilot can't find your workspace | Wrong account, organization or name | Run `az account show`, sign in again with `az login --tenant <tenant from the instructor>`, check the name with the instructor |
 
 You completed challenge 00! 🚀

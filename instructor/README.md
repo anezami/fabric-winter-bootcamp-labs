@@ -20,6 +20,8 @@ This page is for the people who run the Zava Lakehouse Bootcamp. Participants on
 
 - Give each participant one **empty** Fabric workspace on an **active** capacity (a shared capacity is fine) and their Fabric sign-in. Participants need a role that can create items (Contributor or higher).
 - Make sure the tenant allows materialized lake views and schema-enabled lakehouses on the capacity's Spark runtime.
+- In every participant workspace, open **Workspace settings** → **Data Engineering/Science** → **Spark settings** → **High concurrency** and turn on both **For notebooks** and **For pipeline running multiple notebooks**. The second setting lets the four pipeline steps share one Spark session: in our end-to-end test on an F2 capacity the Challenge 04 pipeline took about 10 minutes with it and about 18 minutes without it.
+- Tell participants which Microsoft Entra tenant their Fabric account lives in. If they have several accounts, they sign in with `az login --tenant <tenant>`.
 - Send [Challenge 00](../challenges/challenge-00.md) at least a day ahead. Pre-work is tools, clone, sign-in and read-only checks only: no lakehouses, files, notebooks or warm Spark sessions.
 - For Challenge 05, give participants who want it a second empty workspace and Project Osmos access.
 - If Copilot comes through the participants' company, check that Copilot CLI is allowed by policy.
@@ -52,7 +54,7 @@ Copilot loads its rules automatically from `.github/copilot-instructions.md` (th
 - **Behind schedule:** that's fine. Each walkthrough shows every step, the expected output and the deep-review notes. Unfinished stages count as incomplete, not failed.
 - **Red cell with `AssertionError`:** a fixed check found a difference. The participant pastes the error into Copilot, approves the fix and selects **Run all** again. Never let anyone edit the check cells, the spec or the CSVs.
 - **`TooManyRequestsForCapacity` or HTTP 430:** the shared capacity is busy. Wait a minute and run again; stagger runs if many participants share one capacity.
-- **Slow first start:** the first Spark start can take a few minutes on a small capacity. Later notebooks reuse the high concurrency session; each pipeline step starts its own session.
+- **Slow first start:** the first Spark start can take 3–4 minutes on a small capacity (F2 in our test). Later notebooks reuse the high concurrency session and start right away. The pipeline starts fresh compute: about 10 minutes with high concurrency for pipelines turned on, about 18 without. Challenge 04 is the tightest slot, so start the pipeline as soon as the change file is uploaded.
 - **Chloe still in Utrecht after the move:** select **Refresh** in the SQL analytics endpoint; it can lag right after a pipeline run.
 - **Copilot wants to run something:** the lab rules tell it to wait for an explicit request. Remind participants that only `approve` counts.
 

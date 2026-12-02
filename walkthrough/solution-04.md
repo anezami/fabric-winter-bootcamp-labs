@@ -51,7 +51,7 @@ Chloe is still Utrecht, Plus at this point.
 
 2. Reply `approve`. Copilot uploads `customer_changes.csv` and confirms it arrived byte for byte. In the lakehouse explorer, **Files › bootcamp › changes** now shows the file.
 3. Open `pl_bootcamp_build` and select **Run** on the toolbar.
-4. Watch the run status under the canvas (**Output** tab). Each step goes from **In progress** to **Succeeded**. A failing check fails its step, so four green steps mean four PASS results.
+4. Watch the run status under the canvas (**Output** tab). Each step goes from **In progress** to **Succeeded**; the whole run takes about 10 minutes. A failing check fails its step, so four green steps mean four PASS results.
 
 💡 **Prediction answers:** after the move there are **8** customer versions (Chloe's old and new versions, plus Guus), **6** current customers (Guus joins, Bram leaves), and total net sales stays **516.73**.
 

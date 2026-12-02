@@ -44,7 +44,7 @@ git clone https://github.com/anezami/fabric-winter-bootcamp-labs.git
 cd fabric-winter-bootcamp-labs
 ```
 
-**3. Sign in.** Sign in to Azure with your Fabric account (add `--allow-no-subscriptions` if it has no Azure subscription), then to Copilot with your GitHub account.
+**3. Sign in.** Sign in to Azure with your Fabric account (add `--allow-no-subscriptions` if it has no Azure subscription, or `--tenant <tenant from the instructor>` if you have accounts in several organizations), then to Copilot with your GitHub account.
 
 ```text
 az login

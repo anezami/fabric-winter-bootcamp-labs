@@ -34,7 +34,7 @@ Reply `approve`, then open `pl_bootcamp_build`. It shows four notebook steps in 
 09. Chloe has moved! Upload the November customer change file to the "changes" folder of lh_bootcamp. Don't run anything.
 ```
 
-When Copilot confirms the upload, open `pl_bootcamp_build` and select **Run**.
+When Copilot confirms the upload, open `pl_bootcamp_build` and select **Run**. The run takes about 10 minutes, because the pipeline starts its own Spark compute.
 
 > 💡 **While it runs:** predict three answers. How many customer versions after the move? How many current customers? Does total net sales change? (The answers are in the walkthrough.)
 

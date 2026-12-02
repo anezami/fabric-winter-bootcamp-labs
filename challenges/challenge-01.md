@@ -28,7 +28,7 @@ Copilot shows the lakehouse and files it will create. Reply `approve`. In Fabric
 
 Reply `approve`. Copilot saves the notebook and gives its link. Open it, start a **New high concurrency session** from the **Run** tab's session dropdown, then select **Run all**.
 
-> 💡 **While you wait:** the first Spark start can take a minute. Bronze is the receipts drawer, so you can always go back to the original files.
+> 💡 **While you wait:** the first Spark start can take a few minutes. Bronze is the receipts drawer, so you can always go back to the original files.
 
 ## Success criteria
 

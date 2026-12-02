@@ -46,7 +46,7 @@ The full contract is `specs/bootcamp-lakehouse.spec.md`. The source files are in
 
 **01 – Meet Copilot.** Summarize these rules in at most six bullets. Change nothing.
 
-**02 – Check access.** Read-only. Run `az account show` and confirm the signed-in user. Check that the named workspace exists, has no items and is on an active capacity (shared is fine). Report blockers. Create, upload or start nothing.
+**02 – Check access.** Read-only. Run `az account show` and confirm the signed-in user. Check that the named workspace exists, has no items and is on an active capacity (shared is fine). If you can read the workspace Spark settings, report whether high concurrency **For pipeline running multiple notebooks** is on; if it's off, mention as a tip (not a blocker) that the instructor can turn it on, which roughly halves the Challenge 04 pipeline run. Report blockers. Create, upload, change settings or start nothing.
 
 **03 – Lakehouse and starter files.** Read spec sections 1–2. Recheck the account, empty workspace and active capacity right before the first write.
 - Create `lh_bootcamp` with `creationPayload.enableSchemas=true`; wait for the operation and verify `properties.defaultSchema`.
@@ -147,5 +147,5 @@ Stage-specific rules:
 
 - The hands-on part is 45 minutes: 13 for Challenge 01 (including setup and the first Spark start), 7 for 02, 8 for 03 and 17 for 04. Challenges 05 and 06 are optional, after the session.
 - Keep plans short and the code focused. Don't add extra queries, reruns or Spark sessions unless asked.
-- One shared high concurrency session serves all four notebooks, so only the first start is slow. Each pipeline step starts its own session.
+- One shared high concurrency session serves all four notebooks, so only the first start is slow (3–4 minutes on a small capacity). The pipeline starts fresh compute: about 10 minutes when the workspace shares one session across pipeline steps, about 18 when each step starts its own.
 - If time runs out, say which steps are done and which aren't. An unfinished job is not a PASS.
