@@ -1,96 +1,67 @@
-# Challenge 06 (optional): Semantic model and Fabric IQ
+# Challenge 06: Optional: Semantic model and Fabric IQ
 
 **[Home](../README.md)** - [Previous Challenge](challenge-05.md)
 
-> **Optional, after the session; untimed.** Prerequisite: completed Gold and
-> MLV checks, including the change batch. No report is required.
+> ⏱️ After the session · **Story so far:** Your Gold tables are ready. Now make them easy to ask questions about.
 
 ## Goal
 
-AI proposes a model and measures from the business goal and actual Gold
-schema. You approve the design before creation, then query the real model.
+Let Copilot design a semantic model on your Gold tables, create it after your approval, and then ask it a question in plain language with Fabric IQ.
 
-**Story connection:** the lakehouse is already complete. A semantic model
-adds named business calculations and relationships so you can ask questions
-without writing every query yourself. Fabric IQ queries that model; it does
-not rebuild the lakehouse. A customer breakdown must still place O1003 in
-Utrecht / Plus, not Chloe's current Amsterdam / Premium profile.
+**You need:**
+
+- Challenge 04 completed.
+- Power BI authoring rights, usually Pro or PPU. A Fabric capacity or a Copilot plan alone isn't enough.
+- The Fabric IQ connection in Copilot CLI: follow the [Fabric IQ MCP setup](https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp). Sign it in with the same account you use for your lab workspace; with another account, Fabric IQ can't find your model.
 
 ## Prompts
 
-### 1. Confirm access and tools
+Paste the prompts one at a time. After each plan, reply `approve`, `change: <what>` or `stop`.
 
-Confirm your identity, assigned workspace and `lh_bootcamp`. Gold remains
-read-only; only the approved semantic-model item may be created.
-
-Check Power BI authoring licensing for your workspace (normally Pro/PPU),
-workspace access, Direct Lake availability and the model-authoring endpoint.
-A Fabric capacity or GitHub Copilot subscription does not grant Power BI
-authoring rights. If blocked, retain the design and mark creation incomplete;
-do not change capacity, permissions or workspaces.
-
-Use `semantic-model-authoring` to create the model and `fabriciq` to query
-it. For authoring, use the connected `powerbi-modeling-mcp` or the authoring
-skill's TMDL/Fabric REST route, not both. Follow Microsoft's
-[Fabric IQ MCP setup](https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp)
-for GitHub Copilot CLI. Sign in interactively and verify the connection
-before starting; installing a skill alone does not connect an endpoint.
-
-### 2. Approve an AI-proposed model
+### Design the model (12)
 
 ```text
-Use semantic-model-authoring in my confirmed workspace. Inspect only
-lh_bootcamp Gold tables and their actual types, grain and keys.
-Business goal: explain Zava daily sales by date, store and channel, with
-customer history interpreted correctly. Propose a model and explicit
-measures; do not assume an approved measure list.
-Prefer Direct Lake. Explain source mapping, relationships, filter direction,
-date handling, formats, measure meanings and the trade-off between the Gold
-star and an aggregate-only model.
-If including customer history, join fact_sales.customer_sk to unique
-dim_customer.customer_sk, not repeated customer_id. Preserve as-of attributes.
-Do not relate gold.sales_daily to customer/product grain or double-count
-facts and aggregates. Show the complete proposed model and exact item write set.
-Keep Gold read-only. No report, permission or capacity changes.
-Stop for approval before creating or deploying anything.
+12. Propose a Direct Lake semantic model on my lh_bootcamp Gold tables that explains daily sales by date, store and channel. Suggest a few measures and explain each in plain words. If you include customers, link sales to the customer version that was valid at purchase. Show me the design first; don't create anything.
 ```
 
-Approve metric definitions, not only names. Save the approved design and
-equivalent Gold reconciliation queries.
+Read the measures and what they mean. Ask "why?" or reply `change: <what>` until the design makes sense.
 
-Then ask Copilot to build the complete model, deploy once, verify the actual
-item, refresh/frame it, inspect relationships and test every measure. Stop
-on duplicate names or credential errors; do not delete/redeploy blindly.
-Keep actual completion output. Never store tokens in model files.
-
-### 3. Query through Fabric IQ
+### Create and check it (13)
 
 ```text
-Use fabriciq to discover my model by its actual name. Resolve ambiguity
-with me. Read the full model schema, custom instructions and verified
-answers; use relevant verified answers.
-Using my approved measures, show daily sales by date, store and channel
-for the fixture's order dates and explain the largest group.
-Execute against the real model and cite it. Do not answer from memory or
-earlier notebook output. Resolve stored entity values before named filters.
-Explain any unavailable capability rather than inventing results.
+13. Create the semantic model as approved, refresh it and check every measure against the Gold tables. Don't create a report.
 ```
+
+Reply `approve`. Copilot creates the model and compares every measure with the Gold tables.
+
+### Ask a question (14)
+
+```text
+14. Use Fabric IQ to ask my semantic model: which date, store and channel had the highest net sales, and how much? Show the numbers and tell me which model you used.
+```
+
+> 💡 **Try more:** ask Fabric IQ your own questions about Zava's sales.
+
+### Bonus: a simple report (15)
+
+```text
+15. Create a simple Power BI report on my semantic model: one page with the Net Sales, Units and Orders totals, and a table of net sales by date, store and channel. Show me the plan first.
+```
+
+Reply `approve`, then open the report link Copilot gives you.
 
 ## Success criteria
 
-* The approved model exists, refresh succeeds and relationships match its
-  intended grain.
-* Every approved measure reconciles at total and daily-group levels to
-  equivalent Gold SQL under identical filters.
-* For approved net-sales semantics, results match `gold.sales_daily`.
-  If customer analysis is supported, C003's historical sales use its
-  original version, not its later city/tier.
-* Retain the approved definitions, actual Fabric IQ output and comparison
-  results. A plausible natural-language answer alone is not proof.
+- The model refreshes without errors.
+- Every measure matches the Gold tables: seven daily groups, 516.73 in total.
+- Fabric IQ answers prompt 14 with 15 October 2026, Zava Antwerp, app, 129.99.
+- If customers are in the model, O1003 still counts as Utrecht, Plus.
+- Bonus: the report shows 516.73 net sales, 16 units and 7 orders, and seven table rows.
 
 ## Learning resources
 
-* [Direct Lake overview](https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview)
-* [Microsoft Fabric licenses](https://learn.microsoft.com/en-us/fabric/enterprise/licenses)
-* [Fabric IQ MCP capabilities and setup](https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp)
-* [Understand star schema](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema)
+- [Direct Lake overview](https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview)
+- [Microsoft Fabric licenses](https://learn.microsoft.com/en-us/fabric/enterprise/licenses)
+- [Fabric IQ MCP capabilities and setup](https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp)
+- [Understand star schema](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema)
+- [Power BI report format (PBIR)](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report)
