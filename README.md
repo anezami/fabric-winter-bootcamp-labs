@@ -63,7 +63,7 @@ The sales total stays the same. The move changes who Chloe is today, not what sh
 | 02 | [Silver: keep every customer version](challenges/challenge-02.md) | 7 min | The Silver notebook with customer history |
 | 03 | [Gold: link each sale to the right customer version](challenges/challenge-03.md) | 8 min | The Gold star schema |
 | 04 | [Chloe moves: lake views and the November change](challenges/challenge-04.md) | 17 min | Two lake views, the pipeline and Chloe's move |
-| 05 | [Optional: Project Osmos](challenges/challenge-05.md) | After the session | The same lakehouse, built by one agent task |
+| 05 | [Optional: Project Osmos](challenges/challenge-05.md) | After the session | The same build in a separate lakehouse, by one agent task |
 | 06 | [Optional: Semantic model and Fabric IQ](challenges/challenge-06.md) | After the session | A semantic model you can ask questions |
 
 ## What you need

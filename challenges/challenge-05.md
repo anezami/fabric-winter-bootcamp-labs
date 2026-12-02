@@ -2,39 +2,40 @@
 
 **[Home](../README.md)** - [Previous Challenge](challenge-04.md) - [Next Challenge](challenge-06.md)
 
-> ⏱️ After the session · **Story so far:** Your lakehouse works. Now let one AI agent task build the same thing from scratch.
+> ⏱️ After the session · **Story so far:** Your lakehouse works. Now let one AI agent task build the same thing from scratch, next to yours.
 
 ## Goal
 
-Hand one goal to Project Osmos and let it build the Bronze, Silver, Gold and lake view notebooks on its own in a second, empty workspace. Osmos plans, writes and runs the code autonomously; you only start it and look at the result.
+Hand one goal to Project Osmos and let it build the Bronze, Silver, Gold and lake view notebooks on its own, in a separate lakehouse `lh_bootcamp_osmos` in your own workspace. Osmos plans, writes and runs the code autonomously; you only start it and look at the result. Your own `lh_bootcamp` and notebooks stay untouched.
 
 **You need:**
 
-- A second, empty workspace and access to Project Osmos. See [Project Osmos](https://github.com/microsoft/project-osmos) for setup.
+- Challenges 01–04 finished, with all four pipeline steps **Succeeded**.
+- Access to Project Osmos. See [Project Osmos](https://github.com/microsoft/project-osmos) for setup.
 - The Azure CLI signed in with your lab account as the default (`az account show`). Osmos uses that account to sign in.
 
 ## Prompts
 
-Paste the prompts one at a time. After each plan, reply `approve`, `change: <what>` or `stop`.
-
-### Prepare the second workspace (03)
-
-Close Copilot and start it again with `copilot`. Then paste prompt 03 from [Challenge 01](challenge-01.md) with your **second** workspace name, and reply `approve`.
+Paste the prompt, then reply `approve`, `change: <what>` or `stop` to the plan.
 
 ### Let Osmos build it (11)
 
 ```text
-11. Use Project Osmos to build the Bronze, Silver, Gold and MLV notebooks for lh_bootcamp in my second workspace "<second workspace name>", on its own from start to finish.
+11. Use Project Osmos to build the Bronze, Silver, Gold and MLV notebooks on its own, in a separate lakehouse lh_bootcamp_osmos in my workspace "<workspace name>". Name the notebooks nb_osmos_bronze, nb_osmos_silver, nb_osmos_gold and nb_osmos_mlv so I can tell them apart from mine.
 ```
 
-Reply `approve` once to start the task. Copilot gives you a link to follow Osmos in Fabric. Osmos works on its own, so you don't approve each layer. Ask Copilot "How is my Osmos task doing?" at any time.
+Reply `approve` once. Copilot creates `lh_bootcamp_osmos` with the same starter files, starts one Osmos task and gives you a link to follow it in Fabric. Osmos works on its own, so you don't approve each layer. Ask Copilot "How is my Osmos task doing?" at any time.
 
-> 💡 **Cost:** Osmos keeps Spark and AI agents busy for a while. Spark compute shows in the Microsoft Fabric Capacity Metrics app, and AI tokens on the Project Osmos consumption page. On a small capacity such as F2, other work in the same capacity can slow down or be throttled while Osmos runs.
+> ⚠️ Don't run your own notebooks or pipeline while Osmos works: one workload at a time per workspace.
+
+> 💡 **Cost:** Osmos keeps Spark and AI agents busy for a while (often more than an hour). Spark compute shows in the Microsoft Fabric Capacity Metrics app, and AI tokens on the Project Osmos consumption page. On a small capacity such as F2, Osmos can be throttled and other work in the same capacity slows down; a larger capacity runs it much more smoothly.
 
 ## Success criteria
 
-- Osmos finishes, and the workspace holds `nb_bootcamp_bronze`, `nb_bootcamp_silver`, `nb_bootcamp_gold` and `nb_bootcamp_mlv`.
-- Compare its notebooks with the ones you built in Challenges 01–04.
+- Osmos finishes, and your workspace holds `nb_osmos_bronze`, `nb_osmos_silver`, `nb_osmos_gold` and `nb_osmos_mlv`, each marked "Created by Project Osmos" and bound to `lh_bootcamp_osmos`.
+- Each Osmos notebook shows its PASS lines under the last cell.
+- Your own `lh_bootcamp` and `nb_bootcamp_*` notebooks are unchanged.
+- Compare the Osmos notebooks with the ones you built in Challenges 01–04.
 
 ## Learning resources
 
