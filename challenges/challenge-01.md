@@ -48,4 +48,4 @@ PASS: bootcamp bronze was built or brought to contract by this run
 - [Lakehouse schemas](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-schemas)
 - [Develop, execute and manage notebooks](https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook)
 
-Stuck? Follow the [walkthrough](../walkthrough/solution-01.md).
+Stuck? See [If something goes wrong](../README.md#if-something-goes-wrong).

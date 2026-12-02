@@ -6,9 +6,12 @@
 
 ## Goal
 
-Let Project Osmos build the Bronze, Silver, Gold and lake view notebooks in a second, empty workspace, and compare its result with the same built-in checks.
+Hand one goal to Project Osmos and let it build the Bronze, Silver, Gold and lake view notebooks on its own in a second, empty workspace. Osmos plans, writes and runs the code autonomously; you only start it and look at the result.
 
-**You need:** a second, empty workspace from the instructor and access to Project Osmos. See [Project Osmos](https://github.com/microsoft/project-osmos) for setup.
+**You need:**
+
+- A second, empty workspace and access to Project Osmos. See [Project Osmos](https://github.com/microsoft/project-osmos) for setup.
+- The Azure CLI signed in with your lab account as the default (`az account show`). Osmos uses that account to sign in.
 
 ## Prompts
 
@@ -21,17 +24,17 @@ Close Copilot and start it again with `copilot`. Then paste prompt 03 from [Chal
 ### Let Osmos build it (11)
 
 ```text
-11. Use Project Osmos to build the Bronze, Silver, Gold and MLV notebooks for lh_bootcamp in my second workspace "<second workspace name>". Ask for my approval before each layer, and stop when all four notebooks pass their checks.
+11. Use Project Osmos to build the Bronze, Silver, Gold and MLV notebooks for lh_bootcamp in my second workspace "<second workspace name>", on its own from start to finish.
 ```
 
-Approve each layer when Osmos asks. To finish the story, paste prompts 08, 09 and 10 as in [Challenge 04](challenge-04.md).
+Reply `approve` once to start the task. Copilot gives you a link to follow Osmos in Fabric. Osmos works on its own, so you don't approve each layer. Ask Copilot "How is my Osmos task doing?" at any time.
 
-> 💡 **Cost:** Spark compute shows in the Microsoft Fabric Capacity Metrics app, and AI tokens on the Project Osmos consumption page.
+> 💡 **Cost:** Osmos keeps Spark and AI agents busy for a while. Spark compute shows in the Microsoft Fabric Capacity Metrics app, and AI tokens on the Project Osmos consumption page. On a small capacity such as F2, other work in the same capacity can slow down or be throttled while Osmos runs.
 
 ## Success criteria
 
-- Every notebook shows the same PASS output as in Challenges 01–04.
-- After the pipeline run, Chloe is Amsterdam, Premium now and Utrecht, Plus for O1003.
+- Osmos finishes, and the workspace holds `nb_bootcamp_bronze`, `nb_bootcamp_silver`, `nb_bootcamp_gold` and `nb_bootcamp_mlv`.
+- Compare its notebooks with the ones you built in Challenges 01–04.
 
 ## Learning resources
 

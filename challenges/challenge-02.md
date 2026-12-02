@@ -41,4 +41,4 @@ PASS: bootcamp silver was built or brought to contract by this run
 - [Delta Lake table deletes, updates and merges](https://docs.delta.io/delta-update/)
 - [Slowly changing dimension type 2](https://learn.microsoft.com/en-us/fabric/data-factory/slowly-changing-dimension-type-two)
 
-Stuck? Follow the [walkthrough](../walkthrough/solution-02.md).
+Stuck? See [If something goes wrong](../README.md#if-something-goes-wrong).

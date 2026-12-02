@@ -650,7 +650,7 @@ nor are matching targets proof of CDF consumption.
 ### Working through the live session
 
 Each challenge page starts with its goal and story so far, then gives numbered
-prompts and success criteria; its walkthrough shows every click. Watch the
+prompts and success criteria; the README lists common problems. Watch the
 brief demonstration, work in your own assigned workspace, then check your own
 PASS lines under the last cell. The instructor's PASS is not your PASS. If a
 prerequisite fails, stop before any downstream writes.

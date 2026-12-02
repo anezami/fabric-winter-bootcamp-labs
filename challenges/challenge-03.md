@@ -40,4 +40,4 @@ PASS: bootcamp gold was built or brought to contract by this run
 - [Dimensional modeling in Fabric Data Warehouse](https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview)
 - [Delta Lake change data feed](https://docs.delta.io/delta-change-data-feed/)
 
-Stuck? Follow the [walkthrough](../walkthrough/solution-03.md).
+Stuck? See [If something goes wrong](../README.md#if-something-goes-wrong).

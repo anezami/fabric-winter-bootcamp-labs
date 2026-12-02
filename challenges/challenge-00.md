@@ -95,4 +95,4 @@ Replace `<your workspace name>` with the name from the instructor. Copilot only 
 - [Sign in with the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli)
 - [Skills for Fabric](https://github.com/microsoft/skills-for-fabric)
 
-Stuck? Follow the [walkthrough](../walkthrough/solution-00.md).
+Stuck? See [If something goes wrong](../README.md#if-something-goes-wrong).

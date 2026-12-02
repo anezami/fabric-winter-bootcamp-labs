@@ -56,15 +56,15 @@ The sales total stays the same. The move changes who Chloe is today, not what sh
 
 ## Challenges
 
-| # | Challenge | Time | What you build | Walkthrough (spoiler) |
-|---|---|---|---|---|
-| 00 | [Get ready](challenges/challenge-00.md) ⬅️ Start here | Before the session | Tools, sign-in and an access check | [Solution 00](walkthrough/solution-00.md) |
-| 01 | [Create the lakehouse and Bronze](challenges/challenge-01.md) | 13 min | `lh_bootcamp`, the starter files and the Bronze notebook | [Solution 01](walkthrough/solution-01.md) |
-| 02 | [Silver: keep every customer version](challenges/challenge-02.md) | 7 min | The Silver notebook with customer history | [Solution 02](walkthrough/solution-02.md) |
-| 03 | [Gold: link each sale to the right customer version](challenges/challenge-03.md) | 8 min | The Gold star schema | [Solution 03](walkthrough/solution-03.md) |
-| 04 | [Chloe moves: lake views and the November change](challenges/challenge-04.md) | 17 min | Two lake views, the pipeline and Chloe's move | [Solution 04](walkthrough/solution-04.md) |
-| 05 | [Optional: Project Osmos](challenges/challenge-05.md) | After the session | The same lakehouse, built by one agent task | - |
-| 06 | [Optional: Semantic model and Fabric IQ](challenges/challenge-06.md) | After the session | A semantic model you can ask questions | - |
+| # | Challenge | Time | What you build |
+|---|---|---|---|
+| 00 | [Get ready](challenges/challenge-00.md) ⬅️ Start here | Before the session | Tools, sign-in and an access check |
+| 01 | [Create the lakehouse and Bronze](challenges/challenge-01.md) | 13 min | `lh_bootcamp`, the starter files and the Bronze notebook |
+| 02 | [Silver: keep every customer version](challenges/challenge-02.md) | 7 min | The Silver notebook with customer history |
+| 03 | [Gold: link each sale to the right customer version](challenges/challenge-03.md) | 8 min | The Gold star schema |
+| 04 | [Chloe moves: lake views and the November change](challenges/challenge-04.md) | 17 min | Two lake views, the pipeline and Chloe's move |
+| 05 | [Optional: Project Osmos](challenges/challenge-05.md) | After the session | The same lakehouse, built by one agent task |
+| 06 | [Optional: Semantic model and Fabric IQ](challenges/challenge-06.md) | After the session | A semantic model you can ask questions |
 
 ## What you need
 
@@ -94,6 +94,18 @@ Everything else is installed in Challenge 00.
 - Never paste passwords or tokens into the chat.
 - Paste one prompt at a time and wait for Copilot to finish.
 - The first Spark start can take a few minutes. Later notebooks reuse the same session, so they start right away. The pipeline in Challenge 04 starts fresh compute and takes about 10 minutes.
-- Falling behind is fine: the walkthrough shows every step.
+- Falling behind is fine: finish the remaining challenges after the session.
 
-For instructors: see [instructor/README.md](instructor/README.md).
+## If something goes wrong
+
+| What you see | What it means | What to do |
+|---|---|---|
+| `copilot`, `az` or `git` not found | A tool is missing, or the terminal wasn't restarted | Reopen the terminal and repeat the install step |
+| `fabric-skills` missing from `copilot plugin list` | The plugin isn't installed | Repeat the two `copilot plugin` commands from Challenge 00 |
+| Copilot can't find your workspace | Wrong account, organization or name | Run `az account show`, sign in again with `az login --tenant <your organization>`, and check the workspace name |
+| The first Spark start takes a few minutes | Fabric is starting compute | Normal once; later notebooks reuse the same session |
+| `TooManyRequestsForCapacity`, HTTP 430 or 429 | The capacity is busy | Wait a minute, then select **Run all** again |
+| A cell turns red with `AssertionError` | A built-in check found a difference | Paste into Copilot: "The last cell of <notebook> failed with: <error>. Explain it in plain words and propose a fix." Reply `approve`, then select **Run all** again. Never edit the check cells |
+| Another red cell, such as `PATH_NOT_FOUND` or `UNRESOLVED_COLUMN` | A known Spark SQL pitfall; Copilot knows the fix | Paste the error into Copilot and ask for a fix |
+| A pipeline step is red | That notebook's check failed | Open the step, paste the error into Copilot, approve the fix, and run the pipeline again |
+| Chloe still shows as Utrecht after the move | The SQL analytics endpoint hasn't synced yet | Select **Refresh** in the SQL analytics endpoint and ask again |

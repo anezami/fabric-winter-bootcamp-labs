@@ -36,9 +36,15 @@ Reply `approve`, then open `pl_bootcamp_build`. It shows four notebook steps in 
 
 When Copilot confirms the upload, open `pl_bootcamp_build` and select **Run**. The run takes about 10 minutes, because the pipeline starts its own Spark compute.
 
-> 💡 **While it runs:** predict three answers. How many customer versions after the move? How many current customers? Does total net sales change? (The answers are in the walkthrough.)
+> 💡 **While it runs:** predict three answers. How many customer versions after the move? How many current customers? Does total net sales change?
+>
+> <details><summary>Answers</summary>
+>
+> 8 customer versions (Chloe's old and new versions, plus Guus), 6 current customers (Guus joins, Bram leaves), and total net sales stays 516.73.
+>
+> </details>
 
-When all four steps show **Succeeded**, paste prompt 10.
+When all four steps show **Succeeded**, paste prompt 10. Each step runs a notebook whose last cell holds the checks, so four green steps mean four PASS results. To read a step's output anyway: **Monitor** → the pipeline run → the step → **Item snapshots**.
 
 ```text
 10. Who is Chloe (C003) now, and who was she when she placed order O1003? Query my lakehouse and show me the SQL you used.
@@ -68,4 +74,4 @@ bootcamp mlv rows validated: gold.customer_current=6, gold.sales_daily=7, silver
 - [Notebook activity](https://learn.microsoft.com/en-us/fabric/data-factory/notebook-activity)
 - [Lakehouse SQL analytics endpoint](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint)
 
-Stuck? Follow the [walkthrough](../walkthrough/solution-04.md).
+Stuck? See [If something goes wrong](../README.md#if-something-goes-wrong).
