@@ -6,7 +6,7 @@
 
 ## Goal
 
-Hand one goal to Project Osmos and let it build the Bronze, Silver, Gold and lake view notebooks on its own, in a separate lakehouse `lh_bootcamp_osmos` in your own workspace. Osmos plans, writes and runs the code autonomously; you only start it and look at the result. Your own `lh_bootcamp` and notebooks stay untouched.
+Hand one goal to Project Osmos and let it build the Bronze, Silver, Gold and lake view notebooks on its own, in the same workspace as your own build. Every item it creates starts with `osmos_`, so you can tell them apart: the lakehouse `osmos_lh_bootcamp` and the notebooks `osmos_nb_bronze`, `osmos_nb_silver`, `osmos_nb_gold` and `osmos_nb_mlv`. Osmos plans, writes and runs the code autonomously; you only start it and look at the result. Your own `lh_bootcamp` and notebooks stay untouched.
 
 **You need:**
 
@@ -21,10 +21,10 @@ Paste the prompt, then reply `approve`, `change: <what>` or `stop` to the plan.
 ### Let Osmos build it (11)
 
 ```text
-11. Use Project Osmos to build the Bronze, Silver, Gold and MLV notebooks on its own, in a separate lakehouse lh_bootcamp_osmos in my workspace "<workspace name>". Name the notebooks nb_osmos_bronze, nb_osmos_silver, nb_osmos_gold and nb_osmos_mlv so I can tell them apart from mine.
+11. Use Project Osmos to build the Bronze, Silver, Gold and MLV notebooks on its own, in the same workspace "<workspace name>". Start the name of every item it creates with osmos_: the lakehouse osmos_lh_bootcamp and the notebooks osmos_nb_bronze, osmos_nb_silver, osmos_nb_gold and osmos_nb_mlv. Leave my own items alone.
 ```
 
-Reply `approve` once. Copilot creates `lh_bootcamp_osmos` with the same starter files, starts one Osmos task and gives you a link to follow it in Fabric. Osmos works on its own, so you don't approve each layer. Ask Copilot "How is my Osmos task doing?" at any time.
+Reply `approve` once. Copilot creates `osmos_lh_bootcamp` with the same starter files, starts one Osmos task and gives you a link to follow it in Fabric. Osmos works on its own, so you don't approve each layer. Ask Copilot "How is my Osmos task doing?" at any time.
 
 > ⚠️ Don't run your own notebooks or pipeline while Osmos works: one workload at a time per workspace.
 
@@ -32,7 +32,7 @@ Reply `approve` once. Copilot creates `lh_bootcamp_osmos` with the same starter 
 
 ## Success criteria
 
-- Osmos finishes, and your workspace holds `nb_osmos_bronze`, `nb_osmos_silver`, `nb_osmos_gold` and `nb_osmos_mlv`, each marked "Created by Project Osmos" and bound to `lh_bootcamp_osmos`.
+- Osmos finishes, and your workspace holds `osmos_lh_bootcamp` and the notebooks `osmos_nb_bronze`, `osmos_nb_silver`, `osmos_nb_gold` and `osmos_nb_mlv`, each marked "Created by Project Osmos" and bound to `osmos_lh_bootcamp`.
 - Each Osmos notebook shows its PASS lines under the last cell.
 - Your own `lh_bootcamp` and `nb_bootcamp_*` notebooks are unchanged.
 - Compare the Osmos notebooks with the ones you built in Challenges 01–04.

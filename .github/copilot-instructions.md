@@ -196,18 +196,21 @@ SQL:
 `project-osmos` skill to hand the whole build to one autonomous task. Show one
 short plan; one `approve` covers the setup and starts the task.
 
-- Setup: create `lh_bootcamp_osmos` (schemas on) in the same workspace and
-  upload the starter files and empty `changes/` folder as in prompt 03.
-  Generate the four shells for that lakehouse into `out/osmos-<stage>`, set
-  `default_lakehouse_name` to `lh_bootcamp_osmos`, and upload them as
-  `Files/osmos_input/nb_osmos_<stage>.shell.ipynb` with the spec and these
+- Everything Osmos creates lives in the same workspace and starts with
+  `osmos_`.
+- Setup: create `osmos_lh_bootcamp` (schemas on) and upload the starter files
+  and empty `changes/` folder as in prompt 03. Generate the four shells for
+  that lakehouse into `out/osmos-<stage>`, set `default_lakehouse_name` to
+  `osmos_lh_bootcamp`, and upload them as
+  `Files/osmos_input/osmos_nb_<stage>.shell.ipynb` with the spec and these
   rules.
-- Handoff: build, run and check `nb_osmos_bronze`, `nb_osmos_silver`,
-  `nb_osmos_gold` and `nb_osmos_mlv` on `lh_bootcamp_osmos`, in order, until
+- Handoff: build, run and check `osmos_nb_bronze`, `osmos_nb_silver`,
+  `osmos_nb_gold` and `osmos_nb_mlv` on `osmos_lh_bootcamp`, in order, until
   each shows its PASS lines. Keep the fixed cells. Mark each notebook "Created
   by Project Osmos" in a first markdown cell and the item description. No
   pipeline. Never touch `lh_bootcamp`, `nb_bootcamp_*` or
   `pl_bootcamp_build`. The approval steps in these rules are for Copilot, not
+  for Osmos: add no approval gates. The approval steps in these rules are for Copilot, not
   for Osmos: add no approval gates.
 - Never create a second task. Answer status questions from the task APIs. If
   sign-in fails, check that `az account show` points to the lab tenant. Cost:
