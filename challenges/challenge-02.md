@@ -15,10 +15,8 @@ Paste the prompts one at a time. After each plan, reply `approve`, `change: <wha
 ### Build Silver (05)
 
 ```text
-05. Build the Silver notebook nb_bootcamp_silver. Read only what changed in Bronze, give every column its proper type and keep a dated history of every customer version, so a move never overwrites the past. Recommend how to create the customer key and explain the alternative. Show me the plan and the code first. Don't run it.
+05. Build the Silver notebook nb_bootcamp_silver. Read only what changed in Bronze, give every column its proper type and keep a dated history of every customer version, so a move never overwrites the past. Explain the customer key in plain words. Show me the plan and the code first. Don't run it.
 ```
-
-Copilot recommends option A for the customer key. That's fine: reply `approve`, or ask "why?" first.
 
 To run: open `nb_bootcamp_silver`, pick your existing high concurrency session in the **Run** tab's session dropdown and select **Run all**.
 
