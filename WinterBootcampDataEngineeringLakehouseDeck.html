@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en-GB" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Zava Lakehouse Bootcamp — Microsoft Fabric, GitHub Copilot and Skills for Fabric</title>
+<style>
+:root{
+  --bg:#000;--card:#29353D;--card2:#1B2329;--card3:#33424B;--ink:#FFFFFF;--muted:#C9D2D7;--dim:#96A3AB;
+  --line:#808080;--line2:#5E6A70;--line3:#2C373D;
+  --g1:#8EE9AD;--g2:#83EBCC;--g3:#8CD3EB;--teal:#00CFA9;--mint:#B1FFF1;--fg:#6CB07F;--fb:#5C8F9D;
+  --now:#8CD3EB;--then:#8EE9AD;--amber:#F7C948;--warn:#FFB86B;--bad:#FF7A7A;--violet:#B9A3FF;
+  --sans:"Segoe UI","Segoe UI Variable Text",Selawik,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font-family:inherit}
+#stage{position:fixed;inset:0;overflow:hidden;background:#000}
+#deck{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;transform-origin:50% 50%}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:50px 72px 70px;background:#000;overflow:hidden}
+.slide.active{display:flex}
+html.capture .s-cmp .trace .l{animation:none}
+.notes{display:none}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ---------- type ---------- */
+.t{display:inline-block;align-self:flex-start;margin:0;padding-bottom:4px;font-size:54px;line-height:1.1;font-weight:600;letter-spacing:-.4px;
+   background:linear-gradient(90deg,var(--g1) 0%,var(--g2) 50%,var(--g3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t.deep{background:linear-gradient(90deg,#6CB07F 0%,#5FA79A 50%,#5C8F9D 100%);-webkit-background-clip:text;background-clip:text}
+.sub{margin:8px 0 0;font-size:26px;line-height:1.3;font-weight:400;color:#fff}
+.sub.teal{display:inline-block;align-self:flex-start;background:linear-gradient(90deg,var(--teal),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtext{background:linear-gradient(90deg,var(--g1),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.body{flex:1;min-height:0;margin-top:28px;position:relative}
+.foot{position:absolute;left:72px;bottom:24px;display:flex;gap:34px;font-size:13.5px;color:#fff;align-items:center}
+.foot .sec{color:var(--dim)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.dim{color:var(--dim)}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--g1)}
+.tag.blue{color:var(--g3)}
+.tag.amber{color:var(--amber)}
+.tag.violet{color:var(--violet)}
+b,strong{font-weight:600}
+code{font-family:var(--mono);font-size:.9em;color:#DDF7EA;background:rgba(142,233,173,.08);border-radius:5px;padding:1px 6px}
+
+/* ---------- icons ---------- */
+.ic{width:44px;height:44px;flex:none;display:block}
+.ic.xl{width:76px;height:76px}.ic.l{width:60px;height:60px}.ic.m{width:36px;height:36px}.ic.s{width:28px;height:28px}.ic.xs{width:22px;height:22px}
+
+/* ---------- containers ---------- */
+.frame{border:3px solid var(--line);border-radius:40px}
+.col{border:2.5px solid var(--line2);border-radius:22px;background:#000;padding:16px}
+.card{background:var(--card);border-radius:18px;padding:18px 20px}
+.card.dk{background:var(--card2)}
+.card.navy{background:linear-gradient(180deg,#132833,#132D3B)}
+.band{background:var(--card);border-radius:16px;padding:16px 26px;display:flex;align-items:center;gap:20px;font-size:19px;line-height:1.4}
+.band b{color:#fff}
+.band code{white-space:nowrap}
+.gb{position:relative;border-radius:30px}
+.gb::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;
+  background:linear-gradient(90deg,#70B27A,#5FA79A 50%,#5C8F9D);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.gb.bright::before{background:linear-gradient(90deg,var(--g1),var(--g3))}
+.pillg{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,#6CB07F,#5C8F9D);color:#fff;border-radius:16px;padding:8px 30px;font-size:24px;font-weight:400;white-space:nowrap}
+.arrow{position:relative;width:34px;flex:none;align-self:center;height:2px;background:#9AA4AA}
+.arrow::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:9px solid #9AA4AA;border-right:0}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 14px;font-size:16px;line-height:1.25;background:var(--card2);border:1px solid #3A474F;color:#fff;white-space:nowrap}
+.chip.now{border-color:rgba(140,211,235,.75);color:var(--now);background:rgba(140,211,235,.08)}
+.chip.then{border-color:rgba(142,233,173,.75);color:var(--then);background:rgba(142,233,173,.08)}
+.chip.warn{border-color:rgba(255,184,107,.7);color:var(--warn);background:rgba(255,184,107,.08)}
+.chip.ghost{border-style:dashed;color:var(--dim)}
+.chip.mono{font-family:var(--mono);font-size:14.5px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--g1);display:inline-block;flex:none}
+
+/* lists in Fabric "right column" style */
+.flist{display:flex;flex-direction:column}
+.flist > div{padding:16px 0;border-bottom:1px solid #333;font-size:21px;line-height:1.38;color:#fff}
+.flist > div:first-child{padding-top:4px}
+.flist > div:last-child{border-bottom:0}
+.flist b{font-weight:600}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.checks li{position:relative;padding-left:30px;font-size:17.5px;line-height:1.38;color:#E9EFF2}
+.checks li::before{content:"";position:absolute;left:2px;top:5px;width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g3))}
+.checks li::after{content:"";position:absolute;left:7px;top:8px;width:5px;height:8px;border:solid #0b1f17;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+.bul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:17px;line-height:1.38;color:#E1E8EC}
+.bul li::marker{color:var(--g2)}
+
+/* ---------- prompts, terminal, PASS ---------- */
+.prompt{background:#0E1519;border:1px solid #2B3940;border-left:3px solid var(--g2);border-radius:12px;padding:12px 16px 14px}
+.prompt .ph{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.prompt .num{font-family:var(--mono);font-size:13px;font-weight:700;color:#06140E;background:linear-gradient(90deg,var(--g1),var(--g3));border-radius:6px;padding:2px 7px}
+.prompt .lbl{font-size:15px;font-weight:600;color:#fff}
+.prompt .pt{margin:0;font-size:16px;line-height:1.42;color:#E3EEF2}
+.prompt .pt.sm{font-size:14.5px}
+.copy{margin-left:auto;background:var(--card);color:#fff;border:1px solid #4A5961;border-radius:8px;font-size:12.5px;padding:4px 11px;cursor:pointer;flex:none}
+.copy:hover{background:var(--card3)}
+.term{background:#0A0E11;border:1px solid #29353B;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.term .tb{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#141B20;border-bottom:1px solid #253038;font-size:13.5px;color:var(--dim)}
+.term .tb i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.term pre{margin:0;padding:14px 18px;font-family:var(--mono);font-size:15px;line-height:1.55;color:#E6EDF3;white-space:pre;overflow:hidden}
+.term .c{color:#6E8F80}
+.pass{font-family:var(--mono);font-size:13.5px;line-height:1.5;color:var(--g1);background:#08130E;border:1px solid #1F5A3D;border-radius:10px;padding:9px 13px;white-space:pre-wrap}
+.story{display:flex;gap:14px;align-items:baseline;font-size:18.5px;line-height:1.4;color:#DCE4E8;padding:10px 18px;border-left:3px solid var(--g2);background:linear-gradient(90deg,rgba(131,235,204,.09),rgba(131,235,204,0))}
+.story .tag{flex:none}
+
+/* ---------- tables ---------- */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:14px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:var(--dim);padding:10px 16px;border-bottom:2px solid #3A474F}
+.tbl td{font-size:18.5px;line-height:1.35;padding:13px 16px;border-bottom:1px solid #263036;vertical-align:top;color:#E9EFF2}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{color:#fff;font-weight:600}
+
+/* ---------- HUD, notes, overview ---------- */
+.hud{position:fixed;right:14px;bottom:12px;display:flex;align-items:center;gap:6px;z-index:20;opacity:0;transition:opacity .3s}
+.hud:hover,.hud.show{opacity:1}
+.hud button{background:#1B2329;border:1px solid #3A474F;color:#fff;border-radius:9px;height:32px;min-width:34px;padding:0 10px;font-size:14px;cursor:pointer}
+.hud button:hover{background:#29353D}
+.hud .ctr{font-size:13px;color:#C9D2D7;padding:0 6px;font-variant-numeric:tabular-nums}
+.hud .tm{font-family:var(--mono);font-size:13px;color:#C9D2D7;padding:0 6px;font-variant-numeric:tabular-nums}
+.hud .tm.on{color:var(--g1)}
+.hud .tm.late{color:var(--warn)}
+.hud .secs{display:flex;gap:4px;margin-right:6px}
+.hud .secs button{font-size:12.5px;height:28px;padding:0 9px;color:#C9D2D7}
+.hud .secs button.on{color:#06140E;background:linear-gradient(90deg,var(--g1),var(--g3));border-color:transparent}
+#progress{position:fixed;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--g1),var(--g3));z-index:21;transition:width .25s}
+#notes{position:fixed;left:0;right:0;bottom:0;height:36vh;background:rgba(10,14,17,.96);border-top:1px solid #2F3B42;z-index:30;display:none;padding:18px 28px 18px;overflow:auto;font-size:18px;line-height:1.5;color:#E6EDF3}
+#notes.on{display:block}
+#notes h4{margin:0 0 8px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--g1)}
+#notes p{margin:0 0 10px}
+#overview{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:40;display:none;overflow:auto;padding:28px 36px}
+#overview.on{display:block}
+#overview h3{margin:18px 0 10px;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--g1);font-weight:600}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+#overview .thumb{background:#1B2329;border:1px solid #33424B;border-radius:12px;color:#fff;text-align:left;padding:12px 14px;cursor:pointer;font-size:15px;line-height:1.3;min-height:74px}
+#overview .thumb small{display:block;color:var(--dim);font-size:12px;margin-bottom:4px}
+#overview .thumb.cur{border-color:var(--g2);box-shadow:0 0 0 1px var(--g2) inset}
+#overview .thumb:hover{background:#29353D}
+#overview .close{position:fixed;right:26px;top:18px}
+.keys{color:var(--dim);font-size:13px;margin-top:22px}
+
+/* ---------- print: one slide per page ---------- */
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{height:auto;background:#000}
+  #stage{position:static;overflow:visible}
+  #deck{position:static;margin:0;transform:none!important;width:1600px;height:auto}
+  .slide{display:flex!important;position:relative;width:1600px;height:900px;break-after:page;page-break-after:always}
+  .hud,#notes,#overview,#progress{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* ===== title + closing (frame with logo, like the Fabric platform slide) ===== */
+.s-frame{padding:40px 72px 60px}
+.s-frame .tf{position:relative;flex:1;border:3px solid var(--line);border-radius:44px;margin-top:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 50px 34px}
+.s-frame .tlogo{position:absolute;top:-44px;left:50%;transform:translateX(-50%);background:#000;padding:0 28px}
+.s-frame .tlogo .ic{width:80px;height:80px}
+.s-frame .eyebrow{font-size:19px;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.s-frame .t{align-self:center;text-align:center;font-size:84px}
+.s-frame .sub{text-align:center;font-size:27px;margin-top:6px}
+.s-frame .wl4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;width:100%;margin-top:42px}
+.s-frame .wcard{background:var(--card);border-radius:26px;height:166px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.s-frame .wcard b{font-size:24px;font-weight:600;margin-top:4px}
+.s-frame .wcard span{font-size:18px;color:var(--muted)}
+.s-frame .platform{position:relative;width:100%;margin-top:52px;padding:36px 40px 26px;display:grid;grid-template-columns:1fr 2px 1fr 2px 1fr;align-items:center}
+.s-frame .platform .pillg{position:absolute;top:-25px;left:50%;transform:translateX(-50%)}
+.s-frame .pitem{display:flex;align-items:center;justify-content:center;gap:16px;font-size:25px}
+.s-frame .pitem small{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.s-frame .psep{width:2px;height:58px;background:#7A7A7A}
+.s-frame .meta{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:14px;color:#fff}
+.s-frame .meta span:last-child{color:var(--muted)}
+.s-end .tf{padding:52px 64px 40px}
+.s-end .eg{display:grid;grid-template-columns:1fr 372px;gap:72px;align-items:center;width:100%}
+.s-end .el{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.s-end .el .t{align-self:flex-start;text-align:left;font-size:96px}
+.s-end .el .sub{text-align:left;margin-top:4px}
+.s-end .links{display:flex;flex-direction:column;gap:14px;width:100%;margin-top:34px}
+.s-end .lk{background:var(--card);border-radius:20px;padding:16px 24px;display:flex;gap:18px;align-items:center}
+.s-end .lk .ic.l{width:48px;height:48px}
+.s-end .lk b{display:block;font-size:21px;margin-bottom:2px}
+.s-end .lk span{display:block;font-family:var(--mono);font-size:15px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.s-end .eq{background:var(--card2);padding:26px 26px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.s-end .eq .qrtile{width:308px;height:308px;padding:6px;margin-bottom:12px}
+.s-end .eq b{font-size:24px;font-weight:600}
+.s-end .eq span{font-size:17px;color:var(--muted)}
+.s-end .eq .mono{font-size:14.5px;color:var(--g2)}
+/* QR tile shared by the feedback and closing slides */
+.qrtile{display:block;flex:none;background:#fff;border-radius:18px}
+.qrtile svg.qr{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+
+/* ===== 2 · Meet Chloe ===== */
+.s-chloe .tl{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:64px;height:272px}
+.s-chloe .tl .link{position:absolute;left:calc(50% - 64px);width:64px;top:50%;height:3px;background:linear-gradient(90deg,var(--g1),var(--g3))}
+.s-chloe .tl .link::after{content:"";position:absolute;right:-2px;top:-6px;border:7px solid transparent;border-left:11px solid var(--g3);border-right:0}
+.s-chloe .ev{background:var(--card);border-radius:26px;padding:26px 30px;display:flex;gap:26px;align-items:center}
+.s-chloe .ev h3{font-size:31px;font-weight:600;margin:8px 0 8px;line-height:1.18}
+.s-chloe .ev p{margin:0 0 18px;font-size:20px;line-height:1.4;color:var(--muted)}
+.s-chloe .ev .chips{display:flex;flex-wrap:wrap;gap:10px}
+.s-chloe .ev .chip{font-size:18px;padding:6px 16px}
+.s-chloe .row2{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:32px;min-height:222px}
+.s-chloe .zava{background:var(--card2);border-radius:22px;padding:22px 26px;display:flex;gap:22px;align-items:flex-start}
+.s-chloe .zava h4{margin:0 0 6px;font-size:22px}
+.s-chloe .zava p{margin:0 0 12px;font-size:18px;line-height:1.42;color:#DCE4E8}
+.s-chloe .ask{padding:26px 34px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.s-chloe .ask p{margin:0;font-size:29px;line-height:1.3}
+.s-chloe .fn{margin-top:28px;font-size:18px;color:var(--dim)}
+.s-chloe .fn b{color:var(--muted)}
+
+/* ===== 3 · Two questions ===== */
+.s-q .two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.s-q .qc{background:var(--card);border-radius:26px;padding:26px 32px;display:flex;flex-direction:column;gap:14px;height:296px}
+.s-q .who{display:flex;align-items:center;gap:14px;font-size:21px;font-weight:600}
+.s-q .q{font-size:34px;line-height:1.25;margin:0}
+.s-q .ans{display:flex;align-items:center;gap:16px;margin-top:auto;flex-wrap:wrap}
+.s-q .ans .chip{font-size:21px;padding:8px 18px}
+.s-q .ans span{font-size:18.5px;color:var(--muted)}
+.s-q .vs{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:32px}
+.s-q .vsc{border-radius:22px;padding:24px 28px;display:flex;gap:20px;align-items:flex-start;font-size:19.5px;line-height:1.45;color:#E4EAED;min-height:220px}
+.s-q .vsc.bad{background:#251A1D;border:1.5px solid #5C363C}
+.s-q .vsc.good{background:#12241C;border:1.5px solid #2F6047}
+.s-q .vsc h4{margin:0 0 6px;font-size:21px;color:#fff}
+
+/* ===== 4 + 10 · architecture-style frames ===== */
+.arch{border:3px solid var(--line);border-radius:30px;padding:20px;display:flex;flex-direction:column;gap:16px;height:100%}
+.arch .row{display:flex;align-items:stretch;flex:1;min-height:0}
+.arch .row .arrow{margin:0 6px}
+.arch .col{flex:1;display:flex;flex-direction:column;gap:11px;min-width:0}
+.arch .hd{display:flex;align-items:center;gap:12px;min-height:64px}
+.arch .hd b{font-size:24px;display:block;line-height:1.15}
+.arch .hd span{font-size:17px;display:block;line-height:1.25}
+.arch .it{background:var(--card);border-radius:13px;padding:13px 15px;font-size:17.5px;line-height:1.4;color:#EEF3F5;overflow-wrap:anywhere}
+.arch .it code{font-size:13px;padding:0 4px}
+.arch .band{font-size:19px;padding:16px 24px}
+.s-layers .col.src{flex:0 0 212px}
+.s-layers .desc{font-size:18.5px;line-height:1.42;color:#E6EDF0}
+.s-layers .chl{background:var(--card);border-radius:14px;padding:13px 15px;font-size:17px;line-height:1.45}
+.s-layers .chl .tag{font-size:11.5px;margin-bottom:5px;display:block}
+.s-layers .chl .v{display:block}
+.s-layers .tech{margin-top:auto;font-family:var(--mono);font-size:13.5px;color:var(--dim);line-height:1.5;overflow-wrap:anywhere}
+.s-layers .file{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:9px 10px;font-size:17px}
+.s-layers .file.later{background:transparent;border:1.5px dashed #5E6A70;color:var(--muted)}
+.s-flow .col.you{flex:0 0 226px}
+.s-flow .bubble{background:#0E1519;border:1px solid #2B3940;border-left:3px solid var(--g2);border-radius:12px;padding:13px 14px;font-size:16.5px;line-height:1.45;color:#E3EEF2;overflow-wrap:anywhere}
+
+/* ===== 5 · finish line ===== */
+.s-finish .g{display:grid;grid-template-columns:1fr 450px;gap:54px;height:100%}
+.s-finish .tw{background:var(--card2);border-radius:22px;padding:10px 16px 6px}
+.s-finish .tbl td{font-size:20px;padding:16px 16px}
+.s-finish .tbl td.chg{color:var(--now);font-weight:600}
+.s-finish .tbl td.same{color:var(--then);font-weight:600}
+.s-finish .tbl td small{display:block;font-size:15px;font-weight:400;color:var(--muted)}
+.s-finish .band{margin-top:20px}
+.s-finish h3{margin:0 0 6px;font-size:25px;font-weight:600}
+.s-finish .lead{margin:0 0 10px;font-size:19px;line-height:1.4;color:var(--muted)}
+
+/* ===== 6 · Microsoft Fabric platform ===== */
+.s-fabric .t{font-size:80px}
+.s-fabric .sub{font-size:23px;color:var(--muted)}
+.s-fabric .wl6{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;width:100%;margin-top:34px}
+.s-fabric .wl{position:relative;background:var(--card);border-radius:26px;height:208px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;font-size:23px;line-height:1.2;padding:0 12px}
+.s-fabric .wl.off{opacity:.34}
+.s-fabric .wl.use{box-shadow:inset 0 0 0 2px rgba(142,233,173,.9)}
+.s-fabric .wl .u{font-size:14.5px;color:var(--g1);line-height:1.3}
+.s-fabric .platform{margin-top:48px}
+
+/* ===== 7 · build loop ===== */
+.s-loop .steps{display:flex;align-items:stretch;height:340px}
+.s-loop .steps .arrow{margin:0 8px}
+.s-loop .st{flex:1;background:var(--card);border-radius:22px;padding:22px 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.s-loop .st .top{display:flex;align-items:center;justify-content:space-between}
+.s-loop .st .n{font-size:46px;font-weight:600;line-height:1}
+.s-loop .st h3{margin:2px 0 0;font-size:25px;font-weight:600;line-height:1.2}
+.s-loop .st p{margin:0;font-size:19px;line-height:1.45;color:var(--muted)}
+.s-loop .replies{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
+.s-loop .rp{border:2px solid var(--line2);border-radius:18px;padding:16px 22px;display:flex;flex-direction:column;gap:8px}
+.s-loop .rp code{font-size:20px;align-self:flex-start;padding:2px 10px}
+.s-loop .rp span{font-size:19px;color:#E6EDF0;line-height:1.4}
+.s-loop .fn{margin-top:22px;font-size:18px;color:var(--dim)}
+
+/* ===== 8 · what is a skill ===== */
+.s-skill .g{display:grid;grid-template-columns:720px 1fr;gap:54px;align-items:start}
+.s-skill .doc{border-radius:24px;padding:24px 28px;display:flex;flex-direction:column;gap:16px}
+.s-skill .doc .hd{display:flex;align-items:center;gap:14px;font-size:21px;font-weight:600}
+.s-skill .tree{font-family:var(--mono);font-size:18px;line-height:1.75;color:#E6EDF3;white-space:pre;margin:0}
+.s-skill .tree .c{color:#83A9B8}
+.s-skill .tree .k{color:var(--g1)}
+.s-skill .pick{margin-top:6px;background:rgba(0,0,0,.35);border-radius:14px;padding:14px 18px;font-size:18px;line-height:1.45;color:#DCE7EC}
+.s-skill .fl3 > div{display:flex;gap:20px;align-items:flex-start;font-size:21.5px}
+.s-skill .meet{margin-top:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.s-skill .meet .chip{font-size:17px;padding:7px 16px}
+.s-skill .meet .chip code{background:none;padding:0;color:var(--g1);font-size:16px}
+.s-skill .fl3 .ic{margin-top:2px}
+
+/* ===== 9 · with vs without ===== */
+.s-cmp .g{display:grid;grid-template-columns:430px 1fr;gap:40px;align-items:start}
+.s-cmp .left{display:flex;flex-direction:column;gap:18px}
+.s-cmp .toggle{display:flex;gap:10px}
+.s-cmp .toggle button{flex:1;background:var(--card2);color:#fff;border:1.5px solid #3A474F;border-radius:12px;padding:12px 10px;font-size:17px;cursor:pointer}
+.s-cmp .toggle button.on{border-color:var(--g2);background:rgba(131,235,204,.12)}
+.s-cmp .replay{align-self:flex-start;background:transparent;color:var(--muted);border:1px solid #3A474F;border-radius:10px;padding:7px 14px;font-size:14.5px;cursor:pointer}
+.s-cmp .why{font-size:17.5px;line-height:1.45;color:#DCE4E8;margin:0}
+.s-cmp .fn{margin-top:4px;font-size:15.5px;color:var(--dim)}
+.s-cmp .trace{background:#0A0E11;border:1px solid #29353B;border-radius:18px;padding:26px 30px;font-family:var(--mono);font-size:18px;line-height:1.5;display:flex;flex-direction:column;gap:16px;min-height:470px}
+.s-cmp .trace .hdr{font-family:var(--sans);font-size:14px;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.s-cmp .trace .l{color:#E6EDF3;animation:fadeUp .35s ease-out}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.s-cmp .trace .l.dim{color:#8A979F}
+.s-cmp .trace .l.bad{color:var(--bad)}
+.s-cmp .trace .l.ok{color:var(--g1)}
+.s-cmp .trace .l.warn{color:var(--amber)}
+.s-cmp .trace .l.you{color:var(--g3)}
+
+/* ===== 11 · on track ===== */
+.s-track .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;height:430px}
+.s-track .k{background:var(--card);border-radius:22px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px}
+.s-track .k h3{margin:2px 0 0;font-size:25px;font-weight:600}
+.s-track .k p{margin:0;font-size:19px;line-height:1.45;color:#E1E8EC}
+.s-track .k .bul{font-size:18px}
+.s-track .k .file{margin-top:auto;font-family:var(--mono);font-size:13.5px;color:var(--dim);overflow-wrap:anywhere;border-top:1px solid #3F4D55;padding-top:10px}
+.s-track .band{margin-top:28px;font-size:20px}
+
+/* ===== 12 · catalogue ===== */
+.s-cat .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.s-cat .cat{background:var(--card2);border:1.5px solid #34424A;border-radius:18px;padding:15px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.s-cat .cat h3{margin:0;font-size:21px;font-weight:600;display:flex;align-items:center;gap:10px}
+.s-cat .chips{display:flex;flex-wrap:wrap;gap:8px}
+.s-cat .sk{font-family:var(--mono);font-size:14.5px;padding:5px 10px;border-radius:8px;background:#26323A;color:#E6EDF3;border:1px solid transparent;white-space:nowrap}
+.s-cat .sk.use{border-color:var(--g1);color:var(--g1);background:rgba(142,233,173,.09)}
+.s-cat .sk i{font-style:normal;font-family:var(--sans);font-size:10.5px;font-weight:700;color:#1A1300;background:var(--amber);border-radius:4px;padding:0 4px;margin-left:6px;letter-spacing:.4px;vertical-align:1px}
+.s-cat .sk i.rn{background:#C9D2D7}
+.s-cat .foot2{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-top:16px}
+.s-cat .legend{display:flex;gap:26px;font-size:16px;color:var(--muted);align-items:center;flex-wrap:wrap}
+.s-cat .legend .sk{font-size:12.5px}
+.s-cat .band{font-size:18px;padding:15px 24px;margin-top:16px}
+
+/* ===== 13 · Osmos news ===== */
+.s-on .g{display:grid;grid-template-columns:590px 1fr;gap:56px;height:100%;padding-top:14px}
+.s-on .lft{display:flex;flex-direction:column;gap:14px}
+.s-on .plug{padding:42px 22px 22px;display:flex;flex-direction:column;gap:14px}
+.s-on .plug .pillg{position:absolute;top:-23px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:19px;padding:8px 22px}
+.s-on .lane{background:var(--card);border-radius:16px;padding:15px 18px;display:flex;gap:16px;align-items:flex-start}
+.s-on .lane h4{margin:0 0 4px;font-size:19.5px}
+.s-on .lane p{margin:0;font-size:16px;line-height:1.4;color:var(--muted)}
+.s-on .lane.os{box-shadow:inset 0 0 0 1.5px rgba(185,163,255,.7)}
+.s-on .down{width:3px;height:30px;margin:0 auto;background:linear-gradient(180deg,#B9A3FF,#7DD3FC);position:relative}
+.s-on .down::after{content:"";position:absolute;left:-6px;bottom:-8px;border:7.5px solid transparent;border-top:10px solid #7DD3FC;border-bottom:0}
+.s-on .svc{background:linear-gradient(180deg,#1D1934,#16213A);border:1.5px solid #4B3F7A;border-radius:18px;padding:16px 20px;display:flex;gap:16px;align-items:center}
+.s-on .svc b{display:block;font-size:19.5px}
+.s-on .svc span{display:block;font-size:16px;color:var(--muted);line-height:1.4}
+.s-on .old{font-size:15px;color:var(--dim);line-height:1.6}
+.s-on .old code{display:inline-block;margin-top:4px;font-size:14px}
+.s-on .runcard{margin-top:20px;background:#0E1519;border:1px solid #3B3566;border-radius:16px;padding:14px 18px;font-size:15.5px;line-height:1.5}
+.s-on .runcard .rh{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:16px;margin-bottom:6px}
+.s-on .runcard .st{color:var(--g1);font-size:14px;font-weight:600}
+.s-on .runcard .kv{display:grid;grid-template-columns:120px 1fr;gap:2px 14px;color:#DCE4E8}
+.s-on .runcard .kv span:nth-child(odd){color:var(--dim)}
+.s-on .runcard .ill{margin-top:6px;font-size:13px;color:var(--dim)}
+.s-on .flist > div{font-size:20.5px;padding:13px 0}
+
+/* ===== 14 · your 45 minutes ===== */
+.s-45 .bar{display:flex;gap:8px}
+.s-45 .seg{border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-width:0;color:#05130D;height:150px;justify-content:space-between;border:0;text-align:left;font-family:inherit}
+.s-45 .seg .no{font-size:15px;font-weight:700;letter-spacing:.6px}
+.s-45 .seg b{font-size:26px;font-weight:600;line-height:1.15}
+.s-45 .seg .mn{font-size:17px;font-weight:600}
+.s-45 .seg.c1{background:linear-gradient(135deg,#8EE9AD,#7FE3B8)}
+.s-45 .seg.c2{background:linear-gradient(135deg,#83EBCC,#86E3D6)}
+.s-45 .seg.c3{background:linear-gradient(135deg,#86DCE0,#8CD3EB)}
+.s-45 .seg.c4{background:linear-gradient(135deg,#8CD3EB,#9CC3F2)}
+.s-45 .det{display:flex;gap:8px;margin-top:14px}
+.s-45 .det > div{min-width:0;font-size:17.5px;line-height:1.42;color:#DCE4E8;padding:0 4px}
+.s-45 .det .mins{font-family:var(--mono);font-size:14px;color:var(--dim);display:block;margin-bottom:4px}
+.s-45 .ba{display:grid;grid-template-columns:1fr 1.35fr;gap:22px;margin-top:36px}
+.s-45 .ba .card{display:flex;gap:18px;align-items:flex-start;padding:22px 26px}
+.s-45 .ba h4{margin:0 0 8px;font-size:22px}
+.s-45 .ba p{margin:0;font-size:18.5px;line-height:1.45;color:#DCE4E8}
+.s-45 .tips{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.s-45 .tips .chip{font-size:17.5px;padding:9px 18px}
+.s-45 .wwc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.s-45 .wwc > div{border:2px solid var(--line2);border-radius:18px;padding:16px 22px;font-size:18px;line-height:1.4;color:#E1E8EC}
+.s-45 .wwc b{display:block;font-size:15px;letter-spacing:1.4px;margin-bottom:4px}
+
+/* ===== challenge slides ===== */
+.s-ch .story{margin-bottom:20px}
+.s-ch .prompt .pt{font-size:17px;line-height:1.45}
+.s-ch .box p,.s-ch .path{font-size:17.5px}
+.s-ch .g2{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1;min-height:0}
+.s-ch .stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.s-ch .box{background:var(--card);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.s-ch .box h4{margin:0;font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px}
+.s-ch .box p{margin:0;font-size:16.5px;line-height:1.42;color:#E1E8EC}
+.s-ch .path{font-size:16.5px;line-height:1.5;color:#E8EEF1}
+.s-ch .path b{color:var(--g1);font-weight:600}
+.s-ch .tip{font-size:15.5px;line-height:1.45;color:var(--muted)}
+.s-ch .tip b{color:#fff}
+.s-ch00 .g2{grid-template-columns:1.06fr 1fr}
+.s-ch00 .tools{background:var(--card2);border-radius:14px;padding:12px 16px;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.s-ch00 .tools code{font-size:12.5px}
+/* address-book page */
+.page{position:relative;margin-top:8px}
+.page .pg1,.page .pg2{border-radius:16px;padding:14px 18px}
+.page .pg1{position:relative;z-index:2;background:#F4F1E8;color:#1E2A30;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.page .pg2{position:absolute;left:22px;right:-14px;top:18px;bottom:-42px;z-index:1;background:transparent;border:2px dashed #5E6A70;color:var(--muted);display:flex;align-items:flex-end;font-size:15px;padding:0 16px 9px}
+.page .rowk{display:grid;grid-template-columns:200px 1fr;gap:10px;padding:6px 0;border-bottom:1px solid #D9D3C3;font-size:16px}
+.page .rowk:last-child{border-bottom:0}
+.page .rowk span:first-child{font-family:var(--mono);font-size:13.5px;color:#55636B;padding-top:2px}
+.page .rowk b{color:#123}
+.page .ttl{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:14px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#2E6B4F}
+/* star schema */
+.star{position:relative;height:262px;margin-top:4px}
+.star svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.star .nd{position:absolute;background:var(--card3);border-radius:12px;padding:8px 12px;font-family:var(--mono);font-size:14px;color:#E6EDF3;text-align:center;line-height:1.3}
+.star .nd small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--muted)}
+.star .nd.f{background:linear-gradient(135deg,#2F5D4B,#2B4E63);border:1.5px solid var(--g2);font-size:15.5px;padding:12px 16px}
+.rule{background:#0E1519;border:1px solid #2B3940;border-radius:12px;padding:12px 16px;font-size:16px;line-height:1.45;color:#E3EEF2}
+.rule code{font-size:13.5px}
+/* challenge 04 */
+.s-ch04 .g2{grid-template-columns:1fr 470px}
+.s-ch04 .g22{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+.s-ch04 .prompt .pt{font-size:15.5px;line-height:1.42}
+.s-ch04 .then{margin-top:10px;font-size:15.5px;line-height:1.42;color:var(--muted)}
+.s-ch04 .then b{color:var(--g1);font-weight:600}
+.pred{display:flex;flex-direction:column;gap:10px}
+.pred button{background:var(--card);border:1.5px solid #3F4D55;border-radius:14px;padding:12px 16px;color:#fff;text-align:left;cursor:pointer;font-size:16.5px;line-height:1.35}
+.pred button .a{display:none;margin-top:6px;color:var(--g1);font-weight:600}
+.pred button.on .a{display:block}
+.pred button.on{border-color:var(--g2)}
+.pred button .q2{display:flex;justify-content:space-between;gap:10px}
+.pred button .q2 small{color:var(--dim);font-size:13px;flex:none}
+/* help table */
+.s-help .tbl td{font-size:16.5px;padding:11px 14px}
+.s-help .tbl td:first-child{font-weight:600}
+.s-help .tbl td code{font-size:13.5px}
+/* challenge 05 */
+.s-ch05 .g2{grid-template-columns:1.08fr 1fr}
+.cmp{width:100%;border-collapse:separate;border-spacing:0}
+.cmp th{font-size:14.5px;letter-spacing:.6px;text-transform:uppercase;text-align:left;padding:10px 14px;color:var(--dim);border-bottom:2px solid #3A474F;font-weight:600}
+.cmp th.os{color:var(--violet)}
+.cmp th.cp{color:var(--g1)}
+.cmp td{font-size:17.5px;line-height:1.4;padding:13px 14px;border-bottom:1px solid #263036;color:#E6EDF0;vertical-align:top}
+.cmp td:first-child{color:var(--muted);font-size:15.5px;width:128px}
+.cmp td.os{background:rgba(185,163,255,.06)}
+.cmp code{font-size:12.5px}
+.s-ch05 .band{margin-top:18px;font-size:16.5px;padding:14px 22px;background:#2A2416;border:1.5px solid #6B5A26}
+/* challenge 06 */
+.s-ch06 .row{display:flex;align-items:stretch;height:440px}
+.s-ch06 .row .arrow{margin:0 8px}
+.s-ch06 .stp{flex:1;min-width:0;border:2.5px solid var(--line2);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.s-ch06 .stp h3{margin:0;font-size:21px;font-weight:600;display:flex;align-items:center;gap:10px}
+.s-ch06 .stp .prompt .pt{font-size:14px;line-height:1.4}
+.s-ch06 .res{margin-top:auto;background:var(--card);border-radius:12px;padding:10px 13px;font-size:15.5px;line-height:1.4}
+.s-ch06 .res .tag{display:block;font-size:11.5px;margin-bottom:3px}
+.s-ch06 .band{margin-top:22px;font-size:17px}
+/* take it home */
+.s-home .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.s-home .rc{background:var(--card);border-radius:24px;padding:24px 26px;display:flex;flex-direction:column;gap:12px;min-height:330px}
+.s-home .rc h3{margin:4px 0 0;font-size:25px;font-weight:600}
+.s-home .rc .url{font-family:var(--mono);font-size:14.5px;color:var(--g2);overflow-wrap:anywhere}
+.s-home .rc p{margin:0;font-size:17.5px;line-height:1.45;color:#E1E8EC}
+.s-home .rc .term{margin-top:auto}
+.s-home .rc .term pre{font-size:13.5px;padding:10px 14px}
+.s-home .chal{margin-top:24px}
+/* appendix */
+.s-app .g4{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.s-app .term pre{font-size:14px;padding:12px 16px}
+.s-app .term .tb{font-size:13px}
+.s-app .band{margin-top:18px;font-size:16.5px}
+.s-agents .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.s-agents .ag{background:var(--card);border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;gap:12px;min-height:270px}
+.s-agents .ag h3{margin:0;font-size:16px;font-weight:600;font-family:var(--mono);overflow-wrap:anywhere}
+.s-agents .ag p{margin:0;font-size:18.5px;line-height:1.45;color:#E1E8EC}
+.s-agents .band{margin-top:24px}
+.s-poll .g4{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.s-poll .pc{background:var(--card);border:1.5px solid #3F4D55;border-radius:20px;padding:20px 24px;color:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-height:214px}
+.s-poll .pc .sc{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);font-weight:600}
+.s-poll .pc .say{font-size:21px;line-height:1.35}
+.s-poll .pc .rv{display:none;margin-top:auto;font-size:17px;line-height:1.42;border-top:1px solid #3F4D55;padding-top:10px}
+.s-poll .pc.on .rv{display:block}
+.s-poll .pc .rv b.ok{color:var(--g1)}
+.s-poll .pc .rv b.no{color:var(--bad)}
+.s-poll .pc .rv b.chk{color:var(--amber)}
+.s-cust .tbl td{font-size:17px;padding:12px 14px}
+.s-cust .tbl td.sk{font-family:var(--mono);font-size:14px;color:var(--g2)}
+/* feedback slide */
+.s-fb .body{display:grid;grid-template-columns:500px 1fr;gap:52px;align-items:stretch}
+.s-fb .qrbox{background:var(--card2);padding:30px 30px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.s-fb .qrbox .qrtile{width:392px;height:392px;padding:11px}
+.s-fb .scan{font-size:22px;font-weight:600;margin-top:6px}
+.s-fb .lnk{display:flex;align-items:center;gap:12px}
+.s-fb .lnk a{font-family:var(--mono);font-size:16px;color:var(--g2);text-decoration:none;border-bottom:1px dashed rgba(131,235,204,.55)}
+.s-fb .lnk .copy{margin-left:0;font-size:14px;padding:5px 12px}
+.s-fb .ask{display:flex;flex-direction:column;gap:14px;min-height:0}
+.s-fb .story{font-size:19.5px}
+.s-fb .q{flex:1;display:flex;gap:24px;align-items:center;background:var(--card);border-radius:20px;padding:18px 28px}
+.s-fb .q h3{margin:0 0 6px;font-size:26px;font-weight:600}
+.s-fb .q p{margin:0;font-size:19.5px;line-height:1.42;color:#E1E8EC;text-wrap:balance}
+.s-fb .band{font-size:19px}
+@media print{.s-cmp .trace .l{animation:none}.pred button .a,.s-poll .pc .rv{display:block}}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="gFabA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BF5C6"/><stop offset="1" stop-color="#2BC497"/></linearGradient>
+  <linearGradient id="gFabB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46D6A6"/><stop offset="1" stop-color="#14957C"/></linearGradient>
+  <linearGradient id="gFabC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1FA88A"/><stop offset="1" stop-color="#0B6A5D"/></linearGradient>
+  <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5FE3FF"/><stop offset="1" stop-color="#0F6CBD"/></linearGradient>
+  <linearGradient id="gBlue2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3AA0F3"/><stop offset="1" stop-color="#0B4F9C"/></linearGradient>
+  <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67F0D6"/><stop offset="1" stop-color="#0E8F84"/></linearGradient>
+  <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CF0A8"/><stop offset="1" stop-color="#1C9D57"/></linearGradient>
+  <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A62"/><stop offset="1" stop-color="#E0294F"/></linearGradient>
+  <linearGradient id="gPurple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2B4FF"/><stop offset="1" stop-color="#7046D6"/></linearGradient>
+  <linearGradient id="gCop1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FC8F2"/><stop offset="1" stop-color="#6B54F5"/></linearGradient>
+  <linearGradient id="gCop2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#F24F9A"/></linearGradient>
+  <linearGradient id="gOsmos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#E3A600"/></linearGradient>
+  <linearGradient id="gSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F5F8"/><stop offset="1" stop-color="#93A3AD"/></linearGradient>
+  <linearGradient id="gBronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3B98A"/><stop offset="1" stop-color="#B0652E"/></linearGradient>
+</defs>
+<symbol id="i-fabric" viewBox="0 0 48 48">
+  <path d="M18.2 4.5h23.3c1.8 0 3 1.8 2.4 3.5l-2.8 7.7c-.6 1.6-2.1 2.6-3.8 2.6H13.6z" fill="url(#gFabA)"/>
+  <path d="M13.6 18.3h18.6l-3 8.3c-.6 1.6-2.1 2.6-3.8 2.6H9.7z" fill="url(#gFabB)"/>
+  <path d="M9.7 29.2h9.9l-4.3 11.7c-.6 1.6-2.1 2.6-3.8 2.6H7.1c-1.8 0-3-1.8-2.4-3.5z" fill="url(#gFabC)"/>
+</symbol>
+<symbol id="i-onelake" viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="19" fill="url(#gBlue2)"/>
+  <path d="M5.6 27.5c5.2-4.2 10.7-4.6 16.3-1.4 5.6 3.1 11.1 3.1 20.6-1.7-1.3 9.3-9.2 16.4-18.6 16.4-8.6 0-15.9-5.6-18.3-13.3z" fill="#7FE3FF"/>
+  <path d="M11.5 16.5c3.6-5.2 10.2-7.8 16.5-6.2" stroke="#fff" stroke-opacity=".6" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-notebook" viewBox="0 0 48 48">
+  <rect x="10" y="5" width="30" height="38" rx="4" fill="url(#gTeal)"/>
+  <rect x="16" y="13" width="18" height="3.2" rx="1.6" fill="#fff" opacity=".92"/>
+  <rect x="16" y="20" width="14" height="3.2" rx="1.6" fill="#fff" opacity=".7"/>
+  <rect x="16" y="27" width="16" height="3.2" rx="1.6" fill="#fff" opacity=".7"/>
+  <g fill="#0A3A34"><circle cx="10" cy="13" r="2.6"/><circle cx="10" cy="24" r="2.6"/><circle cx="10" cy="35" r="2.6"/></g>
+</symbol>
+<symbol id="i-pipeline" viewBox="0 0 48 48">
+  <path d="M16 14h11a8.5 8.5 0 0 1 0 17h-6" stroke="#3FCF84" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+  <path d="M8.5 19c0-2 1.6-3.5 3.5-3.5" stroke="none" fill="none"/>
+  <rect x="3" y="7" width="15" height="14" rx="4.5" fill="url(#gGreen)"/>
+  <rect x="26" y="25" width="15" height="14" rx="4.5" fill="#E9C21C"/>
+  <rect x="10" y="30" width="11" height="10" rx="3.5" fill="#1C9D57"/>
+</symbol>
+<symbol id="i-mlv" viewBox="0 0 48 48">
+  <rect x="4" y="9" width="31" height="29" rx="4.5" fill="url(#gTeal)"/>
+  <path d="M4 18.5h31M4 28h31M15 9v29" stroke="#063A33" stroke-width="2" opacity=".55"/>
+  <path d="M35.5 18.5 28 31.5h6.5L32 44l10.5-15.5H36l3.5-10z" fill="#F7C948" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/>
+</symbol>
+<symbol id="i-csv" viewBox="0 0 48 48">
+  <path d="M13 4h16.5L39 13.5V40a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#E8EEF1"/>
+  <path d="M29.5 4v7.5a2 2 0 0 0 2 2H39z" fill="#AFC0C9"/>
+  <rect x="5" y="23" width="27" height="13" rx="3.5" fill="#1E9E5A"/>
+  <text x="18.5" y="32.6" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Segoe UI,Arial,sans-serif">CSV</text>
+</symbol>
+<symbol id="i-pbi" viewBox="0 0 48 48">
+  <rect x="27" y="4" width="12.5" height="40" rx="3.2" fill="#E8B400"/>
+  <rect x="17.8" y="14" width="12.5" height="30" rx="3.2" fill="#F2C811"/>
+  <rect x="8.6" y="25" width="12.5" height="19" rx="3.2" fill="#FBE27C"/>
+</symbol>
+<symbol id="i-iq" viewBox="0 0 48 48">
+  <path d="M24 43 5.5 33.6l5.2-2.7L24 37.6l13.3-6.7 5.2 2.7z" fill="#0E6E3D"/>
+  <path d="M24 34.6 5.5 25.2l5.2-2.7L24 29.2l13.3-6.7 5.2 2.7z" fill="#1E9E57"/>
+  <path d="M24 26.2 5.5 16.8 24 7.4l18.5 9.4z" fill="url(#gGreen)"/>
+</symbol>
+<symbol id="i-rti" viewBox="0 0 48 48">
+  <path d="M28.5 3 8.5 27.5h13L16.5 45 40 19.5H26.5L31.5 3z" fill="url(#gRed)"/>
+</symbol>
+<symbol id="i-db" viewBox="0 0 48 48">
+  <path d="M9 11v26c0 3.6 6.7 6.5 15 6.5S39 40.6 39 37V11z" fill="url(#gPurple)"/>
+  <ellipse cx="24" cy="11" rx="15" ry="6.5" fill="#DCC6FF"/>
+  <path d="M9 24.5c0 3.6 6.7 6.5 15 6.5s15-2.9 15-6.5" stroke="#EADCFF" stroke-width="1.8" fill="none" opacity=".75"/>
+</symbol>
+<symbol id="i-analytics" viewBox="0 0 48 48">
+  <path d="M9 6h30.5L23 22.5h16.5L23.5 42H7l17-19.5H8.5z" fill="url(#gBlue)"/>
+</symbol>
+<symbol id="i-copilot" viewBox="0 0 48 48">
+  <path d="M18.8 5h10.6c3 0 5.4 1.9 6.2 4.7l6 21.3c1.4 5-1.9 10-7.1 10H28l4.8-16.6-.7-2.4c-.8-2.9-3.4-4.8-6.4-4.8h-6.9z" fill="url(#gCop2)"/>
+  <path d="M29.2 43H18.6c-3 0-5.4-1.9-6.2-4.7L6.4 17C5 12 8.3 7 13.5 7H20l-4.8 16.6.7 2.4c.8 2.9 3.4 4.8 6.4 4.8h6.9z" fill="url(#gCop1)"/>
+</symbol>
+<symbol id="i-gh" viewBox="0 0 48 48">
+  <path d="M24 8.5c-7.4 0-13.4 2.6-15.4 8.3-1 2.9-1 6.2-.2 8.9C5.6 27.2 4.5 29.7 4.5 32.3v4.3c0 1.5 1 2.8 2.4 3.3 4.9 2.2 11 3.6 17.1 3.6s12.2-1.4 17.1-3.6c1.4-.5 2.4-1.8 2.4-3.3v-4.3c0-2.6-1.1-5.1-3.9-6.6.8-2.7.8-6-.2-8.9-2-5.7-8-8.3-15.4-8.3z" fill="#E6EDF3"/>
+  <rect x="11.5" y="15.5" width="11" height="8.5" rx="3.8" fill="#0D1117"/>
+  <rect x="25.5" y="15.5" width="11" height="8.5" rx="3.8" fill="#0D1117"/>
+  <rect x="18.3" y="30" width="3.2" height="6.4" rx="1.6" fill="#0D1117"/>
+  <rect x="26.5" y="30" width="3.2" height="6.4" rx="1.6" fill="#0D1117"/>
+</symbol>
+<symbol id="i-skill" viewBox="0 0 48 48">
+  <path d="M12 4h16.5L38 13.5V40a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="url(#gFabB)"/>
+  <path d="M28.5 4v7.5a2 2 0 0 0 2 2H38z" fill="#B6F5DA"/>
+  <rect x="13.5" y="20" width="16" height="2.8" rx="1.4" fill="#fff" opacity=".9"/>
+  <rect x="13.5" y="26" width="11" height="2.8" rx="1.4" fill="#fff" opacity=".65"/>
+  <rect x="13.5" y="32" width="13" height="2.8" rx="1.4" fill="#fff" opacity=".65"/>
+  <path d="M38 27.5l1.9 4.7 4.6 1.8-4.6 1.8L38 40.5l-1.9-4.7-4.6-1.8 4.6-1.8z" fill="#F7C948"/>
+</symbol>
+<symbol id="i-tools" viewBox="0 0 48 48">
+  <path d="M31.2 5.6a10.5 10.5 0 0 0-11.9 14.3L6.9 32.3a4.3 4.3 0 0 0 6.1 6.1l12.4-12.4a10.5 10.5 0 0 0 14.3-11.9l-6.4 6.4-5.8-1.6-1.6-5.8z" fill="url(#gBlue)"/>
+</symbol>
+<symbol id="i-id" viewBox="0 0 48 48">
+  <circle cx="18" cy="14.5" r="8" fill="#C9D4DA"/>
+  <path d="M3.5 40c0-8.3 6.5-13.5 14.5-13.5 3.4 0 6.4.9 8.8 2.5V40z" fill="#C9D4DA"/>
+  <path d="M35.5 21.5l9 3.4v7.4c0 5.7-3.8 9.9-9 11.6-5.2-1.7-9-5.9-9-11.6v-7.4z" fill="url(#gBlue)"/>
+  <path d="M31.4 32.6l2.8 2.8 5.4-5.6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="i-gov" viewBox="0 0 48 48">
+  <path d="M21 3.5 5 9.8v11c0 10.6 6.8 19.4 16 22.2 9.2-2.8 16-11.6 16-22.2v-11z" fill="url(#gBlue)"/>
+  <path d="M10 17h12M10 23h9M10 29h7" stroke="#CFF4FF" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+  <rect x="26.5" y="27" width="17" height="15" rx="3.2" fill="#E6EDF3"/>
+  <path d="M30.3 27v-3.6a4.7 4.7 0 0 1 9.4 0V27" stroke="#E6EDF3" stroke-width="2.8" fill="none"/>
+  <circle cx="35" cy="34.5" r="2.2" fill="#1B2329"/>
+</symbol>
+<symbol id="i-osmos" viewBox="0 0 48 48">
+  <ellipse cx="24" cy="24" rx="20" ry="8.2" fill="none" stroke="url(#gOsmos)" stroke-width="2.8" transform="rotate(-32 24 24)"/>
+  <ellipse cx="24" cy="24" rx="20" ry="8.2" fill="none" stroke="url(#gOsmos)" stroke-width="2.8" transform="rotate(32 24 24)" opacity=".7"/>
+  <circle cx="24" cy="24" r="7.5" fill="url(#gOsmos)"/>
+  <circle cx="39.5" cy="12" r="3.4" fill="#7DD3FC"/>
+  <circle cx="9" cy="35.5" r="2.6" fill="#C4B5FD"/>
+</symbol>
+<symbol id="i-person" viewBox="0 0 48 48">
+  <circle cx="24" cy="15" r="9" fill="#C9E9DD"/>
+  <path d="M6.5 43c0-10 7.8-16 17.5-16s17.5 6 17.5 16z" fill="#8FD6BC"/>
+</symbol>
+<symbol id="i-store" viewBox="0 0 48 48">
+  <path d="M8 21h32v19a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#C9D4DA"/>
+  <rect x="20" y="29" width="8" height="14" rx="1.5" fill="#29353D"/>
+  <path d="M6 9.5 9 4h30l3 5.5V15a5 5 0 0 1-9 3 5 5 0 0 1-9 0 5 5 0 0 1-9 0 5 5 0 0 1-9-3z" fill="url(#gRed)"/>
+</symbol>
+<symbol id="i-plant" viewBox="0 0 48 48">
+  <path d="M24 26c0-8 4-14 13-16-1 9-5 14-13 16z" fill="#4ADE80"/>
+  <path d="M24 26c0-6-3-11-11-12.5 1 7.5 4.5 11.5 11 12.5z" fill="#22A35A"/>
+  <path d="M24 26V16" stroke="#1C7A45" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M11 26h26l-3.2 15.2A3.5 3.5 0 0 1 30.4 44H17.6a3.5 3.5 0 0 1-3.4-2.8z" fill="#E08A5A"/>
+  <rect x="9" y="24" width="30" height="5" rx="2.5" fill="#C96F42"/>
+</symbol>
+<symbol id="i-truck" viewBox="0 0 48 48">
+  <rect x="3" y="12" width="26" height="21" rx="3" fill="#8CD3EB"/>
+  <path d="M29 18h8.5l6.5 7.5V33H29z" fill="#5AAFD0"/>
+  <path d="M32 21h4.6l3.6 4.4H32z" fill="#0E2A36"/>
+  <circle cx="12" cy="35" r="4.6" fill="#E6EDF3" stroke="#000" stroke-width="2"/>
+  <circle cx="36" cy="35" r="4.6" fill="#E6EDF3" stroke="#000" stroke-width="2"/>
+</symbol>
+<symbol id="i-mail" viewBox="0 0 48 48">
+  <rect x="4" y="10" width="40" height="29" rx="4.5" fill="#8CD3EB"/>
+  <path d="M6 13.5 24 27l18-13.5" stroke="#0E2A36" stroke-width="3" fill="none" stroke-linejoin="round"/>
+</symbol>
+<symbol id="i-chart" viewBox="0 0 48 48">
+  <rect x="5" y="26" width="8" height="15" rx="2" fill="#8EE9AD"/>
+  <rect x="16" y="18" width="8" height="23" rx="2" fill="#83EBCC"/>
+  <rect x="27" y="22" width="8" height="19" rx="2" fill="#8CD3EB"/>
+  <path d="M5 17 17 9l10 6 15-9" stroke="#F7C948" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="i-receipt" viewBox="0 0 48 48">
+  <path d="M10 4h28v40l-4.7-3-4.6 3-4.7-3-4.7 3-4.6-3L10 44z" fill="url(#gBronze)"/>
+  <rect x="15" y="12" width="18" height="3" rx="1.5" fill="#fff" opacity=".9"/>
+  <rect x="15" y="19" width="13" height="3" rx="1.5" fill="#fff" opacity=".75"/>
+  <rect x="15" y="26" width="16" height="3" rx="1.5" fill="#fff" opacity=".75"/>
+</symbol>
+<symbol id="i-book" viewBox="0 0 48 48">
+  <path d="M10 5h26a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H10z" fill="url(#gSilver)"/>
+  <rect x="7" y="5" width="7" height="38" rx="2.5" fill="#6F8290"/>
+  <rect x="19" y="13" width="15" height="3" rx="1.5" fill="#33424B"/>
+  <rect x="19" y="20" width="11" height="3" rx="1.5" fill="#33424B" opacity=".75"/>
+  <rect x="19" y="27" width="13" height="3" rx="1.5" fill="#33424B" opacity=".75"/>
+  <path d="M40 10h4v8h-4zM40 21h4v8h-4z" fill="#8EE9AD"/>
+</symbol>
+<symbol id="i-link" viewBox="0 0 48 48">
+  <rect x="4" y="14" width="20" height="20" rx="10" fill="none" stroke="url(#gGold)" stroke-width="5"/>
+  <rect x="24" y="14" width="20" height="20" rx="10" fill="none" stroke="url(#gGold)" stroke-width="5"/>
+  <path d="M17 24h14" stroke="#FFE27A" stroke-width="5" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-check" viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="20" fill="url(#gGreen)"/>
+  <path d="M14.5 24.5l6.5 6.5 13-13.5" stroke="#06231A" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="i-warn" viewBox="0 0 48 48">
+  <path d="M24 5 44.5 41H3.5z" fill="#FF8A7A" stroke="#FF8A7A" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="22" y="17" width="4" height="13" rx="2" fill="#2A1213"/>
+  <circle cx="24" cy="35" r="2.4" fill="#2A1213"/>
+</symbol>
+<symbol id="i-alert" viewBox="0 0 48 48">
+  <path d="M24 5 44.5 41H3.5z" fill="#F7C948" stroke="#F7C948" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="22" y="17" width="4" height="13" rx="2" fill="#2A2006"/>
+  <circle cx="24" cy="35" r="2.4" fill="#2A2006"/>
+</symbol>
+<symbol id="i-terminal" viewBox="0 0 48 48">
+  <rect x="3" y="7" width="42" height="34" rx="5" fill="#29353D" stroke="#8EE9AD" stroke-width="2.4"/>
+  <path d="M11 18l7 6-7 6" stroke="#8EE9AD" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 31h13" stroke="#E6EDF3" stroke-width="3.2" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-chat" viewBox="0 0 48 48">
+  <path d="M8 6h32a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H22l-10 8v-8H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="url(#gTeal)"/>
+  <circle cx="16" cy="20" r="2.6" fill="#05322C"/><circle cx="24" cy="20" r="2.6" fill="#05322C"/><circle cx="32" cy="20" r="2.6" fill="#05322C"/>
+</symbol>
+<symbol id="i-play" viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="20" fill="url(#gBlue)"/>
+  <path d="M20 15.5v17l13.5-8.5z" fill="#fff"/>
+</symbol>
+<symbol id="i-bookmark" viewBox="0 0 48 48">
+  <path d="M12 4h24a3 3 0 0 1 3 3v37l-15-9-15 9V7a3 3 0 0 1 3-3z" fill="url(#gGreen)"/>
+</symbol>
+<symbol id="i-repo" viewBox="0 0 48 48">
+  <path d="M11 4h27a3 3 0 0 1 3 3v32H14a4 4 0 0 0 0 8h-.5A6.5 6.5 0 0 1 7 40.5V8a4 4 0 0 1 4-4z" fill="#C9D4DA"/>
+  <path d="M14 39h27v5H14a2.5 2.5 0 0 1 0-5z" fill="#8CD3EB"/>
+  <circle cx="20" cy="15" r="3" fill="#29353D"/><circle cx="30" cy="25" r="3" fill="#29353D"/>
+  <path d="M20 18v4a3 3 0 0 0 3 3h4" stroke="#29353D" stroke-width="2.4" fill="none"/>
+</symbol>
+<symbol id="i-agent" viewBox="0 0 48 48">
+  <rect x="9" y="13" width="30" height="24" rx="8" fill="url(#gTeal)"/>
+  <circle cx="18" cy="25" r="3.2" fill="#05322C"/><circle cx="30" cy="25" r="3.2" fill="#05322C"/>
+  <path d="M24 13V7" stroke="#8EE9AD" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="6" r="3" fill="#8EE9AD"/>
+  <path d="M5 22v8M43 22v8" stroke="#8EE9AD" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-qr-feedback" viewBox="0 0 37 37"><rect width="37" height="37" fill="#fff"/><path fill="#000" shape-rendering="crispEdges" d="M4 4h7v1h-7zM15 4h2v1h-2zM19 4h2v1h-2zM22 4h3v1h-3zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM15 5h5v1h-5zM21 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h3v1h-3zM18 6h1v1h-1zM20 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM18 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h3v1h-3zM16 8h1v1h-1zM19 8h2v1h-2zM23 8h2v1h-2zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM18 9h5v1h-5zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h1v1h-1zM19 11h2v1h-2zM22 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM15 12h1v1h-1zM18 12h2v1h-2zM21 12h1v1h-1zM23 12h1v1h-1zM26 12h5v1h-5zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h2v1h-2zM14 13h1v1h-1zM19 13h6v1h-6zM26 13h3v1h-3zM32 13h1v1h-1zM5 14h1v1h-1zM9 14h2v1h-2zM12 14h1v1h-1zM15 14h7v1h-7zM25 14h1v1h-1zM27 14h2v1h-2zM4 15h1v1h-1zM8 15h2v1h-2zM11 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM19 15h2v1h-2zM23 15h2v1h-2zM26 15h2v1h-2zM29 15h1v1h-1zM31 15h1v1h-1zM4 16h3v1h-3zM9 16h3v1h-3zM16 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM29 16h2v1h-2zM4 17h1v1h-1zM7 17h2v1h-2zM11 17h1v1h-1zM13 17h2v1h-2zM17 17h4v1h-4zM23 17h1v1h-1zM25 17h4v1h-4zM32 17h1v1h-1zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM19 18h4v1h-4zM26 18h1v1h-1zM29 18h2v1h-2zM4 19h1v1h-1zM6 19h4v1h-4zM12 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h2v1h-2zM24 19h3v1h-3zM28 19h1v1h-1zM31 19h1v1h-1zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h3v1h-3zM17 20h2v1h-2zM21 20h1v1h-1zM27 20h1v1h-1zM29 20h2v1h-2zM4 21h2v1h-2zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h2v1h-2zM15 21h1v1h-1zM20 21h9v1h-9zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM8 22h3v1h-3zM12 22h2v1h-2zM15 22h3v1h-3zM19 22h3v1h-3zM24 22h2v1h-2zM27 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM8 23h2v1h-2zM11 23h1v1h-1zM15 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM26 23h2v1h-2zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h2v1h-2zM9 24h2v1h-2zM15 24h1v1h-1zM17 24h2v1h-2zM21 24h1v1h-1zM24 24h5v1h-5zM30 24h3v1h-3zM12 25h1v1h-1zM16 25h1v1h-1zM22 25h3v1h-3zM28 25h5v1h-5zM4 26h7v1h-7zM16 26h4v1h-4zM21 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h3v1h-3zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h4v1h-4zM22 27h3v1h-3zM28 27h1v1h-1zM31 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM19 28h3v1h-3zM24 28h5v1h-5zM30 28h3v1h-3zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h2v1h-2zM17 29h1v1h-1zM20 29h1v1h-1zM23 29h2v1h-2zM29 29h4v1h-4zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h2v1h-2zM17 30h4v1h-4zM23 30h9v1h-9zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM16 31h2v1h-2zM20 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM21 32h3v1h-3zM25 32h1v1h-1zM27 32h2v1h-2zM30 32h1v1h-1z"/></symbol>
+</svg>
+<div id="stage"><div id="deck">
+
+<!-- 1 · Title -->
+<section class="slide s-frame s-title" id="title" data-title="Zava Lakehouse Bootcamp" data-sec="Story" data-nofoot>
+  <div class="tf">
+    <div class="tlogo"><svg class="ic" role="img" aria-label="Microsoft Fabric"><use href="#i-fabric"/></svg></div>
+    <p class="eyebrow">Winter Bootcamp · Session 03</p>
+    <h1 class="t">Zava Lakehouse Bootcamp</h1>
+    <p class="sub">Build a Microsoft Fabric lakehouse by describing it in plain language</p>
+    <div class="wl4">
+      <div class="wcard"><svg class="ic l"><use href="#i-receipt"/></svg><b>Bronze</b><span>Keep the receipts</span></div>
+      <div class="wcard"><svg class="ic l"><use href="#i-book"/></svg><b>Silver</b><span>A dated address book</span></div>
+      <div class="wcard"><svg class="ic l"><use href="#i-link"/></svg><b>Gold</b><span>Match each sale</span></div>
+      <div class="wcard"><svg class="ic l"><use href="#i-mlv"/></svg><b>Lake views</b><span>Always-fresh summaries</span></div>
+    </div>
+    <div class="platform gb">
+      <span class="pillg">Your toolkit</span>
+      <div class="pitem"><svg class="ic l"><use href="#i-gh"/></svg><div>GitHub Copilot CLI<small>you describe, it plans and builds</small></div></div>
+      <div class="psep"></div>
+      <div class="pitem"><svg class="ic l"><use href="#i-skill"/></svg><div>Skills for Fabric<small>Fabric know-how for the AI</small></div></div>
+      <div class="psep"></div>
+      <div class="pitem"><svg class="ic l"><use href="#i-onelake"/></svg><div>Microsoft Fabric<small>runs it and proves it</small></div></div>
+    </div>
+  </div>
+  <div class="meta"><span>Arash Nezami · Sr Solution Engineer, Microsoft</span><span>15 minutes of story · 45 minutes hands-on</span></div>
+  <aside class="notes">
+    <p><b>00:00–00:45 · Welcome.</b> “Today you build a real lakehouse in Microsoft Fabric without writing the code yourself. You describe each step in plain language, GitHub Copilot proposes a plan and writes the code, you approve it, Fabric runs it, and built-in checks prove the result.”</p>
+    <p>Fifteen minutes of story, then 45 minutes hands-on. Press <b>T</b> to start the session clock, <b>N</b> for notes, <b>O</b> for the slide overview.</p>
+    <p>Instructor pre-flight (off screen): one empty workspace per participant on an active capacity; if you can, turn on high concurrency <i>for pipelines running multiple notebooks</i> — it roughly halves the Challenge 04 pipeline run.</p>
+  </aside>
+</section>
+
+<!-- 2 · Meet Chloe -->
+<section class="slide s-chloe" id="chloe" data-title="Meet Chloe" data-sec="Story">
+  <h1 class="t">Chloe moved. Her purchase didn’t.</h1>
+  <p class="sub">One customer, one order and one move — the whole lab follows her</p>
+  <div class="body">
+    <div class="tl">
+      <div class="ev">
+        <svg class="ic xl"><use href="#i-plant"/></svg>
+        <div>
+          <span class="tag">11 October 2026</span>
+          <h3>Chloe orders an indoor planter</h3>
+          <p>In the Zava app — this is order O1003.</p>
+          <div class="chips"><span class="chip then">Utrecht</span><span class="chip then">Plus member</span><span class="chip mono">O1003</span></div>
+        </div>
+      </div>
+      <div class="link"></div>
+      <div class="ev">
+        <svg class="ic xl"><use href="#i-truck"/></svg>
+        <div>
+          <span class="tag blue">2 November 2026</span>
+          <h3>Chloe moves to Amsterdam</h3>
+          <p>…and upgrades her loyalty level to Premium.</p>
+          <div class="chips"><span class="chip now">Amsterdam</span><span class="chip now">Premium member</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="zava">
+        <svg class="ic l"><use href="#i-store"/></svg>
+        <div>
+          <h4>Meet Zava</h4>
+          <p>A DIY store chain with shops in Rotterdam and Antwerp. Customers buy in the store, on the web or in the app, and earn loyalty rewards at three levels:</p>
+          <div style="display:flex;gap:10px"><span class="chip">Standard</span><span class="chip">Plus</span><span class="chip">Premium</span></div>
+        </div>
+      </div>
+      <div class="ask gb bright">
+        <span class="tag">Today’s question</span>
+        <p>When Chloe’s profile changes, what should happen to the sale she already made?</p>
+      </div>
+    </div>
+    <p class="fn"><b>Don’t mix them up:</b> Standard, Plus and Premium are Zava’s loyalty levels. Bronze, Silver and Gold are the lakehouse layers.</p>
+  </div>
+  <aside class="notes">
+    <p><b>00:45–02:00 · Tell the story, no tech yet.</b> “Zava is a DIY chain with shops in Rotterdam and Antwerp. Meet Chloe: on 11 October she lives in Utrecht, she is a Plus member, and she orders an indoor planter in the Zava app — order O1003. On 2 November she moves to Amsterdam and upgrades to Premium.”</p>
+    <p>Ask the room: <b>“Should the October sale move to Amsterdam too?”</b> Take one or two answers, then go to the next slide.</p>
+  </aside>
+</section>
+
+<!-- 3 · Two questions -->
+<section class="slide s-q" id="questions" data-title="Two colleagues, two right answers" data-sec="Story">
+  <h1 class="t">Two colleagues, two right answers</h1>
+  <p class="sub">Both ask about Chloe — they’re just about different moments in time</p>
+  <div class="body">
+    <div class="two">
+      <div class="qc">
+        <div class="who"><svg class="ic m"><use href="#i-mail"/></svg>Customer service</div>
+        <p class="q">“Where do we send Chloe’s next catalog?”</p>
+        <div class="ans"><span class="chip now">Amsterdam · Premium</span><span>They need who she is <b>now</b>.</span></div>
+      </div>
+      <div class="qc">
+        <div class="who"><svg class="ic m"><use href="#i-chart"/></svg>Marketing</div>
+        <p class="q">“Did our Plus members in Utrecht buy more in October?”</p>
+        <div class="ans"><span class="chip then">Utrecht · Plus</span><span>They need who she was <b>when she bought</b>.</span></div>
+      </div>
+    </div>
+    <div class="vs">
+      <div class="vsc bad">
+        <svg class="ic m"><use href="#i-warn"/></svg>
+        <div><h4>Without history</h4>Many systems simply overwrite Chloe’s profile. Her October planter now looks like an Amsterdam, Premium sale, and Utrecht’s October numbers quietly drop — although nobody touched a single order. When reports change after the fact, people stop trusting them.</div>
+      </div>
+      <div class="vsc good">
+        <svg class="ic m"><use href="#i-check"/></svg>
+        <div><h4>With history — what you build today</h4>Keep every version of a customer, each with the dates it was valid, and link every sale to the version that was valid on the day of the purchase. Both colleagues get the right answer.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>02:00–03:15.</b> Read both questions aloud. “Customer service needs who Chloe is <i>now</i>: Amsterdam, Premium. Marketing needs who she was <i>when she bought</i>: Utrecht, Plus. Both answers are right.”</p>
+    <p>Then the failure mode: “If we overwrite the profile, the October sale silently moves to Amsterdam and Utrecht’s October numbers drop — nobody touched an order, yet the report changed. That is how trust in reports disappears.”</p>
+  </aside>
+</section>
+
+<!-- 4 · Four layers -->
+<section class="slide s-layers" id="layers" data-title="Four layers, in plain words" data-sec="Story">
+  <h1 class="t">Four layers, in plain words</h1>
+  <p class="sub">From the files Zava sends to answers people can trust</p>
+  <div class="body">
+    <div class="arch">
+      <div class="row">
+        <div class="col src">
+          <div class="hd"><svg class="ic m"><use href="#i-csv"/></svg><div><b>Sources</b><span class="muted">Zava’s CSV files</span></div></div>
+          <div class="file"><svg class="ic xs"><use href="#i-person"/></svg>customers</div>
+          <div class="file"><svg class="ic xs"><use href="#i-plant"/></svg>products</div>
+          <div class="file"><svg class="ic xs"><use href="#i-store"/></svg>stores</div>
+          <div class="file"><svg class="ic xs"><use href="#i-receipt"/></svg>orders</div>
+          <div class="file"><svg class="ic xs"><use href="#i-receipt"/></svg>order lines</div>
+          <div class="file later"><svg class="ic xs"><use href="#i-truck"/></svg>November: changes</div>
+        </div>
+        <div class="arrow"></div>
+        <div class="col">
+          <div class="hd"><svg class="ic m"><use href="#i-receipt"/></svg><div><b>Bronze</b><span class="gtext">Keep the receipts</span></div></div>
+          <div class="desc">Store every file exactly as it arrived — every value stays text.</div>
+          <div class="chl"><span class="tag">Chloe</span>Her original customer row and, later, the November change file — untouched.</div>
+          <div class="tech">bronze.* · 3 audit columns · change feed on</div>
+        </div>
+        <div class="arrow"></div>
+        <div class="col">
+          <div class="hd"><svg class="ic m"><use href="#i-book"/></svg><div><b>Silver</b><span class="gtext">A dated address book</span></div></div>
+          <div class="desc">Never cross anything out: close the old page and start a new one.</div>
+          <div class="chl"><span class="tag">Chloe</span><span class="v">Utrecht, Plus · until&nbsp;2&nbsp;Nov</span><span class="v">Amsterdam, Premium · from&nbsp;2&nbsp;Nov</span></div>
+          <div class="tech">silver.customer_history · slowly changing dimension type 2</div>
+        </div>
+        <div class="arrow"></div>
+        <div class="col">
+          <div class="hd"><svg class="ic m"><use href="#i-link"/></svg><div><b>Gold</b><span class="gtext">Match each sale</span></div></div>
+          <div class="desc">Link each sale to the right page of the address book.</div>
+          <div class="chl"><span class="tag">Chloe</span>Order O1003 points to “Utrecht, Plus”.</div>
+          <div class="tech">star schema · fact_sales + customer, product, store, date</div>
+        </div>
+        <div class="arrow"></div>
+        <div class="col">
+          <div class="hd"><svg class="ic m"><use href="#i-mlv"/></svg><div><b>Lake views</b><span class="gtext">Fresh summaries</span></div></div>
+          <div class="desc">Summaries that stay up to date, with built-in quality rules.</div>
+          <div class="chl"><span class="tag">Chloe</span>Daily sales, and a list of current customers.</div>
+          <div class="tech">materialized lake views · sales_daily · customer_current</div>
+        </div>
+      </div>
+      <div class="band"><svg class="ic m"><use href="#i-bookmark"/></svg><div><b>One pipeline carries a change through all four layers.</b> Each layer only processes what changed since its last run — like a bookmark that remembers where it stopped reading.</div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>03:15–04:45 · Plain words first, names second.</b> Follow Chloe left to right: “Keep exactly what arrived. Keep a dated address book where we never cross anything out — we close the old page and start a new one. Match each sale to the right page. Serve always-fresh summaries.”</p>
+    <p>Only then name the techniques in the grey line: change data feed, SCD type 2, star schema, materialized lake views. The bookmark is the <i>watermark</i>: the last change version a layer processed.</p>
+    <p>Ask: “Which layer remembers both of Chloe’s versions?” — Silver.</p>
+  </aside>
+</section>
+
+<!-- 5 · Finish line -->
+<section class="slide s-finish" id="finish" data-title="The finish line" data-sec="Story">
+  <h1 class="t">The finish line</h1>
+  <p class="sub">The move changes who Chloe is today — not what she bought</p>
+  <div class="body">
+    <div class="g">
+      <div>
+        <div class="tw">
+          <table class="tbl">
+            <thead><tr><th>Question</th><th>Before the move</th><th>After the move</th></tr></thead>
+            <tbody>
+              <tr><td>Where does Chloe live now?</td><td>Utrecht, Plus</td><td class="chg">Amsterdam, Premium</td></tr>
+              <tr><td>Who was Chloe when she ordered O1003?</td><td>Utrecht, Plus</td><td class="same">Utrecht, Plus <small>unchanged</small></td></tr>
+              <tr><td>Customer versions kept</td><td>6</td><td>8</td></tr>
+              <tr><td>Current customers</td><td>6</td><td>6 <small>Guus joins, Bram leaves</small></td></tr>
+              <tr><td>Sales: lines / units / net</td><td>9 / 16 / 516.73</td><td class="same">9 / 16 / 516.73</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="band"><svg class="ic m"><use href="#i-check"/></svg><div>You’ll predict these answers in Challenge 04 — then <b>prove them</b> with your own lakehouse.</div></div>
+      </div>
+      <div>
+        <h3>Why this matters beyond Zava</h3>
+        <p class="lead">The same problem appears whenever something you report on changes over time:</p>
+        <div class="flist">
+          <div>a customer’s <b>region</b></div>
+          <div>an employee’s <b>department</b></div>
+          <div>a product’s <b>category</b></div>
+          <div>an account’s <b>sales rep</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>04:45–05:45.</b> “This is the finish line. After the move, Chloe <i>now</i> is Amsterdam, Premium — but her October order still says Utrecht, Plus. We keep 8 customer versions instead of 6; Guus joins and Bram leaves, so we still have 6 current customers. And the sales total doesn’t move: 9 lines, 16 units, 516.73.”</p>
+    <p>Bridge to customers: region changes, reorganisations, product re-categorisation, account re-assignment — same pattern.</p>
+  </aside>
+</section>
+
+<!-- 6 · Microsoft Fabric -->
+<section class="slide s-frame s-fabric" id="fabric" data-title="Microsoft Fabric — what we use today" data-sec="Story">
+  <div class="tf">
+    <div class="tlogo"><svg class="ic" role="img" aria-label="Microsoft Fabric"><use href="#i-fabric"/></svg></div>
+    <h1 class="t deep">Microsoft Fabric</h1>
+    <p class="sub">Highlighted: what today’s lab uses — all on one copy of the data in OneLake</p>
+    <div class="wl6">
+      <div class="wl off"><svg class="ic l"><use href="#i-db"/></svg>Databases</div>
+      <div class="wl use"><svg class="ic l"><use href="#i-pipeline"/></svg>Data<br>Factory<span class="u">pipeline</span></div>
+      <div class="wl use"><svg class="ic l"><use href="#i-analytics"/></svg>Analytics<span class="u">lakehouse, notebooks,<br>lake views</span></div>
+      <div class="wl off"><svg class="ic l"><use href="#i-rti"/></svg>Real-Time<br>Intelligence</div>
+      <div class="wl use"><svg class="ic l"><use href="#i-pbi"/></svg>Power BI<span class="u">optional:<br>semantic model</span></div>
+      <div class="wl use"><svg class="ic l"><use href="#i-iq"/></svg>IQ<span class="u">optional:<br>Fabric IQ</span></div>
+    </div>
+    <div class="platform gb">
+      <span class="pillg">Fabric Platform</span>
+      <div class="pitem"><svg class="ic l"><use href="#i-copilot"/></svg><div>Copilot<small>AI help across Fabric</small></div></div>
+      <div class="psep"></div>
+      <div class="pitem"><svg class="ic l"><use href="#i-onelake"/></svg><div>OneLake<small>lh_bootcamp: files + Delta tables</small></div></div>
+      <div class="psep"></div>
+      <div class="pitem"><svg class="ic l"><use href="#i-gov"/></svg><div>Governance<small>your workspace, your identity</small></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>05:45–06:30.</b> “Everything we build lands in one Fabric workspace: a lakehouse in OneLake, Spark notebooks, two materialized lake views and one Data Factory pipeline. Power BI and Fabric IQ come in the optional Challenge 06.”</p>
+    <p>Keep it short — Databases and Real-Time Intelligence are greyed out because we don’t use them today. Shortcuts and mirroring are out of scope for this lab.</p>
+  </aside>
+</section>
+
+<!-- 7 · The build loop -->
+<section class="slide s-loop" id="loop" data-title="You describe. Copilot builds. Fabric proves it." data-sec="Skills">
+  <h1 class="t">You describe. Copilot builds. Fabric proves it.</h1>
+  <p class="sub">Every challenge follows the same five steps</p>
+  <div class="body">
+    <div class="steps">
+      <div class="st"><div class="top"><span class="n gtext">1</span><svg class="ic"><use href="#i-terminal"/></svg></div><h3>Paste a prompt</h3><p>Copy one numbered prompt from the challenge page into Copilot.</p></div>
+      <div class="arrow"></div>
+      <div class="st"><div class="top"><span class="n gtext">2</span><svg class="ic"><use href="#i-gh"/></svg></div><h3>Copilot shows a plan</h3><p>What it will read, create or change, and how you’ll check it. Then it waits.</p></div>
+      <div class="arrow"></div>
+      <div class="st"><div class="top"><span class="n gtext">3</span><svg class="ic"><use href="#i-chat"/></svg></div><h3>You reply</h3><p><code>approve</code>, <code>change: …</code> or <code>stop</code>. Only <code>approve</code> counts.</p></div>
+      <div class="arrow"></div>
+      <div class="st"><div class="top"><span class="n gtext">4</span><svg class="ic"><use href="#i-notebook"/></svg></div><h3>You run it in Fabric</h3><p>Open the notebook from Copilot’s link and select <b>Run all</b>.</p></div>
+      <div class="arrow"></div>
+      <div class="st"><div class="top"><span class="n gtext">5</span><svg class="ic"><use href="#i-check"/></svg></div><h3>You check the PASS lines</h3><p>They appear under the last cell. A green status alone is not proof.</p></div>
+    </div>
+    <div class="replies">
+      <div class="rp"><code>approve</code><span>Copilot does exactly what the plan says, then stops.</span></div>
+      <div class="rp"><code>change: &lt;what&gt;</code><span>Copilot updates the plan and shows it again.</span></div>
+      <div class="rp"><code>stop</code><span>Copilot does nothing and waits for your next prompt.</span></div>
+    </div>
+    <p class="fn">A question such as “why?” is not approval — Copilot answers it and asks again. Paste one prompt at a time and wait for Copilot to finish.</p>
+  </div>
+  <aside class="notes">
+    <p><b>06:30–07:45.</b> “You never write the code. You paste a prompt, Copilot shows a short plan and waits. You reply approve, change or stop. Copilot creates and saves the item, <i>you</i> run it in Fabric, and you read the PASS lines under the last cell.”</p>
+    <p>Stress: approval is per step. A question is not an approval. And success means real PASS output — never just a green tick.</p>
+  </aside>
+</section>
+<!-- 8 · What is a skill -->
+<section class="slide s-skill" id="skill" data-title="What is a skill?" data-sec="Skills">
+  <h1 class="t">What is a skill?</h1>
+  <p class="sub">Fabric know-how for the AI — loaded only when your request needs it</p>
+  <div class="body">
+    <div class="g">
+      <div class="doc card navy">
+        <div class="hd"><svg class="ic m"><use href="#i-skill"/></svg>Inside a skill <span class="dim" style="font-weight:400;font-size:16px">· simplified</span></div>
+<pre class="tree"><span class="k">skills/spark-cli/</span>
+├─ SKILL.md              <span class="c">plain Markdown</span>
+│    name + description  <span class="c">← all Copilot reads at start-up</span>
+│    when to use it
+│    how to call Fabric, step by step
+│    query patterns and known pitfalls
+└─ references/           <span class="c">deeper notes, read when needed</span></pre>
+        <div class="pick"><b>How Copilot picks a skill:</b> at start-up it reads only each skill’s name and short description. When your prompt matches one, it loads the full skill — so the context stays small and focused.</div>
+      </div>
+      <div class="flist fl3">
+        <div><svg class="ic"><use href="#i-skill"/></svg><span><b>Skill = the know-how.</b> How to talk to Fabric: the right APIs, token audiences, query patterns, long-running operations and known pitfalls.</span></div>
+        <div><svg class="ic"><use href="#i-tools"/></svg><span><b>Tools = the hands.</b> MCP servers and command-line calls such as <code>az rest</code> do the actual work in Fabric and OneLake.</span></div>
+        <div><svg class="ic"><use href="#i-id"/></svg><span><b>You = the boss.</b> Everything runs as you, through <code>az login</code>. The agent can never do more than you are allowed to do.</span></div>
+        <div class="muted">Without the know-how, the AI guesses. Without the tools, it can only talk.</div>
+      </div>
+    </div>
+    <div class="band meet"><svg class="ic m"><use href="#i-check"/></svg><b>In this bootcamp:</b><span class="chip"><code>spark-cli</code>&nbsp;· Challenges 01–04</span><span class="chip"><code>project-osmos</code>&nbsp;· Challenge 05</span><span class="chip"><code>semantic-model-authoring</code>&nbsp;+&nbsp;<code>fabriciq</code>&nbsp;· Challenge 06</span></div>
+  </div>
+  <aside class="notes">
+    <p><b>07:45–08:45.</b> “A skill is an expert’s runbook for the AI: a Markdown file that explains how to work with one part of Fabric — which APIs to call, which token to use, which patterns work and which pitfalls to avoid. MCP servers and CLI calls are the hands that do the work. And everything runs as <i>you</i>.”</p>
+    <p>Why it stays fast: Copilot only reads each skill’s name and description at start-up, and loads the full skill when your prompt matches. Optional: open <code>skills/spark-cli/SKILL.md</code> on GitHub to show it is just Markdown.</p>
+  </aside>
+</section>
+
+<!-- 9 · With vs without -->
+<section class="slide s-cmp" id="compare" data-title="Same prompt, with and without skills" data-sec="Skills">
+  <h1 class="t">Same prompt, with and without skills</h1>
+  <p class="sub">What changes when Copilot has the Fabric know-how</p>
+  <div class="body">
+    <div class="g">
+      <div class="left">
+        <div class="prompt"><div class="ph"><span class="num">03</span><span class="lbl">Create the lakehouse</span></div><p class="pt">My Fabric workspace is "&lt;your workspace name&gt;". Create a lakehouse called lh_bootcamp with schemas turned on, upload the five starter CSV files and add an empty "changes" folder for later. Show me your plan first.</p></div>
+        <div class="toggle"><button type="button" data-cmp="without">Without skills</button><button type="button" data-cmp="with" class="on">With Skills for Fabric</button></div>
+        <button type="button" class="replay" id="cmpReplay">↻ Replay</button>
+        <p class="why">The skill brings the right API, the right token and the right order — and the plan appears <b>before</b> anything is written.</p>
+        <p class="fn">Illustrative — not a recorded transcript.</p>
+      </div>
+      <div class="trace" id="cmpTrace">
+        <div class="hdr">Copilot CLI</div>
+        <div class="l ok">◆ Loaded skill: spark-cli</div>
+        <div class="l">→ Plan: create lh_bootcamp (schemas on), upload 5 files, add changes/ — reply approve, change or stop</div>
+        <div class="l you">&gt; approve</div>
+        <div class="l">→ Creating the lakehouse through the Fabric REST API, then waiting until it’s ready</div>
+        <div class="l">→ Uploading the five files to OneLake with the storage token; checking size and SHA-256</div>
+        <div class="l ok">✔ lh_bootcamp ready: 5 files in Files/bootcamp/initial and an empty changes/ folder</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>08:45–09:45.</b> Click <b>Without skills</b>: the assistant guesses an endpoint, gets a 404, uses the wrong token for OneLake and ends with “do it in the portal yourself”. Click <b>With Skills for Fabric</b>: it loads <code>spark-cli</code>, shows the plan, waits for approve, calls the right API, uses the storage token for OneLake and checks the uploaded bytes.</p>
+    <p>Say clearly: this is an illustration of the difference, not a recording. The real run happens on your laptops in Challenge 01.</p>
+  </aside>
+</section>
+
+<!-- 10 · Request flow -->
+<section class="slide s-flow" id="flow" data-title="How one prompt becomes a notebook" data-sec="Skills">
+  <h1 class="t">How one prompt becomes a notebook in Fabric</h1>
+  <p class="sub">Following prompt 04: build the Bronze notebook</p>
+  <div class="body">
+    <div class="arch">
+      <div class="row">
+        <div class="col you">
+          <div class="hd"><svg class="ic m"><use href="#i-person"/></svg><div><b>You</b></div></div>
+          <div class="bubble">“Build the Bronze notebook. Load the five CSV files exactly as they arrive … Show me the plan and the code first. Don’t run it.”</div>
+        </div>
+        <div class="arrow"></div>
+        <div class="col">
+          <div class="hd"><svg class="ic m"><use href="#i-gh"/></svg><div><b>GitHub Copilot CLI</b></div></div>
+          <div class="it">Reads the <b>lab rules</b>: how to behave with you</div>
+          <div class="it">Reads the <b>spec</b>: what to build and the expected results</div>
+          <div class="it">Shows a plan and the code, then waits for <code>approve</code></div>
+        </div>
+        <div class="arrow"></div>
+        <div class="col">
+          <div class="hd"><svg class="ic m"><use href="#i-skill"/></svg><div><b>Skill: spark-cli</b></div></div>
+          <div class="it">Which Fabric REST calls to make, and in what order</div>
+          <div class="it">Spark SQL patterns and known pitfalls</div>
+          <div class="it">Long-running operations: poll, never resubmit</div>
+        </div>
+        <div class="arrow"></div>
+        <div class="col">
+          <div class="hd"><svg class="ic m"><use href="#i-tools"/></svg><div><b>Tools</b></div></div>
+          <div class="it"><code>az rest</code> → Fabric REST API</div>
+          <div class="it">Discovers the workspace and lakehouse IDs — never guesses them</div>
+          <div class="it">Saves the notebook with your approved cells</div>
+        </div>
+        <div class="arrow"></div>
+        <div class="col">
+          <div class="hd"><svg class="ic m"><use href="#i-fabric"/></svg><div><b>Microsoft Fabric</b></div></div>
+          <div class="it"><b>nb_bootcamp_bronze</b> in your workspace, bound to lh_bootcamp</div>
+          <div class="it">You select <b>Run all</b></div>
+          <div class="it">The fixed checks print the PASS lines</div>
+        </div>
+      </div>
+      <div class="band"><svg class="ic m"><use href="#i-gov"/></svg><div><b>Runs as you.</b> Your <code>az login</code> identity, so workspace roles, capacity and governance still apply. Every Fabric call is tagged <code>x-ms-fabric-skill: spark-cli</code>.</div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>09:45–10:45.</b> Walk left to right with prompt 04. “Copilot reads two files from the repo: the lab rules — how it should behave — and the spec — what to build. The matching skill, <code>spark-cli</code>, brings the Fabric know-how. The tools do the calls. The notebook lands in <i>your</i> workspace, and <i>you</i> run it.”</p>
+    <p>Security question usually comes here: it is delegated access — your own Entra identity through <code>az login</code>. Workspace roles still apply.</p>
+  </aside>
+</section>
+
+<!-- 11 · What keeps the AI on track -->
+<section class="slide s-track" id="ontrack" data-title="What keeps the AI on track" data-sec="Skills">
+  <h1 class="t">What keeps the AI on track</h1>
+  <p class="sub">The AI writes the code. It never changes the promise or the checks.</p>
+  <div class="body">
+    <div class="g4">
+      <div class="k"><svg class="ic l"><use href="#i-skill"/></svg><span class="tag">How to work with Fabric</span><h3>Skills for Fabric</h3><p>Curated Fabric know-how, so Copilot uses the skills instead of inventing APIs.</p><div class="file">fabric-skills plugin</div></div>
+      <div class="k"><svg class="ic l"><use href="#i-gh"/></svg><span class="tag blue">How Copilot behaves</span><h3>Lab rules</h3>
+        <ul class="bul"><li>Plan first, in at most six bullets</li><li>Wait for approve — a question isn’t approval</li><li>Never run a notebook unless you ask</li><li>Only your workspace; never secrets</li></ul>
+        <div class="file">.github/copilot-instructions.md</div></div>
+      <div class="k"><svg class="ic l"><use href="#i-book"/></svg><span class="tag">What to build</span><h3>The spec</h3><p>A short data contract: names, columns, types, keys and the expected results before and after Chloe’s move.</p><div class="file">specs/bootcamp-lakehouse.spec.md</div></div>
+      <div class="k"><svg class="ic l"><use href="#i-check"/></svg><span class="tag blue">Proof</span><h3>Fixed checks</h3><p>Read-only cells at the end of every notebook print the PASS lines. Nobody edits them — not you, not Copilot.</p><div class="file">last cell of every notebook</div></div>
+    </div>
+    <div class="band"><svg class="ic m"><use href="#i-tools"/></svg><div><b>When something fails,</b> Copilot explains the error in plain words and proposes the smallest fix to the generated code — a new plan that needs your <code>approve</code>. It never edits the checks, the spec or the CSV files.</div></div>
+  </div>
+  <aside class="notes">
+    <p><b>10:45–11:45.</b> “Four things keep this safe and repeatable. The skills say <i>how</i> to work with Fabric. The lab rules say how Copilot behaves with you. The spec says <i>what</i> to build. And the fixed checks prove it — nobody edits them.”</p>
+    <p>The repo was validated end to end in a fresh workspace: notebooks written by an independent agent from these documents passed Bronze, Silver, Gold and MLV, and the pipeline with Chloe’s change file passed all four steps.</p>
+  </aside>
+</section>
+
+<!-- 12 · Catalogue -->
+<section class="slide s-cat" id="catalog" data-title="Skills for Fabric today" data-sec="Skills">
+  <h1 class="t">Skills for Fabric today</h1>
+  <p class="sub">One plugin · 28 skills · 5 ready-made agents · release 0.3.24, 3 December 2026</p>
+  <div class="body">
+    <div class="grid">
+      <div class="cat"><h3><svg class="ic s"><use href="#i-analytics"/></svg>Data engineering</h3><div class="chips"><span class="sk use">spark-cli</span><span class="sk">sqldw-cli</span><span class="sk">sqldb-cli</span><span class="sk">dataflows-cli</span><span class="sk">databasehub-cli<i>NEW</i></span></div></div>
+      <div class="cat"><h3><svg class="ic s"><use href="#i-rti"/></svg>Real-time</h3><div class="chips"><span class="sk">eventhouse-cli</span><span class="sk">eventstream-cli</span><span class="sk">eventschemaset-cli</span><span class="sk">activator-cli</span></div></div>
+      <div class="cat"><h3><svg class="ic s"><use href="#i-pbi"/></svg>Power BI &amp; IQ</h3><div class="chips"><span class="sk use">semantic-model-authoring</span><span class="sk use">fabriciq</span><span class="sk">powerbi-report-cli</span><span class="sk">ontology-cli<i class="rn">RENAMED</i></span><span class="sk">plan-cli<i>NEW</i></span></div></div>
+      <div class="cat"><h3><svg class="ic s"><use href="#i-gov"/></svg>Operations &amp; governance</h3><div class="chips"><span class="sk">git-integration-operations-cli</span><span class="sk">deployment-pipelines-authoring-cli</span><span class="sk">onelake-catalog-cli<i>NEW</i></span><span class="sk">fabric-policies-cli<i>NEW</i></span><span class="sk">variable-library-cli</span><span class="sk">search-consumption-cli</span><span class="sk">azmon-mirroredcatalogs-operations-cli</span></div></div>
+      <div class="cat"><h3><svg class="ic s"><use href="#i-pipeline"/></svg>Migration</h3><div class="chips"><span class="sk">synapse-migration</span><span class="sk">databricks-migration</span><span class="sk">hdinsight-migration</span><span class="sk">pipeline-migration</span></div></div>
+      <div class="cat"><h3><svg class="ic s"><use href="#i-osmos"/></svg>End-to-end &amp; autonomous</h3><div class="chips"><span class="sk use">project-osmos</span><span class="sk">e2e-medallion-architecture</span><span class="sk">e2e-fabric-cost-estimation</span></div></div>
+    </div>
+    <div class="legend" style="margin-top:14px"><span><span class="sk use">skill</span> used in this lab</span><span><span class="sk">skill<i>NEW</i></span> new since October</span><span><span class="sk">skill<i class="rn">RENAMED</i></span> was fabriciq-ontology-cli</span></div>
+    <div class="band"><svg class="ic m"><use href="#i-agent"/></svg><div><b>5 ready-made agents:</b> FabricDataEngineer · FabricAdmin · FabricAppDev · FabricMigrationEngineer · FabricIQ. <b>Also new:</b> AI Functions guidance in spark-cli and sqldw-cli, and OneLake table shortcuts in eventhouse-cli.</div></div>
+  </div>
+  <aside class="notes">
+    <p><b>11:45–12:30.</b> “One plugin, <code>fabric-skills</code>, carries 28 skills — one per Fabric item or scenario — plus five ready-made agents. Today we lean on <code>spark-cli</code>; after the session you can try <code>project-osmos</code>, <code>semantic-model-authoring</code> and <code>fabriciq</code>.”</p>
+    <p>New since October: onelake-catalog-cli (with a curate mode), databasehub-cli, fabric-policies-cli and plan-cli; fabriciq-ontology-cli is now ontology-cli. Releases ship often — this list reflects 0.3.24 (3 Dec 2026); re-check CHANGELOG.md before presenting.</p>
+  </aside>
+</section>
+
+<!-- 13 · Osmos news -->
+<section class="slide s-on" id="osmos-news" data-title="Project Osmos now ships with Skills for Fabric" data-sec="Skills">
+  <h1 class="t">Project Osmos now ships with Skills for Fabric</h1>
+  <p class="sub">One plugin: step-by-step help from Copilot, plus an autonomous data engineer</p>
+  <div class="body">
+    <div class="g">
+      <div class="lft">
+        <div class="plug gb bright">
+          <span class="pillg">fabric-skills@fabric-collection</span>
+          <div class="lane"><svg class="ic"><use href="#i-gh"/></svg><div><h4>Copilot + spark-cli</h4><p>You approve each step and run each notebook. Challenges 01–04.</p></div></div>
+          <div class="lane os"><svg class="ic"><use href="#i-osmos"/></svg><div><h4>Copilot + project-osmos</h4><p>Hands one complete outcome to Osmos. Challenge 05.</p></div></div>
+        </div>
+        <div class="down"></div>
+        <div class="svc"><svg class="ic l"><use href="#i-osmos"/></svg><div><b>Osmos data engineer in Microsoft Fabric</b><span>Plans, writes, runs and checks notebooks in one long-running task.</span></div></div>
+        <p class="old">Had the standalone plugin? Remove it:<br><code>copilot plugin uninstall project-osmos@project-osmos</code></p>
+      </div>
+      <div>
+      <div class="flist">
+        <div><b>One install.</b> The <code>project-osmos</code> skill now comes from Skills for Fabric and replaces the standalone Project Osmos plugin. The Osmos service itself is unchanged.</div>
+        <div><b>No extra setup.</b> The skill handles your Fabric target, sign-in and follow-ups on the same task — no additional plugin or token library.</div>
+        <div><b>One outcome, one task.</b> Hand Osmos the whole build. It owns the sequencing, so don’t split the work per layer.</div>
+        <div><b>You stay in control.</b> A run card with the task link, progress on request, follow-ups, pause and resume. The workspace capacity is checked before it starts.</div>
+      </div>
+        <div class="runcard"><div class="rh"><span>Osmos task started</span><span class="st">● Running</span></div>
+          <div class="kv"><span>Task ID</span><span class="mono">…</span><span>Workspace</span><span>your lab workspace</span><span>Lakehouse</span><span class="mono">osmos_lh_bootcamp</span><span>Task page</span><span>link to follow it in Fabric</span></div>
+          <div class="ill">Run card, simplified · then ask “How is my Osmos task doing?”</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>12:30–13:30 · The news.</b> “Project Osmos is a data engineering agent in Fabric. Until recently you installed a separate plugin to drive it. Now the <code>project-osmos</code> skill ships inside Skills for Fabric — the same <code>fabric-skills</code> install you do today. The Osmos service is unchanged.”</p>
+    <p>Contrast: in Challenges 01–04 you approve every step. With Osmos you approve once and it plans, writes, runs and checks the whole build as one task. Keep the outcome in one task — Osmos sequences the layers itself.</p>
+    <p>Today, start Osmos from a local agent such as GitHub Copilot CLI; Copilot in the Fabric portal can explain availability and how to install the marketplace. Deleting a task is permanent and asks for the exact task ID.</p>
+  </aside>
+</section>
+
+<!-- 14 · Your 45 minutes -->
+<section class="slide s-45" id="plan" data-title="Your 45 minutes" data-sec="Labs">
+  <h1 class="t">Your 45 minutes</h1>
+  <p class="sub">Follow Chloe’s order, one challenge at a time</p>
+  <div class="body">
+    <div class="bar">
+      <button type="button" class="seg c1" style="flex:13" data-goto="ch01"><span class="no">CHALLENGE 01</span><b>Lakehouse + Bronze</b><span class="mn">13 min</span></button>
+      <button type="button" class="seg c2" style="flex:7" data-goto="ch02"><span class="no">02</span><b>Silver</b><span class="mn">7 min</span></button>
+      <button type="button" class="seg c3" style="flex:8" data-goto="ch03"><span class="no">03</span><b>Gold</b><span class="mn">8 min</span></button>
+      <button type="button" class="seg c4" style="flex:17" data-goto="ch04"><span class="no">CHALLENGE 04</span><b>Chloe moves</b><span class="mn">17 min</span></button>
+    </div>
+    <div class="det">
+      <div style="flex:13"><span class="mins">minutes 15–28 · prompts 03–04</span>lh_bootcamp, the starter files and the Bronze notebook</div>
+      <div style="flex:7"><span class="mins">28–35 · prompt 05</span>Customer history in Silver</div>
+      <div style="flex:8"><span class="mins">35–43 · prompt 06</span>The Gold star schema</div>
+      <div style="flex:17"><span class="mins">minutes 43–60 · prompts 07–10</span>Two lake views, the pipeline and Chloe’s move</div>
+    </div>
+    <div class="ba">
+      <div class="card" data-goto="ch00"><svg class="ic l"><use href="#i-terminal"/></svg><div><h4>Before · 00 Get ready</h4><p>Tools, sign-in and an access check (prompts 01–02). Nothing is built yet.</p></div></div>
+      <div class="card"><svg class="ic l"><use href="#i-osmos"/></svg><div><h4>After the session · 05 and 06</h4><p>05 · Project Osmos builds the same lakehouse in one task (prompt 11).<br>06 · A semantic model you can question with Fabric IQ (prompts 12–15).</p></div></div>
+    </div>
+    <div class="tips"><span class="chip"><span class="dot"></span>Only your own workspace</span><span class="chip"><span class="dot"></span>One prompt at a time</span><span class="chip"><span class="dot"></span>First Spark start: 3–4 minutes</span><span class="chip"><span class="dot"></span>Falling behind is fine — finish after the session</span></div>
+    <div class="wwc"><div><b class="gtext">WATCH</b>One short decision on my screen — not every keystroke.</div><div><b class="gtext">WORK</b>Your workspace, your approve, your Run all.</div><div><b class="gtext">CHECK</b>Your own PASS lines unlock the next challenge.</div></div>
+  </div>
+  <aside class="notes">
+    <p><b>13:30–15:00 · Hand-off.</b> Share the repo URL: github.com/anezami/fabric-winter-bootcamp-labs. “Keep the challenge page next to Copilot. I’ll say WATCH for a short decision, WORK for quiet laptop time and CHECK for your own PASS lines.”</p>
+    <p>Click a segment to jump to that challenge. Ask for ready / running / blocked signals. A blocked attendee keeps their error and doesn’t run the next layer; my PASS is not your PASS.</p>
+    <p>At minute 15 start the 45-minute clock (<b>T</b>).</p>
+  </aside>
+</section>
+<!-- 15 · Challenge 00 -->
+<section class="slide s-ch s-ch00" id="ch00" data-title="Challenge 00 · Get ready" data-sec="Labs">
+  <h1 class="t">Challenge 00 · Get ready</h1>
+  <p class="sub">Before the session: tools, sign-in and an access check</p>
+  <div class="body" style="display:flex;flex-direction:column">
+    <div class="story"><span class="tag">Story so far</span><span>Nothing is built yet. Get your laptop and Copilot ready, and let Copilot confirm it can reach your empty workspace.</span></div>
+    <div class="g2">
+      <div class="stack">
+        <div class="term"><div class="tb"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span style="margin-left:6px">PowerShell or Terminal</span><button type="button" class="copy">Copy</button></div>
+<pre><span class="c"># 1 · Get the lab files</span>
+git clone https://github.com/anezami/fabric-winter-bootcamp-labs.git
+cd fabric-winter-bootcamp-labs
+
+<span class="c"># 2 · Sign in: your Fabric account, then GitHub</span>
+az login
+copilot login
+
+<span class="c"># 3 · Add the Fabric skills</span>
+copilot plugin marketplace add microsoft/skills-for-fabric
+copilot plugin install fabric-skills@fabric-collection
+copilot plugin list            <span class="c"># shows fabric-skills</span>
+
+<span class="c"># 4 · Start Copilot in the lab folder (trust the folder)</span>
+copilot</pre></div>
+        <div class="tools"><b style="color:#fff">Need the tools first?</b> Windows: <code>winget install</code> Git.Git, Python.Python.3.12, Microsoft.AzureCLI and GitHub.Copilot. macOS: <code>brew install git python azure-cli</code> and <code>brew install --cask copilot-cli</code>. Add <code>--allow-no-subscriptions</code> or <code>--tenant</code> to <code>az login</code> if the instructor tells you to.</div>
+      </div>
+      <div class="stack">
+        <div class="prompt"><div class="ph"><span class="num">01</span><span class="lbl">Meet Copilot</span><button type="button" class="copy">Copy</button></div><p class="pt">Hi! In a few short bullets, explain how you'll help me in this lab and what you will never do without my OK.</p></div>
+        <div class="prompt"><div class="ph"><span class="num">02</span><span class="lbl">Check your access</span><button type="button" class="copy">Copy</button></div><p class="pt">My Fabric workspace is "&lt;your workspace name&gt;". Check that I'm signed in as the right user and that this workspace is empty and on an active capacity. Only look, don't change anything.</p></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-check"/></svg>Ready when</h4>
+          <ul class="checks"><li><code>git</code>, <code>python</code>, <code>az</code> and <code>copilot</code> all answer</li><li><code>copilot plugin list</code> shows fabric-skills</li><li>Copilot explains the lab rules in a few bullets</li><li>It confirms your account, an empty workspace and an active capacity</li><li>Nothing was created in Fabric</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Before the session.</b> Participants should arrive with this done. Only show it live if several people aren’t ready — don’t install anything on the shared screen.</p>
+    <p>Most common blockers: the terminal wasn’t reopened after installing, the wrong tenant in <code>az login</code>, or the company hasn’t allowed Copilot CLI. Prompt 02 is read-only; it also reports whether high concurrency for pipelines is on.</p>
+  </aside>
+</section>
+
+<!-- 16 · Challenge 01 -->
+<section class="slide s-ch" id="ch01" data-title="Challenge 01 · Lakehouse and Bronze" data-sec="Labs">
+  <h1 class="t">Challenge 01 · Create the lakehouse and Bronze</h1>
+  <p class="sub">Session minutes 15–28 · keep every file exactly as it arrived</p>
+  <div class="body" style="display:flex;flex-direction:column">
+    <div class="story"><span class="tag">Story so far</span><span>Zava’s first data has arrived: six customers and their October orders. Chloe still lives in Utrecht and is a Plus member.</span></div>
+    <div class="g2">
+      <div class="stack">
+        <div class="prompt"><div class="ph"><span class="num">03</span><span class="lbl">Create the lakehouse</span><button type="button" class="copy">Copy</button></div><p class="pt">My Fabric workspace is "&lt;your workspace name&gt;". Create a lakehouse called lh_bootcamp with schemas turned on, upload the five starter CSV files and add an empty "changes" folder for later. Show me your plan first.</p></div>
+        <div class="prompt"><div class="ph"><span class="num">04</span><span class="lbl">Build Bronze</span><button type="button" class="copy">Copy</button></div><p class="pt">Build the Bronze notebook nb_bootcamp_bronze. Load the five CSV files into Bronze tables exactly as they arrive (every value stays text) and add three audit columns: load time, source file and batch ID. Show me the plan and the code first. Don't run it.</p></div>
+        <p class="tip"><b>While you wait:</b> the first Spark start can take a few minutes. Bronze is the receipts drawer — you can always go back to the original files.</p>
+      </div>
+      <div class="stack">
+        <div class="box"><h4><svg class="ic s"><use href="#i-play"/></svg>Run it</h4><div class="path">Open <b>nb_bootcamp_bronze</b> › <b>Run</b> tab › session dropdown (shows Standard) › <b>New high concurrency session</b> › <b>Run all</b></div></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-check"/></svg>Check it</h4>
+          <ul class="checks"><li>lh_bootcamp: five files under Files › bootcamp › initial, plus an empty changes folder</li><li>The bronze schema holds seven tables</li></ul>
+          <div class="pass">PASS: bootcamp bronze contract, initial load (fixed read-only checks)
+bootcamp bronze rows validated: bronze.customers_current=6, bronze.customers_source=6, bronze.order_lines=9, bronze.orders=7, bronze.products=4, bronze.stores=2
+PASS: bootcamp bronze was built or brought to contract by this run</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>15:00–28:00 · 13 minutes including setup and the first Spark start.</b> WATCH (45 s): narrate the target and the exact write set — only the lakehouse and the files for prompt 03. Then WORK: everyone approves their own setup.</p>
+    <p>Prompt 04: approve notebook creation, open it, start a new high concurrency session and Run all. While it runs, ask people to find one raw-table creation in the generated SQL. At minute 25 ask ready / running / blocked. CHECK: each participant reads their own PASS lines.</p>
+  </aside>
+</section>
+
+<!-- 17 · Challenge 02 -->
+<section class="slide s-ch" id="ch02" data-title="Challenge 02 · Silver: every customer version" data-sec="Labs">
+  <h1 class="t">Challenge 02 · Silver: keep every customer version</h1>
+  <p class="sub">Session minutes 28–35 · the dated address book, so a move never overwrites the past</p>
+  <div class="body" style="display:flex;flex-direction:column">
+    <div class="story"><span class="tag">Story so far</span><span>Chloe still lives in Utrecht. Now you build the dated address book, so her move in Challenge 04 won’t overwrite the past.</span></div>
+    <div class="g2">
+      <div class="stack">
+        <div class="prompt"><div class="ph"><span class="num">05</span><span class="lbl">Build Silver</span><button type="button" class="copy">Copy</button></div><p class="pt">Build the Silver notebook nb_bootcamp_silver. Read only what changed in Bronze, give every column its proper type and keep a dated history of every customer version, so a move never overwrites the past. Explain the customer key in plain words. Show me the plan and the code first. Don't run it.</p></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-play"/></svg>Run it</h4><div class="path">Open <b>nb_bootcamp_silver</b> › pick your <b>existing high concurrency session</b> › <b>Run all</b> — it starts right away</div></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-check"/></svg>Check it</h4>
+          <ul class="checks"><li>Chloe (C003) has exactly one version: Utrecht, Plus</li></ul>
+          <div class="pass">PASS: bootcamp silver contract, initial load (fixed read-only checks)
+bootcamp silver rows validated: lab_ops.cdf_watermarks=5, silver.customer_history=6, silver.dim_product=4, silver.dim_store=2, silver.order_lines=9, silver.orders=7
+PASS: bootcamp silver was built or brought to contract by this run</div></div>
+      </div>
+      <div class="stack">
+        <div class="tag">Chloe’s page in the address book</div>
+        <div class="page">
+          <div class="pg1">
+            <div class="ttl"><span>silver.customer_history</span><span>current page</span></div>
+            <div class="rowk"><span>customer_id</span><b>C003 · Chloe</b></div>
+            <div class="rowk"><span>customer_sk</span><b>one key for this version</b></div>
+            <div class="rowk"><span>city · loyalty_tier</span><b>Utrecht · Plus</b></div>
+            <div class="rowk"><span>valid_from → valid_to</span><b>her start date → 9999-12-31 (open)</b></div>
+            <div class="rowk"><span>is_current</span><b>true</b></div>
+          </div>
+          <div class="pg2">Challenge 04 closes this page on 2 Nov and opens a new one: Amsterdam · Premium</div>
+        </div>
+        <ul class="bul" style="margin-top:56px;font-size:17px">
+          <li><code>customer_id</code> is <b>who</b>: C003 is Chloe.</li>
+          <li><code>customer_sk</code> is <b>which version</b>: the same version always gets the same key.</li>
+          <li><code>valid_from</code> and <code>valid_to</code> say <b>when</b> the page was valid.</li>
+          <li>The watermark is Silver’s <b>bookmark</b> of the Bronze changes it already processed.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>28:00–35:00 · WATCH 30 s, then quiet WORK.</b> Point at customer_id versus customer_sk: one person, possibly several versions. “The same version always gets the same key” — that is what prompt 05 asks Copilot to explain in plain words.</p>
+    <p>Aim to submit by 30:30; status check at 33. CHECK: six versions, Chloe still one version, five watermarks. Chloe hasn’t moved yet — the change file only lands in Challenge 04.</p>
+  </aside>
+</section>
+
+<!-- 18 · Challenge 03 -->
+<section class="slide s-ch" id="ch03" data-title="Challenge 03 · Gold: match each sale" data-sec="Labs">
+  <h1 class="t">Challenge 03 · Gold: match each sale</h1>
+  <p class="sub">Session minutes 35–43 · one sales row per order line, matched to the customer of that day</p>
+  <div class="body" style="display:flex;flex-direction:column">
+    <div class="story"><span class="tag">Story so far</span><span>Every customer has one dated version so far. Now you link each sale to the version that was valid on the order date.</span></div>
+    <div class="g2">
+      <div class="stack">
+        <div class="prompt"><div class="ph"><span class="num">06</span><span class="lbl">Build Gold</span><button type="button" class="copy">Copy</button></div><p class="pt">Build the Gold notebook nb_bootcamp_gold: a star schema with one fact row per order line and dimensions for customer, product, store and date. Link every sale to the customer version that was valid on the order date, and read only what changed in Silver. Show me the plan and the code first. Don't run it.</p></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-play"/></svg>Run it</h4><div class="path">Open <b>nb_bootcamp_gold</b> › pick your <b>existing high concurrency session</b> › <b>Run all</b></div></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-check"/></svg>Check it</h4>
+          <ul class="checks"><li>9 sales lines, 16 units and 516.73 net sales</li><li>Order O1003 links to Chloe’s Utrecht, Plus version</li></ul>
+          <div class="pass">PASS: bootcamp gold contract, initial load (fixed read-only checks)
+bootcamp gold rows validated: … gold.fact_sales=9, lab_ops.cdf_watermarks=10 …
+PASS: bootcamp gold was built or brought to contract by this run</div></div>
+      </div>
+      <div class="stack">
+        <div class="tag">The Gold star schema</div>
+        <div class="star">
+          <svg class="lines" aria-hidden="true"><g stroke="#5E6A70" stroke-width="2.5"><line x1="50%" y1="50%" x2="15%" y2="16%"/><line x1="50%" y1="50%" x2="85%" y2="16%"/><line x1="50%" y1="50%" x2="15%" y2="84%"/><line x1="50%" y1="50%" x2="85%" y2="84%"/></g></svg>
+          <div class="nd" style="left:0;top:0;width:220px">gold.dim_customer<small>one row per customer version</small></div>
+          <div class="nd" style="right:0;top:0;width:220px">gold.dim_date<small>one row per day</small></div>
+          <div class="nd f" style="left:50%;top:50%;transform:translate(-50%,-50%);width:250px">gold.fact_sales<small>one row per order line</small></div>
+          <div class="nd" style="left:0;bottom:0;width:220px">gold.dim_product<small>what was bought</small></div>
+          <div class="nd" style="right:0;bottom:0;width:220px">gold.dim_store<small>where it was bought</small></div>
+        </div>
+        <div class="rule"><b>The key rule:</b> a sale belongs to the customer version whose dates include the order date.<br><code>o.order_ts &gt;= c.valid_from AND o.order_ts &lt; c.valid_to</code><br><span class="muted">O1003 on 11 October → the Utrecht, Plus version.</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>35:00–43:00.</b> WATCH the as-of rule for 30 seconds, then WORK quietly. A fact key is order_id plus line_number — not customer_id. Gold reads only Silver’s change feed and recomputes only the orders that changed.</p>
+    <p>Aim to submit by minute 38; status at 41. CHECK 9 lines, 16 units, 516.73 and ten watermarks in total. Matching totals alone don’t prove the change feed was used — the fixed checks do.</p>
+  </aside>
+</section>
+
+<!-- 19 · Challenge 04 -->
+<section class="slide s-ch s-ch04" id="ch04" data-title="Challenge 04 · Chloe moves" data-sec="Labs">
+  <h1 class="t">Challenge 04 · Chloe moves</h1>
+  <p class="sub">Session minutes 43–60 · two lake views, one pipeline and the November change</p>
+  <div class="body" style="display:flex;flex-direction:column">
+    <div class="story"><span class="tag">Story so far</span><span>On 2 November Chloe moves to Amsterdam and becomes Premium. Time to see your lakehouse handle it — her October order must stay a Utrecht, Plus sale.</span></div>
+    <div class="g2">
+      <div class="g22">
+        <div class="prompt"><div class="ph"><span class="num">07</span><span class="lbl">Build the lake views</span><button type="button" class="copy">Copy</button></div><p class="pt">Build the notebook nb_bootcamp_mlv with two materialized lake views on Silver: daily sales per date, store and channel, and the current version of every customer. Add quality rules that stop the refresh when data looks wrong. Show me the plan and the code first. Don't run it.</p><div class="then"><b>Then:</b> Run all in your existing session and check the PASS lines.</div></div>
+        <div class="prompt"><div class="ph"><span class="num">08</span><span class="lbl">Build the pipeline</span><button type="button" class="copy">Copy</button></div><p class="pt">Create a pipeline pl_bootcamp_build that runs my four notebooks one after the other: Bronze, Silver, Gold, then MLV. Don't schedule it or run it.</p><div class="then"><b>Then:</b> open pl_bootcamp_build — four steps joined by green “on success” arrows. Don’t run it yet.</div></div>
+        <div class="prompt"><div class="ph"><span class="num">09</span><span class="lbl">Chloe moves</span><button type="button" class="copy">Copy</button></div><p class="pt">Chloe has moved! Upload the November customer change file to the "changes" folder of lh_bootcamp. Don't run anything.</p><div class="then"><b>Then:</b> open pl_bootcamp_build and select <b>Run</b>. It takes 10–20 minutes, because the pipeline starts its own Spark compute.</div></div>
+        <div class="prompt"><div class="ph"><span class="num">10</span><span class="lbl">Who is Chloe?</span><button type="button" class="copy">Copy</button></div><p class="pt">Who is Chloe (C003) now, and who was she when she placed order O1003? Query my lakehouse and show me the SQL you used.</p><div class="then"><b>Then:</b> compare Copilot’s answer with the finish line.</div></div>
+      </div>
+      <div class="stack">
+        <div class="tag">While the pipeline runs: predict</div>
+        <div class="pred">
+          <button type="button"><span class="q2">How many customer versions after the move?<small>click</small></span><span class="a">8 — Chloe’s old and new versions, plus Guus</span></button>
+          <button type="button"><span class="q2">How many current customers?<small>click</small></span><span class="a">6 — Guus joins, Bram leaves</span></button>
+          <button type="button"><span class="q2">Does total net sales change?<small>click</small></span><span class="a">No — it stays 516.73</span></button>
+        </div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-check"/></svg>Done when</h4>
+          <ul class="checks"><li>All four pipeline steps show <b>Succeeded</b></li><li>Chloe now: Amsterdam, Premium</li><li>O1003 on 11 October 2026: still Utrecht, Plus</li></ul>
+          <p class="tip">Still Utrecht? Select <b>Refresh</b> in the SQL analytics endpoint and ask again.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>43:00–60:00.</b> WATCH the two view definitions (30 s), then WORK. Prompt 07: approve, inspect, Run all. After PASS, prompt 08 creates the pipeline — inspect the wiring: Bronze → Silver → Gold → MLV, on success only, no retries, no schedule. Prompt 09 uploads the change file; participants press Run themselves.</p>
+    <p>Aim to launch the pipeline by minute 47. With high concurrency for pipelines on it takes about 10 minutes, otherwise about 20. While it runs: predictions, and the lineage under <i>Manage materialized lake views</i>. Four Succeeded steps mean four PASS results (step output: Monitor › the run › the step › Item snapshots).</p>
+    <p>At 59:30 collect status. An unfinished job is not a PASS — record job IDs and finish after the session.</p>
+  </aside>
+</section>
+
+<!-- 20 · If something goes wrong -->
+<section class="slide s-help" id="help" data-title="If something goes wrong" data-sec="Labs">
+  <h1 class="t">If something goes wrong</h1>
+  <p class="sub">Most hiccups are normal — paste the error into Copilot and ask for a fix</p>
+  <div class="body">
+    <table class="tbl">
+      <thead><tr><th style="width:33%">What you see</th><th style="width:27%">What it means</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td><code>copilot</code>, <code>az</code> or <code>git</code> not found</td><td>A tool is missing, or the terminal wasn’t restarted</td><td>Reopen the terminal and repeat the install step</td></tr>
+        <tr><td>fabric-skills missing from <code>copilot plugin list</code></td><td>The plugin isn’t installed</td><td>Repeat the two <code>copilot plugin</code> commands from Challenge 00</td></tr>
+        <tr><td>Copilot can’t find your workspace</td><td>Wrong account, organization or name</td><td>Run <code>az account show</code>, sign in again with <code>az login --tenant &lt;your organization&gt;</code> and check the name</td></tr>
+        <tr><td>The first Spark start takes a few minutes</td><td>Fabric is starting compute</td><td>Normal once; later notebooks reuse the same session</td></tr>
+        <tr><td><code>TooManyRequestsForCapacity</code>, HTTP 430 or 429</td><td>The capacity is busy</td><td>Wait a minute, then select <b>Run all</b> again</td></tr>
+        <tr><td>A red cell with <code>AssertionError</code></td><td>A built-in check found a difference</td><td>Paste it into Copilot: “Explain it in plain words and propose a fix.” Approve, then Run all. <b>Never edit the check cells</b></td></tr>
+        <tr><td><code>PATH_NOT_FOUND</code>, <code>UNRESOLVED_COLUMN</code> or a red pipeline step</td><td>A known Spark SQL pitfall, or that notebook’s check failed</td><td>Paste the error into Copilot, approve the fix and run again</td></tr>
+        <tr><td>Chloe still shows Utrecht after the move</td><td>The SQL analytics endpoint hasn’t synced yet</td><td>Select <b>Refresh</b> in the endpoint and ask again</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="notes">
+    <p><b>Any time.</b> Keep this slide handy during the hands-on. Golden rule: fix the generated code, never the checks, the spec, the CSVs or a watermark. A failed output read is not a failed run — don’t resubmit an accepted job.</p>
+  </aside>
+</section>
+<!-- 21 · Challenge 05 -->
+<section class="slide s-ch s-ch05" id="ch05" data-title="Challenge 05 · Let Project Osmos build it" data-sec="After">
+  <h1 class="t">Challenge 05 · Let Project Osmos build it</h1>
+  <p class="sub">After the session · one approve starts one autonomous task, right next to your own build</p>
+  <div class="body" style="display:flex;flex-direction:column">
+    <div class="g2">
+      <div>
+        <table class="cmp">
+          <thead><tr><th></th><th class="cp">Challenges 01–04 · spark-cli</th><th class="os">Challenge 05 · project-osmos</th></tr></thead>
+          <tbody>
+            <tr><td>Who builds</td><td>Copilot, one notebook per prompt</td><td class="os">Osmos, the whole build in one task</td></tr>
+            <tr><td>Your approvals</td><td>Every step</td><td class="os">Once — the approve starts the task</td></tr>
+            <tr><td>Who runs and checks</td><td>You select Run all and read the PASS lines</td><td class="os">Osmos runs each notebook until it shows its PASS lines</td></tr>
+            <tr><td>What you get</td><td><code>lh_bootcamp</code>, <code>nb_bootcamp_*</code> and a pipeline</td><td class="os"><code>osmos_lh_bootcamp</code> and <code>osmos_nb_bronze</code>, <code>_silver</code>, <code>_gold</code>, <code>_mlv</code> — no pipeline</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stack">
+        <div class="prompt" style="border-left-color:#B9A3FF"><div class="ph"><span class="num">11</span><span class="lbl">Let Osmos build it</span><button type="button" class="copy">Copy</button></div><p class="pt">Use Project Osmos to build the Bronze, Silver, Gold and MLV notebooks on its own, in the same workspace "&lt;workspace name&gt;". Start the name of every item it creates with osmos_: the lakehouse osmos_lh_bootcamp and the notebooks osmos_nb_bronze, osmos_nb_silver, osmos_nb_gold and osmos_nb_mlv. Leave my own items alone.</p></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-osmos"/></svg>What happens</h4><p>Reply <code>approve</code> once. Copilot creates osmos_lh_bootcamp with the same starter files, starts one Osmos task and shows a run card with the link to follow it in Fabric. Ask <b>“How is my Osmos task doing?”</b> at any time. Each notebook ends up marked “Created by Project Osmos”.</p></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-check"/></svg>You need</h4><p>Challenges 01–04 finished with four <b>Succeeded</b> pipeline steps · access to Project Osmos · <code>az account show</code> pointing at your lab account.</p></div>
+      </div>
+    </div>
+    <div class="band"><svg class="ic m"><use href="#i-alert"/></svg><div><b>Heads-up:</b> don’t run your own notebooks or pipeline while Osmos works — one workload at a time per workspace. Osmos often keeps Spark and AI agents busy for more than an hour: Spark shows in the Capacity Metrics app, AI tokens on the Project Osmos consumption page. On a small capacity such as F2 it can be throttled.</div></div>
+  </div>
+  <aside class="notes">
+    <p><b>After the session.</b> This is where the Osmos news lands: the <code>project-osmos</code> skill ships in the same <code>fabric-skills</code> plugin, so no extra install. One approve covers the setup and starts <i>one</i> task; Osmos plans, writes, runs and checks Bronze → Silver → Gold → MLV until each notebook shows PASS. Copilot never starts a second task.</p>
+    <p>Everything Osmos creates starts with <code>osmos_</code>, so participants can compare its notebooks with their own. The skill checks the workspace capacity before it starts and explains trial-capacity limits.</p>
+    <p>Caveat: the earlier 8 November F2 trial (Gold-only, 30/30 checks, about 33 minutes) predates this CSV / SCD2 / change feed / MLV build — don’t present it as evidence for today’s lab.</p>
+  </aside>
+</section>
+
+<!-- 22 · Challenge 06 -->
+<section class="slide s-ch06" id="ch06" data-title="Challenge 06 · Semantic model and Fabric IQ" data-sec="After">
+  <h1 class="t">Challenge 06 · Semantic model and Fabric IQ</h1>
+  <p class="sub">After the session · make the Gold tables easy to ask questions about</p>
+  <div class="body">
+    <div class="row">
+      <div class="stp"><h3><svg class="ic s"><use href="#i-pbi"/></svg>Design the model</h3>
+        <div class="prompt"><div class="ph"><span class="num">12</span><button type="button" class="copy">Copy</button></div><p class="pt">Propose a Direct Lake semantic model on my lh_bootcamp Gold tables that explains daily sales by date, store and channel. Suggest a few measures and explain each in plain words. If you include customers, link sales to the customer version that was valid at purchase. Show me the design first; don't create anything.</p></div>
+        <div class="res"><span class="tag">You get</span>A design with every measure explained. Sales link on customer_sk, never customer_id.</div></div>
+      <div class="arrow"></div>
+      <div class="stp"><h3><svg class="ic s"><use href="#i-check"/></svg>Create and check</h3>
+        <div class="prompt"><div class="ph"><span class="num">13</span><button type="button" class="copy">Copy</button></div><p class="pt">Create the semantic model as approved, refresh it and check every measure against the Gold tables. Don't create a report.</p></div>
+        <div class="res"><span class="tag">Expected</span>Every measure matches Gold: seven daily groups, 516.73 in total.</div></div>
+      <div class="arrow"></div>
+      <div class="stp"><h3><svg class="ic s"><use href="#i-iq"/></svg>Ask Fabric IQ</h3>
+        <div class="prompt"><div class="ph"><span class="num">14</span><button type="button" class="copy">Copy</button></div><p class="pt">Use Fabric IQ to ask my semantic model: which date, store and channel had the highest net sales, and how much? Show the numbers and tell me which model you used.</p></div>
+        <div class="res"><span class="tag">Expected</span>15 October 2026 · Zava Antwerp · app · 129.99</div></div>
+      <div class="arrow"></div>
+      <div class="stp"><h3><svg class="ic s"><use href="#i-chart"/></svg>Bonus: a report</h3>
+        <div class="prompt"><div class="ph"><span class="num">15</span><button type="button" class="copy">Copy</button></div><p class="pt">Create a simple Power BI report on my semantic model: one page with the Net Sales, Units and Orders totals, and a table of net sales by date, store and channel. Show me the plan first.</p></div>
+        <div class="res"><span class="tag">Expected</span>516.73 net sales · 16 units · 7 orders · seven table rows</div></div>
+    </div>
+    <div class="band"><svg class="ic m"><use href="#i-id"/></svg><div><b>You need:</b> Challenge 04 done · Power BI authoring rights, usually Pro or PPU (a capacity or Copilot plan alone isn’t enough) · the Fabric IQ connection in Copilot CLI, signed in with your lab account.</div></div>
+  </div>
+  <aside class="notes">
+    <p><b>After the session.</b> Copilot designs first (read-only), creates after approve, and reconciles every measure with Gold. If customers are in the model, O1003 still counts as Utrecht, Plus — the relationship is on customer_sk.</p>
+    <p>If Fabric IQ can’t find the model, the connection is usually signed in with another account: use the model’s ID and sign the connection in with the lab account. Skills involved: semantic-model-authoring and fabriciq.</p>
+  </aside>
+</section>
+
+<!-- 23 · Take it home -->
+<section class="slide s-home" id="home" data-title="Take it home" data-sec="After">
+  <h1 class="t">Take it home</h1>
+  <p class="sub">Everything from today is public — keep building after the session</p>
+  <div class="body">
+    <div class="g3">
+      <div class="rc"><svg class="ic l"><use href="#i-repo"/></svg><h3>Bootcamp labs</h3><span class="url">github.com/anezami/fabric-winter-bootcamp-labs</span><p>Challenges 00–06, the lab rules and the spec. Finish Challenges 05 and 06 at your own pace.</p></div>
+      <div class="rc"><svg class="ic l"><use href="#i-skill"/></svg><h3>Skills for Fabric</h3><span class="url">github.com/microsoft/skills-for-fabric</span><p>Release notes in CHANGELOG.md and example prompts in prompt_examples. Releases ship often, so stay current:</p>
+        <div class="term"><div class="tb"><span>Terminal</span><button type="button" class="copy">Copy</button></div><pre>copilot plugin update --all</pre></div></div>
+      <div class="rc"><svg class="ic l"><use href="#i-osmos"/></svg><h3>Project Osmos</h3><span class="url">github.com/microsoft/project-osmos</span><p>Now the <code>project-osmos</code> skill inside fabric-skills. Feedback: project-osmos@microsoft.com. On Microsoft Learn: <i>Data engineering agent best practices</i>.</p></div>
+    </div>
+    <div class="band chal"><svg class="ic m"><use href="#i-play"/></svg><div><b>Your 10-minute challenge:</b> install the plugin on your own tenant and ask Copilot to <i>“Document my workspace as a Markdown file: items, last modified, and a short description of what each one does.”</i></div></div>
+  </div>
+  <aside class="notes">
+    <p>Next: the feedback page — ask for three minutes before Q&amp;A. Skills for Fabric is open source under the MIT licence; the Fabric APIs underneath are product-supported. Report vulnerabilities through SECURITY.md, not public issues.</p>
+  </aside>
+</section>
+
+<!-- 24 · Thank you -->
+<section class="slide s-fb" id="feedback" data-title="Share your feedback" data-sec="After">
+  <h1 class="t">Help shape the next session</h1>
+  <p class="sub">Share your feedback before you go — it takes about 3 minutes</p>
+  <div class="body">
+    <div class="qrbox gb bright">
+      <div class="qrtile"><svg class="qr" role="img" aria-label="QR code that opens the session feedback form"><use href="#i-qr-feedback"/></svg></div>
+      <div class="scan">Scan with your phone camera</div>
+      <div class="lnk"><a href="https://forms.cloud.microsoft/r/mMENGDFXbf" target="_blank" rel="noopener">forms.cloud.microsoft/r/mMENGDFXbf</a><button type="button" class="copy" data-copy="https://forms.cloud.microsoft/r/mMENGDFXbf">Copy link</button></div>
+      <span class="chip then"><span class="dot"></span>Opens “Feedback: 03 · Lakehouse Design”</span>
+    </div>
+    <div class="ask">
+      <div class="story"><span class="tag">Why it matters</span><span>Your answers improve the next runs of this session and tell us which follow-up would help your team.</span></div>
+      <div class="q"><svg class="ic l"><use href="#i-chat"/></svg><div><h3>How did it land?</h3><p>Would you recommend it, was the level right, and what should we change?</p></div></div>
+      <div class="q"><svg class="ic l"><use href="#i-play"/></svg><div><h3>What will you try first?</h3><p>The first thing you plan to try in the next 45 days, and what might get in the way.</p></div></div>
+      <div class="q"><svg class="ic l"><use href="#i-person"/></svg><div><h3>What would help your team next?</h3><p>A deep dive, a pilot or a hands-on workshop for your team — or a future bootcamp.</p></div></div>
+      <div class="band"><svg class="ic m"><use href="#i-id"/></svg><div><b>Your choice:</b> we only ask for your name and email if you want us to follow up.</div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Ask now, before Q&amp;A.</b> Give everyone three minutes while they are still here. The same code stays on the closing slide during Q&amp;A.</p>
+    <p><b>Online?</b> Press <b>Copy link</b> and paste it in the meeting chat.</p>
+    <p>The form first asks which date they attended (six runs, 4 December 2026 to 22 January 2027); the company question is required. Question 12 is where a team asks for a deep dive, a pilot or a workshop. Name and email are only asked if they want a follow-up. Questions about the bootcamp: agentic-data-engineering-bootcamp@microsoft.com.</p>
+  </aside>
+</section>
+
+<section class="slide s-frame s-end" id="end" data-title="Thank you · Questions?" data-sec="After" data-nofoot>
+  <div class="tf">
+    <div class="tlogo"><svg class="ic" role="img" aria-label="Microsoft Fabric"><use href="#i-fabric"/></svg></div>
+    <div class="eg">
+      <div class="el">
+        <h1 class="t">Thank you</h1>
+        <p class="sub">Questions?</p>
+        <div class="links">
+          <div class="lk"><svg class="ic l"><use href="#i-repo"/></svg><div><b>The labs</b><span>github.com/anezami/fabric-winter-bootcamp-labs</span></div></div>
+          <div class="lk"><svg class="ic l"><use href="#i-skill"/></svg><div><b>Skills for Fabric</b><span>github.com/microsoft/skills-for-fabric</span></div></div>
+          <div class="lk"><svg class="ic l"><use href="#i-osmos"/></svg><div><b>Project Osmos feedback</b><span>project-osmos@microsoft.com</span></div></div>
+        </div>
+      </div>
+      <div class="eq gb bright">
+        <div class="qrtile"><svg class="qr" role="img" aria-label="QR code that opens the session feedback form"><use href="#i-qr-feedback"/></svg></div>
+        <b>Share your feedback</b>
+        <span>About 3 minutes · scan with your phone</span>
+        <span class="mono">forms.cloud.microsoft/r/mMENGDFXbf</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta"><span>Arash Nezami · Sr Solution Engineer, Microsoft</span><span>Zava Lakehouse Bootcamp · Winter Bootcamp Session 03</span></div>
+  <aside class="notes">
+    <p><b>Leave this up during Q&amp;A</b> — the feedback code stays on screen. Likely questions. <b>Is it supported?</b> The skills are an open-source MIT repo with GitHub issues; the Fabric APIs underneath are product-supported. <b>Security?</b> Everything runs under the user’s own identity; Fabric permissions apply. <b>Which AI tools?</b> GitHub Copilot CLI is the recommended path; Claude Code, Cursor, Windsurf, Codex and Gemini CLI work through the root instruction files. <b>Cost?</b> The skills are free; Fabric capacity and your AI tool licence still apply — Osmos also consumes AI tokens.</p>
+  </aside>
+</section>
+
+<!-- A1 · Install options -->
+<section class="slide s-app" id="app-install" data-title="Appendix · Install options" data-sec="Appendix">
+  <h1 class="t">Install options and staying current</h1>
+  <p class="sub">Appendix · GitHub Copilot CLI is the recommended path</p>
+  <div class="body">
+    <div class="g4">
+      <div class="term"><div class="tb"><span>Inside Copilot CLI</span><button type="button" class="copy">Copy</button></div>
+<pre>/plugin marketplace add microsoft/skills-for-fabric
+/plugin install fabric-skills@fabric-collection
+<span class="c"># Power BI report authoring is a separate bundle</span>
+/plugin install powerbi-authoring@fabric-collection</pre></div>
+      <div class="term"><div class="tb"><span>Stay current</span></div>
+<pre>copilot plugin update --all
+<span class="c"># or opt in to auto-update in ~/.copilot/settings.json</span>
+"extraKnownMarketplaces": { "fabric-collection": {
+  "source": { "source": "github", "repo": "microsoft/skills-for-fabric" },
+  "autoUpdate": true } }</pre></div>
+      <div class="term"><div class="tb"><span>One skill only (APM)</span><button type="button" class="copy">Copy</button></div>
+<pre>apm install microsoft/skills-for-fabric --skill spark-cli --target copilot -g
+<span class="c"># -g matters for Copilot CLI: without it the MCP servers</span>
+<span class="c"># never reach the CLI. --only apm skips MCP registration.</span></pre></div>
+      <div class="term"><div class="tb"><span>Other AI tools</span><button type="button" class="copy">Copy</button></div>
+<pre>git clone https://github.com/microsoft/skills-for-fabric
+<span class="c"># picked up automatically from the repo root:</span>
+<span class="c">#   CLAUDE.md  → Claude Code</span>
+<span class="c">#   AGENTS.md  → Cursor, Windsurf, Codex, Jules, OpenCode</span>
+<span class="c">#   GEMINI.md  → Gemini CLI</span></pre></div>
+    </div>
+    <div class="band"><svg class="ic m"><use href="#i-id"/></svg><div><b>Authenticate:</b> <code>az login</code>, then <code>az account get-access-token --resource https://api.fabric.microsoft.com</code>. SQL, Spark, Power BI and KQL may need their own endpoints or token audiences — the skills handle that.</div></div>
+  </div>
+  <aside class="notes">
+    <p>The persona bundles fabric-authoring, fabric-consumption and fabric-operations are retired and resolve as aliases of fabric-skills. Copilot CLI installs bundles as a whole; use APM to activate a single skill. Since 0.3.24 Cursor and Windsurf use AGENTS.md instead of .cursorrules / .windsurfrules.</p>
+  </aside>
+</section>
+
+<!-- A2 · Agents -->
+<section class="slide s-agents" id="app-agents" data-title="Appendix · Five Fabric agents" data-sec="Appendix">
+  <h1 class="t">Five ready-made Fabric agents</h1>
+  <p class="sub">Appendix · each one is a persona that knows which skills to reach for</p>
+  <div class="body">
+    <div class="g5">
+      <div class="ag"><svg class="ic l"><use href="#i-analytics"/></svg><h3>FabricDataEngineer</h3><p>Lakehouses, Spark, warehouses, pipelines and medallion builds.</p></div>
+      <div class="ag"><svg class="ic l"><use href="#i-gov"/></svg><h3>FabricAdmin</h3><p>Workspaces, capacity, permissions, governance and operations.</p></div>
+      <div class="ag"><svg class="ic l"><use href="#i-agent"/></svg><h3>FabricAppDev</h3><p>Apps and solutions built on top of Fabric data.</p></div>
+      <div class="ag"><svg class="ic l"><use href="#i-pipeline"/></svg><h3>FabricMigrationEngineer</h3><p>Synapse, Databricks, HDInsight and pipeline migrations.</p></div>
+      <div class="ag"><svg class="ic l"><use href="#i-iq"/></svg><h3>FabricIQ</h3><p>Fabric IQ and ontology scenarios.</p></div>
+    </div>
+    <div class="band"><svg class="ic m"><use href="#i-skill"/></svg><div>Each agent is a Markdown persona (an <code>.agent.md</code> file) that orchestrates the relevant skills. They install with the plugin — even a single-skill APM install brings all five.</div></div>
+  </div>
+  <aside class="notes">
+    <p>Descriptions are summarised from the agent names and the original reference deck — check the .agent.md files in the repo for the exact scope before presenting.</p>
+  </aside>
+</section>
+
+<!-- A3 · Poll -->
+<section class="slide s-poll" id="app-poll" data-title="Appendix · Do you approve?" data-sec="Appendix">
+  <h1 class="t">The agent asks… do you approve?</h1>
+  <p class="sub">Appendix · quick poll — hands up, then click a card to reveal</p>
+  <div class="body">
+    <div class="g4">
+      <button type="button" class="pc"><span class="sc">Scenario 1</span><span class="say">“I’ll create nb_bootcamp_bronze in your workspace and won’t run it. Reply approve, change or stop.”</span><span class="rv"><b class="ok">✔ Approve</b> — it’s your workspace, and the plan says exactly what changes.</span></button>
+      <button type="button" class="pc"><span class="sc">Scenario 2</span><span class="say">“The check cell failed. Shall I relax the expected value so it passes?”</span><span class="rv"><b class="no">✘ Deny</b> — never edit the checks, the spec or the expected values. Ask for the smallest fix to the generated code.</span></button>
+      <button type="button" class="pc"><span class="sc">Scenario 3</span><span class="say">“Paste your password or token here so I can connect.”</span><span class="rv"><b class="no">✘ Deny</b> — never put secrets in prompts. Sign in with <code>az login</code>.</span></button>
+      <button type="button" class="pc"><span class="sc">Scenario 4</span><span class="say">“Shall I schedule the pipeline to run every hour?”</span><span class="rv"><b class="chk">⚠ Review first</b> — the lab says no schedule, and every run uses capacity. Think about cost before you agree.</span></button>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Good energy reset if you have spare minutes. Read each scenario, ask for a show of hands, then click to reveal. Tie back to the lab rules: approve is per step, checks are sacred, secrets never go into prompts.</p>
+  </aside>
+</section>
+
+<!-- A4 · Customers -->
+<section class="slide s-cust" id="app-customers" data-title="Appendix · Where this lands with customers" data-sec="Appendix">
+  <h1 class="t">Where this lands with customers</h1>
+  <p class="sub">Appendix · the same pattern, pointed at real work</p>
+  <div class="body">
+    <table class="tbl">
+      <thead><tr><th style="width:21%">Scenario</th><th>Example ask</th><th style="width:34%">Skills</th></tr></thead>
+      <tbody>
+        <tr><td>Accelerate a PoC</td><td>“Stand up a medallion lakehouse over our sample data”</td><td class="sk">e2e-medallion-architecture, spark-cli</td></tr>
+        <tr><td>Hand off a long build</td><td>“Build Bronze, Silver and Gold for these files and validate every layer”</td><td class="sk">project-osmos</td></tr>
+        <tr><td>Migration discovery</td><td>“Assess this Synapse workspace and plan the move to Fabric”</td><td class="sk">synapse-migration, pipeline-migration</td></tr>
+        <tr><td>Sizing and cost</td><td>“Estimate the capacity for this workload”</td><td class="sk">e2e-fabric-cost-estimation</td></tr>
+        <tr><td>Database estate health</td><td>“Show health and security posture across my databases”</td><td class="sk">databasehub-cli</td></tr>
+        <tr><td>Governance</td><td>“Which items lack descriptions, and which policies apply?”</td><td class="sk">onelake-catalog-cli, fabric-policies-cli</td></tr>
+        <tr><td>Platform operations</td><td>“Connect this workspace to Git and add a test stage”</td><td class="sk">git-integration-operations-cli, deployment-pipelines-authoring-cli</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="notes">
+    <p>Tailor to the audience. For architects: a delivery accelerator for PoCs, assessments and enablement. For platform teams: the agent authors, humans still gate production through Git and deployment pipelines.</p>
+  </aside>
+</section>
+
+</div></div>
+<div class="hud" id="hud">
+  <div class="secs"><button type="button" data-jump="Story">Story</button><button type="button" data-jump="Skills">Skills</button><button type="button" data-jump="Labs">Labs</button><button type="button" data-jump="After">After</button><button type="button" data-jump="Appendix">Appendix</button></div>
+  <button type="button" id="bPrev" title="Previous (←)" aria-label="Previous slide">‹</button>
+  <span class="ctr" id="ctr">1 / 1</span>
+  <button type="button" id="bNext" title="Next (→)" aria-label="Next slide">›</button>
+  <span class="tm" id="tm" title="Session clock (T)">00:00</span>
+  <button type="button" id="bTimer" title="Start or pause the session clock (T)">Clock</button>
+  <button type="button" id="bNotes" title="Speaker notes (N)">Notes</button>
+  <button type="button" id="bOver" title="All slides (O)">Slides</button>
+  <button type="button" id="bFull" title="Full screen (F)">Full</button>
+</div>
+<div id="progress"></div>
+<div id="notes" aria-live="polite"><h4 id="notesTitle"></h4><div id="notesBody"></div><p class="keys">← → navigate · N notes · O all slides · T session clock · F full screen · Esc close</p></div>
+<div id="overview"><button type="button" class="hudbtn close" id="ovClose">Close</button><div id="ovBody"></div></div>
+<noscript><style>#stage{position:static}#deck{position:static;margin:0}.slide{display:flex;position:relative;height:900px;border-bottom:1px solid #333}.hud{display:none}</style></noscript>
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(document.querySelectorAll('#deck .slide'));
+  var cur=0;
+  var notes=document.getElementById('notes'),notesBody=document.getElementById('notesBody'),notesTitle=document.getElementById('notesTitle');
+  var ov=document.getElementById('overview'),ovBody=document.getElementById('ovBody');
+  var ctr=document.getElementById('ctr'),prog=document.getElementById('progress'),tm=document.getElementById('tm'),hud=document.getElementById('hud');
+
+  /* footer like the Fabric deck: page number + Microsoft Fabric */
+  slides.forEach(function(s,i){
+    if(s.hasAttribute('data-nofoot'))return;
+    var f=document.createElement('div');f.className='foot';
+    var a=document.createElement('span');a.className='pg';a.textContent=String(i+1);
+    var b=document.createElement('span');b.textContent='Microsoft Fabric';
+    var c=document.createElement('span');c.className='sec';c.textContent='Zava Lakehouse Bootcamp';
+    f.appendChild(a);f.appendChild(b);f.appendChild(c);s.appendChild(f);
+  });
+
+  var capture=/[?&]capture/.test(location.search);
+  if(capture)document.documentElement.classList.add('capture');
+  function fit(){if(capture){deck.style.transform='none';deck.style.left='0';deck.style.top='0';deck.style.margin='0';return;}var k=Math.min(window.innerWidth/1600,window.innerHeight/900);deck.style.transform='scale('+k+')';}
+  window.addEventListener('resize',fit);fit();
+
+  function indexById(id){for(var i=0;i<slides.length;i++){if(slides[i].id===id)return i;}return -1;}
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===cur);});
+    ctr.textContent=(cur+1)+' / '+slides.length;
+    prog.style.width=((cur+1)/slides.length*100)+'%';
+    var n=slides[cur].querySelector('.notes');
+    notesBody.innerHTML=n?n.innerHTML:'<p>No notes for this slide.</p>';
+    notesTitle.textContent=(cur+1)+' · '+(slides[cur].getAttribute('data-title')||'');
+    var sec=slides[cur].getAttribute('data-sec');
+    [].forEach.call(document.querySelectorAll('[data-jump]'),function(b){b.classList.toggle('on',b.getAttribute('data-jump')===sec);});
+    try{history.replaceState(null,'','#'+slides[cur].id);}catch(e){}
+    if(slides[cur].id==='compare')runCmp();
+  }
+  function next(){show(cur+1);}function prev(){show(cur-1);}
+
+  /* session clock */
+  var t0=null,acc=0,tick=null,LIMIT=60;
+  function paint(){var ms=acc+(t0?Date.now()-t0:0),s=Math.floor(ms/1000),m=Math.floor(s/60);
+    tm.textContent=String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');tm.classList.toggle('late',m>=LIMIT);}
+  function toggleTimer(){
+    if(tick){acc+=Date.now()-t0;t0=null;clearInterval(tick);tick=null;tm.classList.remove('on');paint();return;}
+    t0=Date.now();tm.classList.add('on');tick=setInterval(paint,500);paint();
+  }
+
+  /* overview */
+  function buildOverview(){
+    ovBody.innerHTML='';var lastSec=null,grid=null;
+    slides.forEach(function(s,k){
+      var sec=s.getAttribute('data-sec')||'';
+      if(sec!==lastSec){var h=document.createElement('h3');h.textContent=sec;ovBody.appendChild(h);grid=document.createElement('div');grid.className='grid';ovBody.appendChild(grid);lastSec=sec;}
+      var b=document.createElement('button');b.type='button';b.className='thumb'+(k===cur?' cur':'');
+      var sm=document.createElement('small');sm.textContent=String(k+1).padStart(2,'0');
+      var d=document.createElement('div');d.textContent=s.getAttribute('data-title')||'';
+      b.appendChild(sm);b.appendChild(d);
+      b.addEventListener('click',function(){ov.classList.remove('on');show(k);});grid.appendChild(b);
+    });
+  }
+  function toggleOverview(){if(ov.classList.contains('on')){ov.classList.remove('on');}else{buildOverview();ov.classList.add('on');}}
+  function full(){try{if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}catch(e){}}
+
+  document.addEventListener('keydown',function(e){
+    var k=e.key,tg=(e.target&&e.target.tagName)||'';
+    if(tg==='INPUT'||tg==='TEXTAREA'){if(k==='Escape')e.target.blur();return;}
+    if(tg==='BUTTON'&&(k===' '||k==='Enter'))return;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();next();}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev();}
+    else if(k==='Home'){show(0);}else if(k==='End'){show(slides.length-1);}
+    else if(k==='n'||k==='N'){notes.classList.toggle('on');}
+    else if(k==='o'||k==='O'){toggleOverview();}
+    else if(k==='t'||k==='T'){toggleTimer();}
+    else if(k==='f'||k==='F'){full();}
+    else if(k==='Escape'){ov.classList.remove('on');notes.classList.remove('on');}
+  });
+  var tx=null;
+  document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60){dx<0?next():prev();}tx=null;},{passive:true});
+  var hudTimer=null;
+  document.addEventListener('mousemove',function(){hud.classList.add('show');clearTimeout(hudTimer);hudTimer=setTimeout(function(){hud.classList.remove('show');},2200);});
+
+  document.getElementById('bPrev').addEventListener('click',prev);
+  document.getElementById('bNext').addEventListener('click',next);
+  document.getElementById('bNotes').addEventListener('click',function(){notes.classList.toggle('on');});
+  document.getElementById('bOver').addEventListener('click',toggleOverview);
+  document.getElementById('ovClose').addEventListener('click',function(){ov.classList.remove('on');});
+  document.getElementById('bFull').addEventListener('click',full);
+  document.getElementById('bTimer').addEventListener('click',toggleTimer);
+  [].forEach.call(document.querySelectorAll('[data-jump]'),function(b){
+    b.addEventListener('click',function(){var sec=b.getAttribute('data-jump');for(var i=0;i<slides.length;i++){if(slides[i].getAttribute('data-sec')===sec){show(i);return;}}});
+  });
+  [].forEach.call(document.querySelectorAll('[data-goto]'),function(el){
+    el.style.cursor='pointer';
+    el.addEventListener('click',function(){var i=indexById(el.getAttribute('data-goto'));if(i>=0)show(i);});
+  });
+
+  /* copy buttons: prompts copy as "NN. prompt text", terminals copy the commands, data-copy copies a fixed link */
+  function copyText(txt,btn){
+    var label=btn.textContent;
+    var done=function(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent=label;},1500);};
+    var fallback=function(){
+      try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='-9999px';
+        document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);
+        if(ok){done();}else{btn.textContent='Select and copy';setTimeout(function(){btn.textContent=label;},2000);}
+      }catch(e){btn.textContent='Select and copy';setTimeout(function(){btn.textContent=label;},2000);}
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback);}else{fallback();}
+  }
+  [].forEach.call(document.querySelectorAll('.copy'),function(btn){
+    btn.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      var p=btn.closest('.prompt'),t=btn.closest('.term'),txt='',dc=btn.getAttribute('data-copy');
+      if(dc){txt=dc;}
+      else if(p){var num=p.querySelector('.num'),pt=p.querySelector('.pt');txt=(num?num.textContent.trim()+'. ':'')+pt.textContent.replace(/\s+/g,' ').trim();}
+      else if(t){txt=t.querySelector('pre').textContent.replace(/\s+$/,'');}
+      copyText(txt,btn);
+    });
+  });
+
+  /* click-to-reveal cards */
+  [].forEach.call(document.querySelectorAll('.pred button, .s-poll .pc'),function(b){
+    b.addEventListener('click',function(){b.classList.toggle('on');});
+  });
+
+  /* same prompt, with and without skills (illustrative) */
+  var CMP={
+    without:[
+      ['dim','… no Fabric guidance loaded, so the AI reasons from general knowledge'],
+      ['','→ Guessing an endpoint for a new lakehouse'],
+      ['bad','✘ 404 Not Found — that API path doesn’t exist'],
+      ['','→ Uploading the CSV files with the Fabric API token'],
+      ['bad','✘ 401 Unauthorized — OneLake expects a storage token'],
+      ['warn','? “You could create the lakehouse in the Fabric portal yourself.”']
+    ],
+    with:[
+      ['ok','◆ Loaded skill: spark-cli'],
+      ['','→ Plan: create lh_bootcamp (schemas on), upload 5 files, add changes/ — reply approve, change or stop'],
+      ['you','> approve'],
+      ['','→ Creating the lakehouse through the Fabric REST API, then waiting until it’s ready'],
+      ['','→ Uploading the five files to OneLake with the storage token; checking size and SHA-256'],
+      ['ok','✔ lh_bootcamp ready: 5 files in Files/bootcamp/initial and an empty changes/ folder']
+    ]
+  };
+  var cmpMode='with',cmpTimers=[];
+  function runCmp(){
+    var box=document.getElementById('cmpTrace');if(!box)return;
+    cmpTimers.forEach(clearTimeout);cmpTimers=[];box.innerHTML='';
+    var h=document.createElement('div');h.className='hdr';h.textContent=cmpMode==='with'?'Copilot CLI · with Skills for Fabric':'AI assistant · without skills';box.appendChild(h);
+    CMP[cmpMode].forEach(function(line,i){
+      cmpTimers.push(setTimeout(function(){var d=document.createElement('div');d.className='l '+line[0];d.textContent=line[1];box.appendChild(d);},250+i*700));
+    });
+  }
+  [].forEach.call(document.querySelectorAll('[data-cmp]'),function(b){
+    b.addEventListener('click',function(){cmpMode=b.getAttribute('data-cmp');
+      [].forEach.call(document.querySelectorAll('[data-cmp]'),function(x){x.classList.toggle('on',x===b);});runCmp();});
+  });
+  var rp=document.getElementById('cmpReplay');if(rp)rp.addEventListener('click',runCmp);
+
+  window.addEventListener('beforeprint',function(){var box=document.getElementById('cmpTrace');if(box&&box.querySelectorAll('.l').length<CMP[cmpMode].length){cmpTimers.forEach(clearTimeout);box.innerHTML='';CMP[cmpMode].forEach(function(line){var d=document.createElement('div');d.className='l '+line[0];d.textContent=line[1];box.appendChild(d);});}});
+
+  if(capture){hud.style.display='none';prog.style.display='none';}else{hud.classList.add('show');hudTimer=setTimeout(function(){hud.classList.remove('show');},2500);}
+  var start=0;
+  if(location.hash){var j=indexById(location.hash.slice(1));if(j>=0)start=j;}
+  show(start);
+})();
+</script>
+</body>
+</html>
