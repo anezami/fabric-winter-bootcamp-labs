@@ -15,10 +15,10 @@ Paste the prompts one at a time. After each plan, reply `approve`, `change: <wha
 ### Build the lake views (07)
 
 ```text
-07. Build the notebook nb_bootcamp_mlv with two materialized lake views on Silver: daily sales per date, store and channel, and the current version of every customer. Add quality rules that stop the refresh when data looks wrong. Show me the plan and the code first. Don't run it.
+07. Build the notebook nb_bootcamp_mlv with two materialized lake views on Silver: daily sales per date, store and channel, and the current version of every customer. Add quality rules that stop the refresh when data looks wrong. Show me only the plan, not the code. Don't run it.
 ```
 
-Reply `approve`. Open `nb_bootcamp_mlv`, pick your existing high concurrency session and select **Run all**. Check the output under the last cell.
+Reply `approve`; Copilot can prepare the lake views notebook while Gold runs. Once Gold shows PASS, open `nb_bootcamp_mlv`, pick your existing high concurrency session and select **Run all**. Check the output under the last cell.
 
 ### Build the pipeline (08)
 

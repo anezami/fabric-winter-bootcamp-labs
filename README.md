@@ -4,13 +4,7 @@ Build a Microsoft Fabric lakehouse with GitHub Copilot: a 15-minute introduction
 
 You don't write the code yourself. You describe each step in plain language, GitHub Copilot proposes a plan and writes the code, you approve it, Fabric runs it, and built-in checks confirm the result.
 
-```mermaid
-flowchart LR
-    A[CSV files] --> B[Bronze: keep the receipts]
-    B --> C[Silver: dated address book]
-    C --> D[Gold: sales matched to the right version]
-    D --> E[Lake views: always-fresh summaries]
-```
+![Winter illustration of Chloe moving from Utrecht (Plus) to Amsterdam (Premium), carrying her indoor planter.](assets/chloe-winter-move.png)
 
 ## The story: Chloe moved, but her purchase didn't
 
@@ -63,7 +57,7 @@ The sales total stays the same. The move changes who Chloe is today, not what sh
 | 02 | [Silver: keep every customer version](challenges/challenge-02.md) | 7 min | The Silver notebook with customer history |
 | 03 | [Gold: link each sale to the right customer version](challenges/challenge-03.md) | 8 min | The Gold star schema |
 | 04 | [Chloe moves: lake views and the November change](challenges/challenge-04.md) | 17 min | Two lake views, the pipeline and Chloe's move |
-| 05 | [Optional: Project Osmos](challenges/challenge-05.md) | After the session | The same build in a separate lakehouse, by one agent task |
+| 05 | [Optional: Project Osmos](challenges/challenge-05.md) | After the session | A separate lakehouse, notebooks and a pipeline that applies Chloe's move |
 | 06 | [Optional: Semantic model and Fabric IQ](challenges/challenge-06.md) | After the session | A semantic model you can ask questions |
 
 ## What you need
@@ -77,9 +71,9 @@ Everything else is installed in Challenge 00.
 ## How each challenge works
 
 1. **Paste a prompt.** Copy one numbered prompt from the challenge page into Copilot.
-2. **Copilot shows a plan.** It says in plain words what it will read, create or change, and how you'll check it. Then it waits.
+2. **Copilot shows only a plan.** It says in plain words what it will read, create or change, and how you'll check it. Notebook code goes in the notebook, not the chat or console. Then it waits.
 3. **You reply.** Use one of the three replies below.
-4. **You run it in Fabric.** Copilot gives you a link. Open the notebook and select **Run all**.
+4. **You run it in Fabric.** Copilot gives you a link. Once the previous layer has passed, open the notebook and select **Run all**.
 5. **You check the PASS lines.** They appear under the last cell of the notebook.
 
 | Reply | What happens |
@@ -88,11 +82,14 @@ Everything else is installed in Challenge 00.
 | `change: <what>` | Copilot updates the plan and shows it again. |
 | `stop` | Copilot does nothing and waits for your next prompt. |
 
+In the optional Osmos challenge, one approval also covers its notebook runs, change-file upload and pipeline run.
+
 ## Good to know
 
 - Work only in your own workspace.
 - Never paste passwords or tokens into the chat.
 - Paste one prompt at a time and wait for Copilot to finish.
+- While a notebook runs, you can ask Copilot to prepare and save the next one. Wait for the previous notebook's PASS lines before running it.
 - The first Spark start can take a few minutes. Later notebooks reuse the same session, so they start right away. The pipeline in Challenge 04 starts fresh compute and takes 10 to 20 minutes.
 - Falling behind is fine: finish the remaining challenges after the session.
 

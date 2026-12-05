@@ -23,12 +23,12 @@ Copilot shows the lakehouse and files it will create. Reply `approve`. In Fabric
 ### Build Bronze (04)
 
 ```text
-04. Build the Bronze notebook nb_bootcamp_bronze. Load the five CSV files into Bronze tables exactly as they arrive (every value stays text) and add three audit columns: load time, source file and batch ID. Show me the plan and the code first. Don't run it.
+04. Build the Bronze notebook nb_bootcamp_bronze. Load the five CSV files into Bronze tables exactly as they arrive (every value stays text) and add three audit columns: load time, source file and batch ID. Show me only the plan, not the code. Don't run it.
 ```
 
 Reply `approve`. Copilot saves the notebook and gives its link. Open it, start a **New high concurrency session** from the **Run** tab's session dropdown, then select **Run all**.
 
-> 💡 **While you wait:** the first Spark start can take a few minutes. Bronze is the receipts drawer, so you can always go back to the original files.
+> 💡 **While you wait:** the first Spark start can take a few minutes. You can paste prompt 05 to prepare Silver now; wait for Bronze's PASS lines before running Silver.
 
 ## Success criteria
 

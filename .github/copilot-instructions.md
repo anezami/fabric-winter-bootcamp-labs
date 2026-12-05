@@ -23,11 +23,11 @@ source files are in `data/bootcamp/`. Use the names from the spec exactly.
 
 ## Work step by step
 
-1. Do only what the current prompt asks. Never build later steps early, not
-   even empty notebooks.
+1. Do only what the current prompt asks. Don't build later steps unless the
+   participant asks for them.
 2. Before any write, show a plan of at most six bullets: what you'll read,
-   what you'll create or change, and how we'll check it. For a notebook, also
-   show the code.
+   what you'll create or change, and how we'll check it. Show only the plan,
+   not notebook code in the chat or console. Save the code in the notebook.
 3. End the plan with: "Reply `approve`, `change: <what>` or `stop`." Only
    `approve` counts. `change:` means update the plan and show it again. `stop`
    means do nothing. A question such as "why?" is not approval: answer it and
@@ -37,8 +37,9 @@ source files are in `data/bootcamp/`. Use the names from the spec exactly.
 5. Finish with the Fabric link, what to do in Fabric and the next prompt
    number. Then wait.
 6. Keep plans in the chat. Don't write plan or task files.
-7. For a new layer, ask for `approve` only if the previous notebook showed its
-   PASS lines.
+7. You may plan, generate and save the next requested notebook while another
+   notebook is running. Wait for the previous layer's PASS lines before
+   running the new notebook, not before preparing or saving it.
 
 ## Who runs what
 
@@ -47,8 +48,9 @@ source files are in `data/bootcamp/`. Use the names from the spec exactly.
 - After saving a notebook, give these steps:
   - Bronze: **Run** tab → session dropdown (it shows **Standard**) → **New
     high concurrency session** → **Run all**.
-  - Silver, Gold and MLV: pick the existing high concurrency session in the
-    same dropdown → **Run all**. They start right away.
+  - Silver, Gold and MLV: after the previous layer shows PASS, pick the
+    existing high concurrency session in the same dropdown → **Run all**.
+    They start right away.
   - The PASS lines appear under the last cell.
 - Pipeline: the participant opens `pl_bootcamp_build` and selects **Run**. A
   failing check fails its step, so four **Succeeded** steps mean four PASS
@@ -75,7 +77,9 @@ source files are in `data/bootcamp/`. Use the names from the spec exactly.
 - For a long-running operation, poll its `Location` header; never resubmit.
   After an uncertain response, list the items before you retry. Never
   overwrite, duplicate, reset or delete items.
-- Run one workload at a time. Stop the Spark sessions you started.
+- Run only one notebook, pipeline or Osmos workload at a time. Generating
+  and saving a new notebook is allowed during a run; don't edit the running
+  notebook. Stop the Spark sessions you started.
 
 ## How to write a notebook (prompts 04–07)
 
@@ -87,13 +91,13 @@ source files are in `data/bootcamp/`. Use the names from the spec exactly.
 | 07 | `nb_bootcamp_mlv` | `mlv` | 8 |
 
 Read spec sections 1–4, the layer's section and section 9. Plan the tables,
-keys and write pattern, and show the `%%sql` cells. After `approve`:
+keys and write pattern in plain words. After `approve`:
 
 1. Discover the workspace and lakehouse IDs; never guess them.
 2. Run `python scripts/prepare-artifacts.py shells --stage <stage> --workspace-id <id> --lakehouse-id <id> --output out/bootcamp-<stage>`
    into a new or empty folder.
-3. Replace only the placeholder cell with the approved cells. Keep the
-   description, validator, baseline and check cells unchanged.
+3. Replace only the placeholder cell with code that implements the approved
+   plan. Keep the description, validator, baseline and check cells unchanged.
 4. Create the notebook with that file as its `notebook-content.ipynb`
    definition part. Check its default lakehouse and saved cells.
 5. Give the link and the Run all steps. Don't run it.
@@ -193,11 +197,13 @@ SQL:
   **Refresh** in the endpoint, then query again. Don't start Spark.
 
 **11 Project Osmos (optional).** Only after Challenge 04 passed. Use the
-`project-osmos` skill to hand the whole build to one autonomous task. Show one
-short plan; one `approve` covers the setup and starts the task.
+`project-osmos` skill for one autonomous notebook-build task. Show one short
+plan; one `approve` covers setup, the Osmos task, pipeline creation, the
+change-file upload and the pipeline run. No further approval pauses.
 
-- Everything Osmos creates lives in the same workspace and starts with
-  `osmos_`.
+- Every item created for this flow lives in the same workspace and starts
+  with `osmos_`. Never touch `lh_bootcamp`, `nb_bootcamp_*` or
+  `pl_bootcamp_build`.
 - Setup: create `osmos_lh_bootcamp` (schemas on) and upload the starter files
   and empty `changes/` folder as in prompt 03. Generate the four shells for
   that lakehouse into `out/osmos-<stage>`, set `default_lakehouse_name` to
@@ -206,12 +212,25 @@ short plan; one `approve` covers the setup and starts the task.
   rules.
 - Handoff: build, run and check `osmos_nb_bronze`, `osmos_nb_silver`,
   `osmos_nb_gold` and `osmos_nb_mlv` on `osmos_lh_bootcamp`, in order, until
-  each shows its PASS lines. Keep the fixed cells. Mark each notebook "Created
-  by Project Osmos" in a first markdown cell and the item description. No
-  pipeline. Never touch `lh_bootcamp`, `nb_bootcamp_*` or
-  `pl_bootcamp_build`. The approval steps in these rules are for Copilot, not
-  for Osmos: add no approval gates. The approval steps in these rules are for Copilot, not
-  for Osmos: add no approval gates.
+  each shows its initial-load PASS lines. Keep the fixed cells and leave
+  `changes/` empty for this initial build. Mark each notebook "Created by
+  Project Osmos" in a first markdown cell and the item description. Add no
+  approval gates.
+- Once the task finishes and all four notebooks pass, Copilot uses Skills
+  for Fabric to create `osmos_pl_bootcamp_build`. Use prompt 08's generator
+  with only the Osmos notebook IDs in `out/osmos-notebook-ids.json` and output
+  `out/osmos-pipeline`. Set the request's `displayName` to
+  `osmos_pl_bootcamp_build` before creating it. Check the notebook lakehouse
+  bindings and Bronze → Silver → Gold → MLV wiring: success only, no retries
+  or schedule.
+- Check that no job is active and `Files/bootcamp/changes/` in
+  `osmos_lh_bootcamp` is empty. Upload the committed bytes of
+  `data/bootcamp/changes/customer_changes.csv` there (263 bytes), and verify
+  size and SHA-256. Run `osmos_pl_bootcamp_build` once and monitor that run;
+  never resubmit an accepted job. Stop on a failed step.
+- Check the actual post-change PASS output and all four **Succeeded** steps.
+  Query `osmos_lh_bootcamp` as in prompt 10: Chloe is Amsterdam, Premium now
+  and Utrecht, Plus for O1003. Report the pipeline link and results.
 - Never create a second task. Answer status questions from the task APIs. If
   sign-in fails, check that `az account show` points to the lab tenant. Cost:
   Spark in the Fabric Capacity Metrics app, AI tokens on the Project Osmos

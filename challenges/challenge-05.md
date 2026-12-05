@@ -6,7 +6,7 @@
 
 ## Goal
 
-Hand one goal to Project Osmos and let it build the Bronze, Silver, Gold and lake view notebooks on its own, in the same workspace as your own build. Every item it creates starts with `osmos_`, so you can tell them apart: the lakehouse `osmos_lh_bootcamp` and the notebooks `osmos_nb_bronze`, `osmos_nb_silver`, `osmos_nb_gold` and `osmos_nb_mlv`. Osmos plans, writes and runs the code autonomously; you only start it and look at the result. Your own `lh_bootcamp` and notebooks stay untouched.
+Let Project Osmos build and run the Bronze, Silver, Gold and lake view notebooks, then let Copilot create a pipeline and apply Chloe's move. Everything stays in the same workspace as your own build, with the `osmos_` prefix: `osmos_lh_bootcamp`, the four `osmos_nb_*` notebooks and `osmos_pl_bootcamp_build`. You approve the whole flow once. Your own lakehouse, notebooks and pipeline stay untouched.
 
 **You need:**
 
@@ -21,21 +21,23 @@ Paste the prompt, then reply `approve`, `change: <what>` or `stop` to the plan.
 ### Let Osmos build it (11)
 
 ```text
-11. Use Project Osmos to build the Bronze, Silver, Gold and MLV notebooks on its own, in the same workspace "<workspace name>". Start the name of every item it creates with osmos_: the lakehouse osmos_lh_bootcamp and the notebooks osmos_nb_bronze, osmos_nb_silver, osmos_nb_gold and osmos_nb_mlv. Leave my own items alone.
+11. Use Project Osmos to build and run Bronze, Silver, Gold and MLV in the same workspace "<workspace name>", using osmos_lh_bootcamp and notebooks osmos_nb_bronze, osmos_nb_silver, osmos_nb_gold and osmos_nb_mlv. Once all four pass, create osmos_pl_bootcamp_build to run them in that order. Upload the November customer_changes.csv to Files/bootcamp/changes/ in osmos_lh_bootcamp, then run the pipeline and check Chloe's current and historical details. Use osmos_ for every new item and leave my original items alone. Show only the plan first; one approval covers the whole flow.
 ```
 
-Reply `approve` once. Copilot creates `osmos_lh_bootcamp` with the same starter files, starts one Osmos task and gives you a link to follow it in Fabric. Osmos works on its own, so you don't approve each layer. Ask Copilot "How is my Osmos task doing?" at any time.
+Reply `approve` once. Copilot creates `osmos_lh_bootcamp` with the same starter files, starts one Osmos task and gives you a link to follow it in Fabric. Once the notebooks pass and the task finishes, Copilot creates the pipeline, uploads the change file, runs the pipeline and checks the result. No more approval pauses. Ask Copilot "How is my Osmos task doing?" at any time.
 
-> ⚠️ Don't run your own notebooks or pipeline while Osmos works: one workload at a time per workspace.
+> ⚠️ Don't run your own notebooks or pipeline while Osmos or its pipeline runs: one workload at a time per workspace. Preparing a new notebook is fine.
 
 > 💡 **Cost:** Osmos keeps Spark and AI agents busy for a while (often more than an hour). Spark compute shows in the Microsoft Fabric Capacity Metrics app, and AI tokens on the Project Osmos consumption page. On a small capacity such as F2, Osmos can be throttled and other work in the same capacity slows down; a larger capacity runs it much more smoothly.
 
 ## Success criteria
 
 - Osmos finishes, and your workspace holds `osmos_lh_bootcamp` and the notebooks `osmos_nb_bronze`, `osmos_nb_silver`, `osmos_nb_gold` and `osmos_nb_mlv`, each marked "Created by Project Osmos" and bound to `osmos_lh_bootcamp`.
-- Each Osmos notebook shows its PASS lines under the last cell.
-- Your own `lh_bootcamp` and `nb_bootcamp_*` notebooks are unchanged.
-- Compare the Osmos notebooks with the ones you built in Challenges 01–04.
+- Each Osmos notebook passes the initial load. After the change file lands, all four steps of `osmos_pl_bootcamp_build` show **Succeeded**, with post-change PASS output.
+- In `osmos_lh_bootcamp`, Chloe is now Amsterdam, Premium, and was Utrecht, Plus for O1003 on 11 October 2026.
+- There are 8 customer versions and 6 current customers; sales stay at 9 lines, 16 units and 516.73.
+- Your own `lh_bootcamp`, `nb_bootcamp_*` notebooks and `pl_bootcamp_build` are unchanged.
+- Compare the Osmos notebooks and pipeline with the ones you built in Challenges 01–04.
 
 ## Learning resources
 

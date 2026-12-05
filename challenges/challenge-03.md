@@ -15,10 +15,10 @@ Paste the prompts one at a time. After each plan, reply `approve`, `change: <wha
 ### Build Gold (06)
 
 ```text
-06. Build the Gold notebook nb_bootcamp_gold: a star schema with one fact row per order line and dimensions for customer, product, store and date. Link every sale to the customer version that was valid on the order date, and read only what changed in Silver. Show me the plan and the code first. Don't run it.
+06. Build the Gold notebook nb_bootcamp_gold: a star schema with one fact row per order line and dimensions for customer, product, store and date. Link every sale to the customer version that was valid on the order date, and read only what changed in Silver. Show me only the plan, not the code. Don't run it.
 ```
 
-Reply `approve`. Open `nb_bootcamp_gold`, pick your existing high concurrency session and select **Run all**.
+Reply `approve`; Copilot can prepare Gold while Silver runs. Once Silver shows PASS, open `nb_bootcamp_gold`, pick your existing high concurrency session and select **Run all**.
 
 > 💡 **While you wait:** the key rule is that a sale belongs to the customer version whose dates include the order date.
 
