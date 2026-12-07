@@ -1,46 +1,48 @@
-# Challenge 05: Optional: Project Osmos
+# Challenge 05: Optional: Materialized lake views
 
 **[Home](../README.md)** - [Previous Challenge](challenge-04.md) - [Next Challenge](challenge-06.md)
 
-> ⏱️ After the session · **Story so far:** Your lakehouse works. Now let one AI agent task build the same thing from scratch, next to yours.
+> ⏱️ After the session · **Story so far:** Chloe is now in Amsterdam, but her October order still belongs to Utrecht. Your core lakehouse already answers both questions.
 
 ## Goal
 
-Let Project Osmos build and run the Bronze, Silver, Gold and lake view notebooks, then let Copilot create a pipeline and apply Chloe's move. Everything stays in the same workspace as your own build, with the `osmos_` prefix: `osmos_lh_bootcamp`, the four `osmos_nb_*` notebooks and `osmos_pl_bootcamp_build`. You approve the whole flow once. Your own lakehouse, notebooks and pipeline stay untouched.
+Add two materialized lake views (MLVs): stored query results you can refresh from the source tables. One summarizes daily sales; the other lists current customers. Built-in quality rules stop a refresh if the results break the rules.
 
-**You need:**
+**You need:** Challenge 04 completed and the schema-enabled `lh_bootcamp` you already created. No other optional challenge is required.
 
-- Challenges 01–04 finished, with all four pipeline steps **Succeeded**.
-- Access to Project Osmos. See [Project Osmos](https://github.com/microsoft/project-osmos) for setup.
-- The Azure CLI signed in with your lab account as the default (`az account show`). Osmos uses that account to sign in.
+## Prompt
 
-## Prompts
-
-Paste the prompt, then reply `approve`, `change: <what>` or `stop` to the plan.
-
-### Let Osmos build it (11)
+### Build the lake views (10)
 
 ```text
-11. Use Project Osmos to build and run Bronze, Silver, Gold and MLV in the same workspace "<workspace name>", using osmos_lh_bootcamp and notebooks osmos_nb_bronze, osmos_nb_silver, osmos_nb_gold and osmos_nb_mlv. Once all four pass, create osmos_pl_bootcamp_build to run them in that order. Upload the November customer_changes.csv to Files/bootcamp/changes/ in osmos_lh_bootcamp, then run the pipeline and check Chloe's current and historical details. Use osmos_ for every new item and leave my original items alone. Show only the plan first; one approval covers the whole flow.
+10. Build the optional notebook nb_bootcamp_mlv with two materialized lake views on the current Silver data: daily sales per date, store and channel, and the current version of every customer. Add quality rules that stop the refresh when data looks wrong. Leave my three-step pipeline unchanged. Show me only the plan, not the code. Don't run it.
 ```
 
-Reply `approve` once. Copilot creates `osmos_lh_bootcamp` with the same starter files, starts one Osmos task and gives you a link to follow it in Fabric. Once the notebooks pass and the task finishes, Copilot creates the pipeline, uploads the change file, runs the pipeline and checks the result. No more approval pauses. Ask Copilot "How is my Osmos task doing?" at any time.
+Reply `approve`, `change: <what>` or `stop`. Copilot saves the notebook and gives you its link.
 
-> ⚠️ Don't run your own notebooks or pipeline while Osmos or its pipeline runs: one workload at a time per workspace. Preparing a new notebook is fine.
+After Challenge 04 passes and no job is running, open `nb_bootcamp_mlv`. In the **Run** tab's session dropdown, pick your existing high concurrency session if it is still available; otherwise select **New high concurrency session**. Select **Run all** and check the output under the last cell.
 
-> 💡 **Cost:** Osmos keeps Spark and AI agents busy for a while (often more than an hour). Spark compute shows in the Microsoft Fabric Capacity Metrics app, and AI tokens on the Project Osmos consumption page. On a small capacity such as F2, Osmos can be throttled and other work in the same capacity slows down; a larger capacity runs it much more smoothly.
+In `lh_bootcamp`, select **Manage materialized lake views** to see the lineage back to Silver.
+
+> 💡 **Keep them fresh:** the core pipeline does not refresh these optional views. After later source changes, refresh them before querying them. For recurring refresh, use **Lakehouse → Materialized lake views → Manage → Schedules**.
 
 ## Success criteria
 
-- Osmos finishes, and your workspace holds `osmos_lh_bootcamp` and the notebooks `osmos_nb_bronze`, `osmos_nb_silver`, `osmos_nb_gold` and `osmos_nb_mlv`, each marked "Created by Project Osmos" and bound to `osmos_lh_bootcamp`.
-- Each Osmos notebook passes the initial load. After the change file lands, all four steps of `osmos_pl_bootcamp_build` show **Succeeded**, with post-change PASS output.
-- In `osmos_lh_bootcamp`, Chloe is now Amsterdam, Premium, and was Utrecht, Plus for O1003 on 11 October 2026.
-- There are 8 customer versions and 6 current customers; sales stay at 9 lines, 16 units and 516.73.
-- Your own `lh_bootcamp`, `nb_bootcamp_*` notebooks and `pl_bootcamp_build` are unchanged.
-- Compare the Osmos notebooks and pipeline with the ones you built in Challenges 01–04.
+- The last cell shows the post-change result, because the November file has already been processed:
+
+```text
+gold.sales_daily: materialized lake view definition confirmed
+gold.customer_current: materialized lake view definition confirmed
+PASS: bootcamp mlv contract, after the customer change batch (fixed read-only checks)
+bootcamp mlv rows validated: gold.customer_current=6, gold.sales_daily=7, silver.customer_history=8, silver.order_lines=9, silver.orders=7
+```
+
+- Daily sales have seven groups and total 516.73; the current-customer view has six rows, including Chloe as Amsterdam, Premium.
+- `pl_bootcamp_build` still has only Bronze, Silver and Gold. Your core tables and their history are unchanged.
 
 ## Learning resources
 
-- [Project Osmos](https://github.com/microsoft/project-osmos)
-- [Data engineering agent best practices](https://learn.microsoft.com/en-us/fabric/data-engineering/data-engineering-agent-best-practices)
-- [Microsoft Fabric Capacity Metrics app](https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app)
+- [Materialized lake views overview](https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/overview-materialized-lake-view)
+- [Data quality in materialized lake views](https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/data-quality)
+
+Stuck? See [If something goes wrong](../README.md#if-something-goes-wrong).

@@ -1,67 +1,46 @@
-# Challenge 06: Optional: Semantic model and Fabric IQ
+# Challenge 06: Optional: Project Osmos
 
-**[Home](../README.md)** - [Previous Challenge](challenge-05.md)
+**[Home](../README.md)** - [Previous Challenge](challenge-05.md) - [Next Challenge](challenge-07.md)
 
-> ⏱️ After the session · **Story so far:** Your Gold tables are ready. Now make them easy to ask questions about.
+> ⏱️ After the session · **Story so far:** Your lakehouse works. Now let one AI agent task build the same thing from scratch, next to yours.
 
 ## Goal
 
-Let Copilot design a semantic model on your Gold tables, create it after your approval, and then ask it a question in plain language with Fabric IQ.
+Let Project Osmos build and run the Bronze, Silver and Gold notebooks, then let Copilot create a pipeline and apply Chloe's move. Everything stays in the same workspace as your own build, with the `osmos_` prefix: `osmos_lh_bootcamp`, the three `osmos_nb_*` notebooks and `osmos_pl_bootcamp_build`. You approve the whole flow once. Your own lakehouse, notebooks and pipeline stay untouched. The optional lake views aren't part of this build.
 
 **You need:**
 
-- Challenge 04 completed.
-- Power BI authoring rights, usually Pro or PPU. A Fabric capacity or a Copilot plan alone isn't enough.
-- The Fabric IQ connection in Copilot CLI: follow the [Fabric IQ MCP setup](https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp). Sign it in with the same account you use for your lab workspace; with another account, Fabric IQ can't find your model.
+- Challenges 01–04 finished, with all three pipeline steps **Succeeded**. Challenge 05 is not required.
+- Access to Project Osmos. See [Project Osmos](https://github.com/microsoft/project-osmos) for setup.
+- The Azure CLI signed in with your lab account as the default (`az account show`). Osmos uses that account to sign in.
 
 ## Prompts
 
-Paste the prompts one at a time. After each plan, reply `approve`, `change: <what>` or `stop`.
+Paste the prompt, then reply `approve`, `change: <what>` or `stop` to the plan.
 
-### Design the model (12)
-
-```text
-12. Propose a Direct Lake semantic model on my lh_bootcamp Gold tables that explains daily sales by date, store and channel. Suggest a few measures and explain each in plain words. If you include customers, link sales to the customer version that was valid at purchase. Show me the design first; don't create anything.
-```
-
-Read the measures and what they mean. Ask "why?" or reply `change: <what>` until the design makes sense.
-
-### Create and check it (13)
+### Let Osmos build it (11)
 
 ```text
-13. Create the semantic model as approved, refresh it and check every measure against the Gold tables. Don't create a report.
+11. Use Project Osmos to build and run Bronze, Silver and Gold in the same workspace "<workspace name>", using osmos_lh_bootcamp and notebooks osmos_nb_bronze, osmos_nb_silver and osmos_nb_gold. Once all three pass, create osmos_pl_bootcamp_build to run them in that order. Upload the November customer_changes.csv to Files/bootcamp/changes/ in osmos_lh_bootcamp, then run the pipeline and check Chloe's current and historical details using the Gold tables. Don't build lake views. Use osmos_ for every new item and leave my original items alone. Show only the plan first; one approval covers the whole flow.
 ```
 
-Reply `approve`. Copilot creates the model and compares every measure with the Gold tables.
+Reply `approve` once. Copilot creates `osmos_lh_bootcamp` with the same starter files, starts one Osmos task and gives you a link to follow it in Fabric. Once the notebooks pass and the task finishes, Copilot creates the pipeline, uploads the change file, runs the pipeline and checks the result. No more approval pauses. Ask Copilot "How is my Osmos task doing?" at any time.
 
-### Ask a question (14)
+> ⚠️ Don't run your own notebooks or pipeline while Osmos or its pipeline runs: one workload at a time per workspace. Preparing a new notebook is fine.
 
-```text
-14. Use Fabric IQ to ask my semantic model: which date, store and channel had the highest net sales, and how much? Show the numbers and tell me which model you used.
-```
-
-> 💡 **Try more:** ask Fabric IQ your own questions about Zava's sales.
-
-### Bonus: a simple report (15)
-
-```text
-15. Create a simple Power BI report on my semantic model: one page with the Net Sales, Units and Orders totals, and a table of net sales by date, store and channel. Show me the plan first.
-```
-
-Reply `approve`, then open the report link Copilot gives you.
+> 💡 **Cost:** Osmos keeps Spark and AI agents busy for a while (often more than an hour). Spark compute shows in the Microsoft Fabric Capacity Metrics app, and AI tokens on the Project Osmos consumption page. On a small capacity such as F2, Osmos can be throttled and other work in the same capacity slows down; a larger capacity runs it much more smoothly.
 
 ## Success criteria
 
-- The model refreshes without errors.
-- Every measure matches the Gold tables: seven daily groups, 516.73 in total.
-- Fabric IQ answers prompt 14 with 15 October 2026, Zava Antwerp, app, 129.99.
-- If customers are in the model, O1003 still counts as Utrecht, Plus.
-- Bonus: the report shows 516.73 net sales, 16 units and 7 orders, and seven table rows.
+- Osmos finishes, and your workspace holds `osmos_lh_bootcamp` and the notebooks `osmos_nb_bronze`, `osmos_nb_silver` and `osmos_nb_gold`, each marked "Created by Project Osmos" and bound to `osmos_lh_bootcamp`.
+- Each Osmos notebook passes the initial load. After the change file lands, all three steps of `osmos_pl_bootcamp_build` show **Succeeded**, with post-change PASS output.
+- In `osmos_lh_bootcamp`, Chloe is now Amsterdam, Premium, and was Utrecht, Plus for O1003 on 11 October 2026.
+- There are 8 customer versions and 6 current customers; sales stay at 9 lines, 16 units and 516.73.
+- Your own `lh_bootcamp`, `nb_bootcamp_*` notebooks and `pl_bootcamp_build` are unchanged.
+- Compare the Osmos notebooks and pipeline with the ones you built in Challenges 01–04.
 
 ## Learning resources
 
-- [Direct Lake overview](https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview)
-- [Microsoft Fabric licenses](https://learn.microsoft.com/en-us/fabric/enterprise/licenses)
-- [Fabric IQ MCP capabilities and setup](https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp)
-- [Understand star schema](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema)
-- [Power BI report format (PBIR)](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report)
+- [Project Osmos](https://github.com/microsoft/project-osmos)
+- [Data engineering agent best practices](https://learn.microsoft.com/en-us/fabric/data-engineering/data-engineering-agent-best-practices)
+- [Microsoft Fabric Capacity Metrics app](https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app)

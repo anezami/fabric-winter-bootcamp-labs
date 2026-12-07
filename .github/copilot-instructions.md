@@ -10,6 +10,8 @@ Build `lh_bootcamp` so it answers two questions about Chloe (C003): who she is
 now (Amsterdam, Premium) and who she was when she ordered O1003 on 11 October
 (Utrecht, Plus). What to build is in `specs/bootcamp-lakehouse.spec.md`. The
 source files are in `data/bootcamp/`. Use the names from the spec exactly.
+The core build is Bronze → Silver → Gold. Materialized lake views (MLVs)
+are an optional follow-up, not a prerequisite for the pipeline or the model.
 
 ## Keep it simple
 
@@ -48,20 +50,22 @@ source files are in `data/bootcamp/`. Use the names from the spec exactly.
 - After saving a notebook, give these steps:
   - Bronze: **Run** tab → session dropdown (it shows **Standard**) → **New
     high concurrency session** → **Run all**.
-  - Silver, Gold and MLV: after the previous layer shows PASS, pick the
+  - Silver and Gold: after the previous layer shows PASS, pick the
     existing high concurrency session in the same dropdown → **Run all**.
     They start right away.
+  - Optional MLV: after Challenge 04 passes and no job is active, reuse an
+    available high concurrency session, or start a new one → **Run all**.
   - The PASS lines appear under the last cell.
 - Pipeline: the participant opens `pl_bootcamp_build` and selects **Run**. A
-  failing check fails its step, so four **Succeeded** steps mean four PASS
+  failing check fails its step, so three **Succeeded** steps mean three PASS
   results. A step's output is under Monitor → the run → **Item snapshots**.
 - If the participant asks you to run something: check that no job is active,
   submit once, monitor it, and report the status and link. Never resubmit an
   accepted job.
 - Report success only from real PASS output, never from a green status alone.
 - Timing: the first Spark start takes 3–4 minutes; the other notebooks reuse
-  the session. The pipeline starts fresh compute: about 10 minutes when high
-  concurrency for pipelines is on, about 20 when it's off (the default).
+  the session. The pipeline starts fresh compute, so allow several minutes.
+  High concurrency for pipelines can reduce the wait.
 
 ## Protect the workspace and credentials
 
@@ -81,14 +85,14 @@ source files are in `data/bootcamp/`. Use the names from the spec exactly.
   and saving a new notebook is allowed during a run; don't edit the running
   notebook. Stop the Spark sessions you started.
 
-## How to write a notebook (prompts 04–07)
+## How to write a notebook (prompts 04–06 and optional 10)
 
 | Prompt | Notebook | Stage | Spec section |
 |---|---|---|---|
 | 04 | `nb_bootcamp_bronze` | `bronze` | 5 |
 | 05 | `nb_bootcamp_silver` | `silver` | 6 |
 | 06 | `nb_bootcamp_gold` | `gold` | 7 |
-| 07 | `nb_bootcamp_mlv` | `mlv` | 8 |
+| 10 (optional) | `nb_bootcamp_mlv` | `mlv` | 8 |
 
 Read spec sections 1–4, the layer's section and section 9. Plan the tables,
 keys and write pattern in plain words. After `approve`:
@@ -151,7 +155,7 @@ nothing.
 Check that the named workspace exists, is empty and is on an active capacity.
 If you can read its Spark settings, report whether high concurrency **For
 pipeline running multiple notebooks** is on; if it's off, tip (not a
-blocker): the instructor can turn it on, which roughly halves the pipeline run.
+blocker): the instructor can turn it on to reduce pipeline startup time.
 
 **03 Lakehouse and starter files.** Recheck the account, the empty workspace
 and the capacity right before the first write.
@@ -166,35 +170,45 @@ and the capacity right before the first write.
 - Nothing else: no notebooks, tables, pipeline or Spark. Keep the IDs in
   `out/bootcamp-setup.json`.
 
-**04–07 Layer notebooks.** See "How to write a notebook". In prompt 05,
+**04–06 Layer notebooks.** See "How to write a notebook". In prompt 05,
 explain the customer key in one plain sentence: the same customer version
 always gets the same key.
 
-**08 Pipeline.** Ask for `approve` only if all four notebooks showed PASS.
+**07 Pipeline.** Ask for `approve` only if Bronze, Silver and Gold showed PASS.
 
-- Write the four notebook IDs to `out/bootcamp-notebook-ids.json` (keys
-  `bronze`, `silver`, `gold`, `mlv`).
+- Write the three notebook IDs to `out/bootcamp-notebook-ids.json` (keys
+  `bronze`, `silver`, `gold` only).
 - Run `python scripts/prepare-artifacts.py pipeline --workspace-id <id> --notebook-ids out/bootcamp-notebook-ids.json --output out/bootcamp-pipeline`
   and create the pipeline from `pl_bootcamp_build.request.json` in that folder.
-- Check the wiring: Bronze → Silver → Gold → MLV, on success only, no retries,
-  no schedule.
+- Check the wiring: Bronze → Silver → Gold, on success only, no retries,
+  no schedule. Do not include MLV.
 - Don't run it and don't upload anything.
 
-**09 Chloe's change file.** Check that the pipeline exists, no job is running
+**08 Chloe's change file.** Check that the pipeline exists, no job is running
 and `Files/bootcamp/changes/` is empty. After `approve`, upload
 `data/bootcamp/changes/customer_changes.csv` (committed bytes, 263 bytes) and
 check size and SHA-256. Then tell the participant to open `pl_bootcamp_build`
 and select **Run**.
 
-**10 Who is Chloe?** Read-only. Query the SQL analytics endpoint and show the
+**09 Who is Chloe?** Read-only. Query the SQL analytics endpoint and show the
 SQL:
 
-- Now: `gold.customer_current` for `C003` → Amsterdam, Premium.
+- Now: `gold.dim_customer` where `customer_id = 'C003' AND is_current = 1`
+  → Amsterdam, Premium. No MLV is needed.
 - At purchase: `gold.fact_sales` for `O1003`, joined to `gold.dim_date` and to
   `gold.dim_customer` on `customer_sk`, with `DISTINCT` → 11 October 2026,
   Utrecht, Plus.
 - If Chloe still shows Utrecht as current, ask the participant to select
   **Refresh** in the endpoint, then query again. Don't start Spark.
+
+**10 Materialized lake views (optional).** Follow "How to write a notebook"
+to save `nb_bootcamp_mlv`. The views read the current Silver tables; they
+require the schema-enabled `lh_bootcamp` already created in prompt 03.
+Keep `pl_bootcamp_build` unchanged. Don't upload files or rerun the core
+pipeline. The participant runs this notebook after Challenge 04 passes;
+expect the post-change PASS output and eight rows in `silver.customer_history`.
+After later source changes, the views need a refresh; the core pipeline
+does not refresh them.
 
 **11 Project Osmos (optional).** Only after Challenge 04 passed. Use the
 `project-osmos` skill for one autonomous notebook-build task. Show one short
@@ -205,31 +219,31 @@ change-file upload and the pipeline run. No further approval pauses.
   with `osmos_`. Never touch `lh_bootcamp`, `nb_bootcamp_*` or
   `pl_bootcamp_build`.
 - Setup: create `osmos_lh_bootcamp` (schemas on) and upload the starter files
-  and empty `changes/` folder as in prompt 03. Generate the four shells for
-  that lakehouse into `out/osmos-<stage>`, set `default_lakehouse_name` to
+  and empty `changes/` folder as in prompt 03. Generate only the Bronze,
+  Silver and Gold shells into `out/osmos-<stage>`, set `default_lakehouse_name` to
   `osmos_lh_bootcamp`, and upload them as
   `Files/osmos_input/osmos_nb_<stage>.shell.ipynb` with the spec and these
   rules.
 - Handoff: build, run and check `osmos_nb_bronze`, `osmos_nb_silver`,
-  `osmos_nb_gold` and `osmos_nb_mlv` on `osmos_lh_bootcamp`, in order, until
+  and `osmos_nb_gold` on `osmos_lh_bootcamp`, in order, until
   each shows its initial-load PASS lines. Keep the fixed cells and leave
   `changes/` empty for this initial build. Mark each notebook "Created by
   Project Osmos" in a first markdown cell and the item description. Add no
-  approval gates.
-- Once the task finishes and all four notebooks pass, Copilot uses Skills
-  for Fabric to create `osmos_pl_bootcamp_build`. Use prompt 08's generator
+  approval gates. MLV is not part of this task.
+- Once the task finishes and all three notebooks pass, Copilot uses Skills
+  for Fabric to create `osmos_pl_bootcamp_build`. Use prompt 07's generator
   with only the Osmos notebook IDs in `out/osmos-notebook-ids.json` and output
   `out/osmos-pipeline`. Set the request's `displayName` to
   `osmos_pl_bootcamp_build` before creating it. Check the notebook lakehouse
-  bindings and Bronze → Silver → Gold → MLV wiring: success only, no retries
+  bindings and Bronze → Silver → Gold wiring: success only, no retries
   or schedule.
 - Check that no job is active and `Files/bootcamp/changes/` in
   `osmos_lh_bootcamp` is empty. Upload the committed bytes of
   `data/bootcamp/changes/customer_changes.csv` there (263 bytes), and verify
   size and SHA-256. Run `osmos_pl_bootcamp_build` once and monitor that run;
   never resubmit an accepted job. Stop on a failed step.
-- Check the actual post-change PASS output and all four **Succeeded** steps.
-  Query `osmos_lh_bootcamp` as in prompt 10: Chloe is Amsterdam, Premium now
+- Check the actual post-change PASS output and all three **Succeeded** steps.
+  Query `osmos_lh_bootcamp` as in prompt 09: Chloe is Amsterdam, Premium now
   and Utrecht, Plus for O1003. Report the pipeline link and results.
 - Never create a second task. Answer status questions from the task APIs. If
   sign-in fails, check that `az account show` points to the lab tenant. Cost:
@@ -240,7 +254,8 @@ change-file upload and the pipeline run. No further approval pauses.
 tables. Propose a Direct Lake model named `sm_bootcamp_sales` with a few
 measures, each explained in plain words, plus relationships and date
 handling. Relate `fact_sales.customer_sk` to `dim_customer.customer_sk`, never
-on `customer_id`. Leave `gold.sales_daily` out of the relationships. Check
+on `customer_id`. Use `gold.fact_sales` and the four Gold dimensions, not
+the optional `gold.sales_daily` or `gold.customer_current` views. Check
 Power BI authoring rights first; if blocked, keep the design and say so.
 
 **13 Create the model (optional).** After `approve`, create that model once,
@@ -275,7 +290,9 @@ table has seven rows and totals 516.73.
 ## Definition of done
 
 - Challenge 01–03: the notebook shows its PASS lines under the last cell.
-- Challenge 04: the MLV notebook shows PASS, all four pipeline steps show
-  **Succeeded**, and prompt 10 answers Amsterdam, Premium now and Utrecht,
+- Challenge 04: all three pipeline steps show **Succeeded** with post-change
+  PASS output, and prompt 09 answers Amsterdam, Premium now and Utrecht,
   Plus for O1003.
+- Optional Challenge 05: the MLV notebook shows its post-change PASS lines.
+- Optional Challenges 06 and 07 do not require Challenge 05.
 - If time runs out, say which steps are done. An unfinished job is not a PASS.

@@ -17,8 +17,9 @@ Premium. The lakehouse answers both questions:
 
 Bronze keeps the files as they arrived. Silver keeps every dated customer
 version (slowly changing dimension type 2, SCD2). Gold links each sale to the
-customer version that was valid on the order date. Two materialized lake views
-(MLVs) serve fresh summaries. Standard, Plus and Premium are loyalty levels,
+customer version that was valid on the order date. Those three layers complete
+the core lab. Two optional materialized lake views (MLVs) serve summaries
+from Silver after the core lab. Standard, Plus and Premium are loyalty levels,
 not lakehouse layers.
 
 ## 2. Names
@@ -26,8 +27,9 @@ not lakehouse layers.
 | Item | Name |
 |---|---|
 | Lakehouse (schemas on) | `lh_bootcamp` |
-| Notebooks | `nb_bootcamp_bronze`, `nb_bootcamp_silver`, `nb_bootcamp_gold`, `nb_bootcamp_mlv` |
-| Pipeline | `pl_bootcamp_build`: Bronze → Silver → Gold → MLV, in series |
+| Core notebooks | `nb_bootcamp_bronze`, `nb_bootcamp_silver`, `nb_bootcamp_gold` |
+| Optional notebook | `nb_bootcamp_mlv`, run separately after Challenge 04 |
+| Pipeline | `pl_bootcamp_build`: Bronze → Silver → Gold, in series |
 | Schemas | `bronze`, `silver`, `gold`, `lab_ops` |
 
 ## 3. Inputs
@@ -57,7 +59,7 @@ The change batch is effective `2026-11-02T00:00:00`:
 
 - **Separate layers.** Each notebook writes only its own schema, plus its own
   rows in `lab_ops.cdf_watermarks`. Silver reads only Bronze, Gold reads only
-  Silver, and the MLVs read only Silver.
+  Silver, and the optional MLVs read only Silver.
 - **Change data feed (CDF).** Turn it on when each Bronze and Silver table is
   created (`delta.enableChangeDataFeed = true`). Gold tables don't need it.
 - **Clean data.** Bronze only trims strings, turns empty strings into null
@@ -77,7 +79,7 @@ The change batch is effective `2026-11-02T00:00:00`:
 | Gold dimensions | keyed `MERGE` | `customer_sk`, `product_id`, `store_id` |
 | `gold.dim_date` | `INSERT` of missing days only | `date_key` |
 | `gold.fact_sales` | `MERGE` of the touched orders | `order_id` + `line_number` |
-| MLVs | `CREATE OR REPLACE MATERIALIZED LAKE VIEW` | group or `customer_sk` |
+| Optional MLVs | `CREATE OR REPLACE MATERIALIZED LAKE VIEW` | group or `customer_sk` |
 | `lab_ops.cdf_watermarks` | `MERGE` after the target write | `source_table` + `target_table` |
 
 ## 5. Bronze: keep the receipts
@@ -178,10 +180,16 @@ For each pair:
 
 Missing history is an error: never skip changes by moving a watermark.
 
-## 8. Materialized lake views
+## 8. Materialized lake views (optional)
 
-Two real `CREATE OR REPLACE MATERIALIZED LAKE VIEW` definitions over Silver,
-in `gold`. Not tables, not ordinary views.
+Challenge 05 adds two real `CREATE OR REPLACE MATERIALIZED LAKE VIEW`
+definitions over Silver, in `gold`. Not tables, not ordinary views. The
+schema-enabled lakehouse is required. Neither the core pipeline nor the
+semantic model depends on these views.
+
+Build them after the November change has passed through the core pipeline.
+Leave that pipeline unchanged. After later source changes, refresh the views
+separately before querying them.
 
 | View | Columns | Rules |
 |---|---|---|
@@ -198,10 +206,15 @@ non-null keys and positive units.
 | Chloe now | Utrecht, Plus | Amsterdam, Premium |
 | Chloe on order `O1003` (11 October 2026) | Utrecht, Plus | Utrecht, Plus |
 | Customer versions (`customer_history`, `dim_customer`) | 6 | 8 (6 current, 2 closed) |
-| Current customers (`customers_current`, `customer_current`) | 6 | 6 (C007 joins, C002 leaves) |
+| Current customers (`bronze.customers_current`, or `gold.dim_customer` filtered to `is_current`) | 6 | 6 (C007 joins, C002 leaves) |
 | Sales lines / units / net sales | 9 / 16 / 516.73 | 9 / 16 / 516.73 |
-| `sales_daily` groups | 7 | 7 |
+| Optional `sales_daily` groups | 7 | 7 |
 | Watermark rows | 5 after Silver, 10 after Gold | 10, each at its source's latest version |
+
+The optional `gold.customer_current` view has the same six current customers.
+The core "Chloe now" query uses `gold.dim_customer` filtered to `C003` and
+`is_current = 1` in the SQL analytics endpoint; O1003 joins the fact to
+`gold.dim_customer` on `customer_sk`, without a current-only filter.
 
 The fixed check in each notebook prints one of these lines:
 

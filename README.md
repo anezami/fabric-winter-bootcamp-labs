@@ -21,16 +21,16 @@ Both answers are right. They're just about different moments in time.
 
 **What goes wrong without history.** Many systems simply overwrite Chloe's profile when she moves. As soon as the new address is loaded, her October purchase looks like an Amsterdam, Premium sale. Utrecht's October numbers quietly drop, even though nobody touched a single order. When reports change after the fact like this, people stop trusting them.
 
-**What you build instead.** You build a lakehouse in Microsoft Fabric. It keeps every version of a customer, each with the dates it was valid, and it links every sale to the version that was valid on the day of the purchase. The lakehouse has four layers:
+**What you build instead.** You build a lakehouse in Microsoft Fabric. It keeps every version of a customer, each with the dates it was valid, and it links every sale to the version that was valid on the day of the purchase. The core lakehouse has three layers, with lake views as an optional extra:
 
 | Layer | In plain words | Chloe's example |
 |---|---|---|
 | **Bronze** | Keep the receipts: store every file exactly as it arrived. | The original customer list and the November change file, untouched |
 | **Silver** | Keep a dated address book: never cross anything out; close the old page and start a new one. | "Utrecht, Plus, until 2 Nov" and "Amsterdam, Premium, from 2 Nov" |
 | **Gold** | Match each sale to the right page of the address book. | Order O1003 points to "Utrecht, Plus" |
-| **Lake views** | Summaries that stay up to date, with built-in quality rules. | Daily sales, and a list of current customers |
+| **Lake views (optional)** | Stored query results you can refresh, with built-in quality rules. | Daily sales, and a list of current customers |
 
-When the November file arrives, one pipeline carries the change through all four layers. Each layer only processes what changed since its last run, like a bookmark that remembers where it stopped reading.
+When the November file arrives, one pipeline carries the change through Bronze, Silver and Gold. Each layer only processes what changed since its last run, like a bookmark that remembers where it stopped reading. You can add lake views afterwards; they aren't needed to answer either question about Chloe.
 
 **The finish line**
 
@@ -56,9 +56,12 @@ The sales total stays the same. The move changes who Chloe is today, not what sh
 | 01 | [Create the lakehouse and Bronze](challenges/challenge-01.md) | 13 min | `lh_bootcamp`, the starter files and the Bronze notebook |
 | 02 | [Silver: keep every customer version](challenges/challenge-02.md) | 7 min | The Silver notebook with customer history |
 | 03 | [Gold: link each sale to the right customer version](challenges/challenge-03.md) | 8 min | The Gold star schema |
-| 04 | [Chloe moves: lake views and the November change](challenges/challenge-04.md) | 17 min | Two lake views, the pipeline and Chloe's move |
-| 05 | [Optional: Project Osmos](challenges/challenge-05.md) | After the session | A separate lakehouse, notebooks and a pipeline that applies Chloe's move |
-| 06 | [Optional: Semantic model and Fabric IQ](challenges/challenge-06.md) | After the session | A semantic model you can ask questions |
+| 04 | [Chloe moves: the pipeline and the November change](challenges/challenge-04.md) | 17 min | The three-step pipeline and Chloe's move |
+| 05 | [Optional: Materialized lake views](challenges/challenge-05.md) | After the session | Two views over Silver with built-in quality rules |
+| 06 | [Optional: Project Osmos](challenges/challenge-06.md) | After the session | A separate lakehouse, three notebooks and a pipeline that applies Chloe's move |
+| 07 | [Optional: Semantic model and Fabric IQ](challenges/challenge-07.md) | After the session | A semantic model you can ask questions |
+
+After Challenge 04, choose any optional challenge. They don't depend on each other.
 
 ## What you need
 
@@ -90,7 +93,7 @@ In the optional Osmos challenge, one approval also covers its notebook runs, cha
 - Never paste passwords or tokens into the chat.
 - Paste one prompt at a time and wait for Copilot to finish.
 - While a notebook runs, you can ask Copilot to prepare and save the next one. Wait for the previous notebook's PASS lines before running it.
-- The first Spark start can take a few minutes. Later notebooks reuse the same session, so they start right away. The pipeline in Challenge 04 starts fresh compute and takes 10 to 20 minutes.
+- The first Spark start can take a few minutes. Later notebooks reuse the same session, so they start right away. The pipeline in Challenge 04 starts fresh compute; allow several minutes.
 - Falling behind is fine: finish the remaining challenges after the session.
 
 ## If something goes wrong

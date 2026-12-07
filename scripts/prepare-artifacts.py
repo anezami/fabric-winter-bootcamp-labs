@@ -6,6 +6,7 @@ the generated layer code and a fixed check that validates the layer and proves
 a rerun changes nothing. The materialized-lake-view notebook has no baseline
 cell because its views are rebuilt declaratively. Generated cells are native
 Spark SQL (%%sql); only the fixed validator, baseline and check cells are PySpark.
+Pipelines run Bronze, Silver and Gold; MLV is a separate optional notebook.
 """
 
 import argparse
@@ -16,7 +17,8 @@ from pathlib import Path
 from uuid import UUID, uuid4
 
 HERE = Path(__file__).resolve().parent
-STAGES = ("bronze", "silver", "gold", "mlv")
+PIPELINE_STAGES = ("bronze", "silver", "gold")
+STAGES = (*PIPELINE_STAGES, "mlv")
 NAMES = {stage: f"nb_bootcamp_{stage}" for stage in STAGES}
 DESCRIPTIONS = {
     "bronze": ("Bronze layer",
@@ -156,17 +158,20 @@ def notebook(stage, workspace_id, lakehouse_id):
 
 
 def pipeline(workspace_id, notebook_ids):
-    """Build the serial pl_bootcamp_build definition: bronze, silver, gold, then mlv."""
-    if set(notebook_ids) != set(STAGES):
-        raise ValueError(f"Notebook mapping must have exactly {STAGES}")
-    if len({guid(value) for value in notebook_ids.values()}) != len(STAGES):
+    """Build the serial pl_bootcamp_build definition: bronze, silver, then gold."""
+    if set(notebook_ids) != set(PIPELINE_STAGES):
+        raise ValueError(
+            f"Pipeline notebook mapping must have exactly {PIPELINE_STAGES}; "
+            "MLV is a separate optional notebook"
+        )
+    if len({guid(value) for value in notebook_ids.values()}) != len(PIPELINE_STAGES):
         raise ValueError("Each stage must reference a different notebook")
     activities = []
-    for index, stage in enumerate(STAGES):
+    for index, stage in enumerate(PIPELINE_STAGES):
         activities.append({
             "name": stage, "type": "TridentNotebook",
             "dependsOn": [] if index == 0 else [{
-                "activity": STAGES[index - 1], "dependencyConditions": ["Succeeded"],
+                "activity": PIPELINE_STAGES[index - 1], "dependencyConditions": ["Succeeded"],
             }],
             "policy": {"timeout": "0.00:15:00", "retry": 0, "retryIntervalInSeconds": 30,
                        "secureInput": False, "secureOutput": False},

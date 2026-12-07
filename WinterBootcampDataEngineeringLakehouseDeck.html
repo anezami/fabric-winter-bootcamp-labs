@@ -431,8 +431,8 @@ code{font-family:var(--mono);font-size:.9em;color:#DDF7EA;background:rgba(142,23
 .s-help .tbl td{font-size:16.5px;padding:11px 14px}
 .s-help .tbl td:first-child{font-weight:600}
 .s-help .tbl td code{font-size:13.5px}
-/* challenge 05 */
-.s-ch05 .g2{grid-template-columns:1.08fr 1fr}
+/* optional Project Osmos */
+.s-osmos .g2{grid-template-columns:1.08fr 1fr}
 .cmp{width:100%;border-collapse:separate;border-spacing:0}
 .cmp th{font-size:14.5px;letter-spacing:.6px;text-transform:uppercase;text-align:left;padding:10px 14px;color:var(--dim);border-bottom:2px solid #3A474F;font-weight:600}
 .cmp th.os{color:var(--violet)}
@@ -441,16 +441,16 @@ code{font-family:var(--mono);font-size:.9em;color:#DDF7EA;background:rgba(142,23
 .cmp td:first-child{color:var(--muted);font-size:15.5px;width:128px}
 .cmp td.os{background:rgba(185,163,255,.06)}
 .cmp code{font-size:12.5px}
-.s-ch05 .band{margin-top:18px;font-size:16.5px;padding:14px 22px;background:#2A2416;border:1.5px solid #6B5A26}
-/* challenge 06 */
-.s-ch06 .row{display:flex;align-items:stretch;height:440px}
-.s-ch06 .row .arrow{margin:0 8px}
-.s-ch06 .stp{flex:1;min-width:0;border:2.5px solid var(--line2);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.s-ch06 .stp h3{margin:0;font-size:21px;font-weight:600;display:flex;align-items:center;gap:10px}
-.s-ch06 .stp .prompt .pt{font-size:14px;line-height:1.4}
-.s-ch06 .res{margin-top:auto;background:var(--card);border-radius:12px;padding:10px 13px;font-size:15.5px;line-height:1.4}
-.s-ch06 .res .tag{display:block;font-size:11.5px;margin-bottom:3px}
-.s-ch06 .band{margin-top:22px;font-size:17px}
+.s-osmos .band{margin-top:18px;font-size:16.5px;padding:14px 22px;background:#2A2416;border:1.5px solid #6B5A26}
+/* optional semantic model */
+.s-model .row{display:flex;align-items:stretch;height:440px}
+.s-model .row .arrow{margin:0 8px}
+.s-model .stp{flex:1;min-width:0;border:2.5px solid var(--line2);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.s-model .stp h3{margin:0;font-size:21px;font-weight:600;display:flex;align-items:center;gap:10px}
+.s-model .stp .prompt .pt{font-size:14px;line-height:1.4}
+.s-model .res{margin-top:auto;background:var(--card);border-radius:12px;padding:10px 13px;font-size:15.5px;line-height:1.4}
+.s-model .res .tag{display:block;font-size:11.5px;margin-bottom:3px}
+.s-model .band{margin-top:22px;font-size:17px}
 /* take it home */
 .s-home .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .s-home .rc{background:var(--card);border-radius:24px;padding:24px 26px;display:flex;flex-direction:column;gap:12px;min-height:330px}
@@ -724,7 +724,7 @@ code{font-family:var(--mono);font-size:.9em;color:#DDF7EA;background:rgba(142,23
       <div class="wcard"><svg class="ic l"><use href="#i-receipt"/></svg><b>Bronze</b><span>Keep the receipts</span></div>
       <div class="wcard"><svg class="ic l"><use href="#i-book"/></svg><b>Silver</b><span>A dated address book</span></div>
       <div class="wcard"><svg class="ic l"><use href="#i-link"/></svg><b>Gold</b><span>Match each sale</span></div>
-      <div class="wcard"><svg class="ic l"><use href="#i-mlv"/></svg><b>Lake views</b><span>Always-fresh summaries</span></div>
+      <div class="wcard"><svg class="ic l"><use href="#i-mlv"/></svg><b>Lake views</b><span>Optional summaries</span></div>
     </div>
     <div class="platform gb">
       <span class="pillg">Your toolkit</span>
@@ -825,9 +825,9 @@ code{font-family:var(--mono);font-size:.9em;color:#DDF7EA;background:rgba(142,23
   </aside>
 </section>
 
-<!-- 4 · Four layers -->
-<section class="slide s-layers" id="layers" data-title="Four layers, in plain words" data-sec="Story">
-  <h1 class="t">Four layers, in plain words</h1>
+<!-- 4 · Three core layers -->
+<section class="slide s-layers" id="layers" data-title="Three core layers, in plain words" data-sec="Story">
+  <h1 class="t">Three core layers, in plain words</h1>
   <p class="sub">From the files Zava sends to answers people can trust</p>
   <div class="body">
     <div class="arch">
@@ -862,20 +862,14 @@ code{font-family:var(--mono);font-size:.9em;color:#DDF7EA;background:rgba(142,23
           <div class="chl"><span class="tag">Chloe</span>Order O1003 points to “Utrecht, Plus”.</div>
           <div class="tech">star schema · fact_sales + customer, product, store, date</div>
         </div>
-        <div class="arrow"></div>
-        <div class="col">
-          <div class="hd"><svg class="ic m"><use href="#i-mlv"/></svg><div><b>Lake views</b><span class="gtext">Fresh summaries</span></div></div>
-          <div class="desc">Summaries that stay up to date, with built-in quality rules.</div>
-          <div class="chl"><span class="tag">Chloe</span>Daily sales, and a list of current customers.</div>
-          <div class="tech">materialized lake views · sales_daily · customer_current</div>
-        </div>
       </div>
-      <div class="band"><svg class="ic m"><use href="#i-bookmark"/></svg><div><b>One pipeline carries a change through all four layers.</b> Each layer only processes what changed since its last run — like a bookmark that remembers where it stopped reading.</div></div>
+      <div class="band"><svg class="ic m"><use href="#i-bookmark"/></svg><div><b>One pipeline: Bronze → Silver → Gold.</b> Each layer processes changes since its last run — like a bookmark that remembers where it stopped reading.</div></div>
+      <div class="band"><svg class="ic m"><use href="#i-mlv"/></svg><div><b>Optional, after the core lab:</b> two materialized lake views read Silver for daily sales and current customers. Refresh them separately; neither the pipeline nor the semantic model needs them.</div></div>
     </div>
   </div>
   <aside class="notes">
-    <p><b>03:15–04:45 · Plain words first, names second.</b> Follow Chloe left to right: “Keep exactly what arrived. Keep a dated address book where we never cross anything out — we close the old page and start a new one. Match each sale to the right page. Serve always-fresh summaries.”</p>
-    <p>Only then name the techniques in the grey line: change data feed, SCD type 2, star schema, materialized lake views. The bookmark is the <i>watermark</i>: the last change version a layer processed.</p>
+    <p><b>03:15–04:45 · Plain words first, names second.</b> Follow Chloe left to right: “Keep exactly what arrived. Keep a dated address book where we never cross anything out — we close the old page and start a new one. Match each sale to the right page. That completes the core lab.”</p>
+    <p>Only then name the techniques in the grey line: change data feed, SCD type 2, star schema. The bookmark is the <i>watermark</i>: the last change version a layer processed. Materialized lake views are a separate optional follow-up over Silver, not a fourth pipeline step.</p>
     <p>Ask: “Which layer remembers both of Chloe’s versions?” — Silver.</p>
   </aside>
 </section>
@@ -928,7 +922,7 @@ code{font-family:var(--mono);font-size:.9em;color:#DDF7EA;background:rgba(142,23
     <div class="wl6">
       <div class="wl off"><svg class="ic l"><use href="#i-db"/></svg>Databases</div>
       <div class="wl use"><svg class="ic l"><use href="#i-pipeline"/></svg>Data<br>Factory<span class="u">pipeline</span></div>
-      <div class="wl use"><svg class="ic l"><use href="#i-analytics"/></svg>Analytics<span class="u">lakehouse, notebooks,<br>lake views</span></div>
+      <div class="wl use"><svg class="ic l"><use href="#i-analytics"/></svg>Analytics<span class="u">lakehouse, notebooks,<br>optional lake views</span></div>
       <div class="wl off"><svg class="ic l"><use href="#i-rti"/></svg>Real-Time<br>Intelligence</div>
       <div class="wl use"><svg class="ic l"><use href="#i-pbi"/></svg>Power BI<span class="u">optional:<br>semantic model</span></div>
       <div class="wl use"><svg class="ic l"><use href="#i-iq"/></svg>IQ<span class="u">optional:<br>Fabric IQ</span></div>
@@ -943,7 +937,7 @@ code{font-family:var(--mono);font-size:.9em;color:#DDF7EA;background:rgba(142,23
     </div>
   </div>
   <aside class="notes">
-    <p><b>05:45–06:30.</b> “Everything we build lands in one Fabric workspace: a lakehouse in OneLake, Spark notebooks, two materialized lake views and one Data Factory pipeline. Power BI and Fabric IQ come in the optional Challenge 06.”</p>
+    <p><b>05:45–06:30.</b> “Everything we build lands in one Fabric workspace: a lakehouse in OneLake, three Spark notebooks and one Data Factory pipeline. Materialized lake views are optional Challenge 05; Power BI and Fabric IQ are optional Challenge 07.”</p>
     <p>Keep it short — Databases and Real-Time Intelligence are greyed out because we don’t use them today. Shortcuts and mirroring are out of scope for this lab.</p>
   </aside>
 </section>
@@ -1000,7 +994,7 @@ code{font-family:var(--mono);font-size:.9em;color:#DDF7EA;background:rgba(142,23
         <div class="muted">Without the know-how, the AI guesses. Without the tools, it can only talk.</div>
       </div>
     </div>
-    <div class="band meet"><svg class="ic m"><use href="#i-check"/></svg><b>In this bootcamp:</b><span class="chip"><code>spark-cli</code>&nbsp;· Challenges 01–04</span><span class="chip"><code>project-osmos</code>&nbsp;· Challenge 05</span><span class="chip"><code>semantic-model-authoring</code>&nbsp;+&nbsp;<code>fabriciq</code>&nbsp;· Challenge 06</span></div>
+    <div class="band meet"><svg class="ic m"><use href="#i-check"/></svg><b>In this bootcamp:</b><span class="chip"><code>spark-cli</code>&nbsp;· 01–05</span><span class="chip"><code>project-osmos</code>&nbsp;· 06</span><span class="chip"><code>semantic-model-authoring</code>&nbsp;+&nbsp;<code>fabriciq</code>&nbsp;· 07</span></div>
   </div>
   <aside class="notes">
     <p><b>07:45–08:45.</b> “A skill is an expert’s runbook for the AI: a Markdown file that explains how to work with one part of Fabric — which APIs to call, which token to use, which patterns work and which pitfalls to avoid. MCP servers and CLI calls are the hands that do the work. And everything runs as <i>you</i>.”</p>
@@ -1047,14 +1041,14 @@ code{font-family:var(--mono);font-size:.9em;color:#DDF7EA;background:rgba(142,23
       <div class="row">
         <div class="col you">
           <div class="hd"><svg class="ic m"><use href="#i-person"/></svg><div><b>You</b></div></div>
-          <div class="bubble">“Build the Bronze notebook. Load the five CSV files exactly as they arrive … Show me the plan and the code first. Don’t run it.”</div>
+          <div class="bubble">“Build the Bronze notebook. Load the five CSV files exactly as they arrive … Show me only the plan, not the code. Don’t run it.”</div>
         </div>
         <div class="arrow"></div>
         <div class="col">
           <div class="hd"><svg class="ic m"><use href="#i-gh"/></svg><div><b>GitHub Copilot CLI</b></div></div>
           <div class="it">Reads the <b>lab rules</b>: how to behave with you</div>
           <div class="it">Reads the <b>spec</b>: what to build and the expected results</div>
-          <div class="it">Shows a plan and the code, then waits for <code>approve</code></div>
+          <div class="it">Shows only a plan, then waits for <code>approve</code></div>
         </div>
         <div class="arrow"></div>
         <div class="col">
@@ -1068,7 +1062,7 @@ code{font-family:var(--mono);font-size:.9em;color:#DDF7EA;background:rgba(142,23
           <div class="hd"><svg class="ic m"><use href="#i-tools"/></svg><div><b>Tools</b></div></div>
           <div class="it"><code>az rest</code> → Fabric REST API</div>
           <div class="it">Discovers the workspace and lakehouse IDs — never guesses them</div>
-          <div class="it">Saves the notebook with your approved cells</div>
+          <div class="it">Saves the code in the notebook, following your approved plan</div>
         </div>
         <div class="arrow"></div>
         <div class="col">
@@ -1104,7 +1098,7 @@ code{font-family:var(--mono);font-size:.9em;color:#DDF7EA;background:rgba(142,23
   </div>
   <aside class="notes">
     <p><b>10:45–11:45.</b> “Four things keep this safe and repeatable. The skills say <i>how</i> to work with Fabric. The lab rules say how Copilot behaves with you. The spec says <i>what</i> to build. And the fixed checks prove it — nobody edits them.”</p>
-    <p>The repo was validated end to end in a fresh workspace: notebooks written by an independent agent from these documents passed Bronze, Silver, Gold and MLV, and the pipeline with Chloe’s change file passed all four steps.</p>
+    <p>Each participant must read the post-change PASS output from all three core notebooks and check Chloe’s two answers. A previous run is not proof for their workspace. The optional MLV notebook has its own check after the core lab.</p>
   </aside>
 </section>
 
@@ -1140,7 +1134,7 @@ code{font-family:var(--mono);font-size:.9em;color:#DDF7EA;background:rgba(142,23
         <div class="plug gb bright">
           <span class="pillg">fabric-skills@fabric-collection</span>
           <div class="lane"><svg class="ic"><use href="#i-gh"/></svg><div><h4>Copilot + spark-cli</h4><p>You approve each step and run each notebook. Challenges 01–04.</p></div></div>
-          <div class="lane os"><svg class="ic"><use href="#i-osmos"/></svg><div><h4>Copilot + project-osmos</h4><p>Hands one complete outcome to Osmos. Challenge 05.</p></div></div>
+          <div class="lane os"><svg class="ic"><use href="#i-osmos"/></svg><div><h4>Copilot + project-osmos</h4><p>Hands one complete outcome to Osmos. Challenge 06.</p></div></div>
         </div>
         <div class="down"></div>
         <div class="svc"><svg class="ic l"><use href="#i-osmos"/></svg><div><b>Osmos data engineer in Microsoft Fabric</b><span>Plans, writes, runs and checks notebooks in one long-running task.</span></div></div>
@@ -1181,11 +1175,11 @@ code{font-family:var(--mono);font-size:.9em;color:#DDF7EA;background:rgba(142,23
       <div style="flex:13"><span class="mins">minutes 15–28 · prompts 03–04</span>lh_bootcamp, the starter files and the Bronze notebook</div>
       <div style="flex:7"><span class="mins">28–35 · prompt 05</span>Customer history in Silver</div>
       <div style="flex:8"><span class="mins">35–43 · prompt 06</span>The Gold star schema</div>
-      <div style="flex:17"><span class="mins">minutes 43–60 · prompts 07–10</span>Two lake views, the pipeline and Chloe’s move</div>
+      <div style="flex:17"><span class="mins">minutes 43–60 · prompts 07–09</span>The three-step pipeline and Chloe’s move</div>
     </div>
     <div class="ba">
       <div class="card" data-goto="ch00"><svg class="ic l"><use href="#i-terminal"/></svg><div><h4>Before · 00 Get ready</h4><p>Tools, sign-in and an access check (prompts 01–02). Nothing is built yet.</p></div></div>
-      <div class="card"><svg class="ic l"><use href="#i-osmos"/></svg><div><h4>After the session · 05 and 06</h4><p>05 · Project Osmos builds the same lakehouse in one task (prompt 11).<br>06 · A semantic model you can question with Fabric IQ (prompts 12–15).</p></div></div>
+      <div class="card"><svg class="ic l"><use href="#i-mlv"/></svg><div><h4>After the session · choose any optional lab</h4><p>05 · Materialized lake views (prompt 10).<br>06 · Project Osmos builds the core flow (prompt 11).<br>07 · Semantic model and Fabric IQ (prompts 12–15).</p></div></div>
     </div>
     <div class="tips"><span class="chip"><span class="dot"></span>Only your own workspace</span><span class="chip"><span class="dot"></span>One prompt at a time</span><span class="chip"><span class="dot"></span>First Spark start: 3–4 minutes</span><span class="chip"><span class="dot"></span>Falling behind is fine — finish after the session</span></div>
     <div class="wwc"><div><b class="gtext">WATCH</b>One short decision on my screen — not every keystroke.</div><div><b class="gtext">WORK</b>Your workspace, your approve, your Run all.</div><div><b class="gtext">CHECK</b>Your own PASS lines unlock the next challenge.</div></div>
@@ -1245,7 +1239,7 @@ copilot</pre></div>
     <div class="g2">
       <div class="stack">
         <div class="prompt"><div class="ph"><span class="num">03</span><span class="lbl">Create the lakehouse</span><button type="button" class="copy">Copy</button></div><p class="pt">My Fabric workspace is "&lt;your workspace name&gt;". Create a lakehouse called lh_bootcamp with schemas turned on, upload the five starter CSV files and add an empty "changes" folder for later. Show me your plan first.</p></div>
-        <div class="prompt"><div class="ph"><span class="num">04</span><span class="lbl">Build Bronze</span><button type="button" class="copy">Copy</button></div><p class="pt">Build the Bronze notebook nb_bootcamp_bronze. Load the five CSV files into Bronze tables exactly as they arrive (every value stays text) and add three audit columns: load time, source file and batch ID. Show me the plan and the code first. Don't run it.</p></div>
+        <div class="prompt"><div class="ph"><span class="num">04</span><span class="lbl">Build Bronze</span><button type="button" class="copy">Copy</button></div><p class="pt">Build the Bronze notebook nb_bootcamp_bronze. Load the five CSV files into Bronze tables exactly as they arrive (every value stays text) and add three audit columns: load time, source file and batch ID. Show me only the plan, not the code. Don't run it.</p></div>
         <p class="tip"><b>While you wait:</b> the first Spark start can take a few minutes. Bronze is the receipts drawer — you can always go back to the original files.</p>
       </div>
       <div class="stack">
@@ -1272,8 +1266,8 @@ PASS: bootcamp bronze was built or brought to contract by this run</div></div>
     <div class="story"><span class="tag">Story so far</span><span>Chloe still lives in Utrecht. Now you build the dated address book, so her move in Challenge 04 won’t overwrite the past.</span></div>
     <div class="g2">
       <div class="stack">
-        <div class="prompt"><div class="ph"><span class="num">05</span><span class="lbl">Build Silver</span><button type="button" class="copy">Copy</button></div><p class="pt">Build the Silver notebook nb_bootcamp_silver. Read only what changed in Bronze, give every column its proper type and keep a dated history of every customer version, so a move never overwrites the past. Explain the customer key in plain words. Show me the plan and the code first. Don't run it.</p></div>
-        <div class="box"><h4><svg class="ic s"><use href="#i-play"/></svg>Run it</h4><div class="path">Open <b>nb_bootcamp_silver</b> › pick your <b>existing high concurrency session</b> › <b>Run all</b> — it starts right away</div></div>
+        <div class="prompt"><div class="ph"><span class="num">05</span><span class="lbl">Build Silver</span><button type="button" class="copy">Copy</button></div><p class="pt">Build the Silver notebook nb_bootcamp_silver. Read only what changed in Bronze, give every column its proper type and keep a dated history of every customer version, so a move never overwrites the past. Explain the customer key in plain words. Show me only the plan, not the code. Don't run it.</p></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-play"/></svg>Run it</h4><div class="path">Prepare while Bronze runs. After its PASS: open <b>nb_bootcamp_silver</b> › pick your <b>existing high concurrency session</b> › <b>Run all</b></div></div>
         <div class="box"><h4><svg class="ic s"><use href="#i-check"/></svg>Check it</h4>
           <ul class="checks"><li>Chloe (C003) has exactly one version: Utrecht, Plus</li></ul>
           <div class="pass">PASS: bootcamp silver contract, initial load (fixed read-only checks)
@@ -1316,8 +1310,8 @@ PASS: bootcamp silver was built or brought to contract by this run</div></div>
     <div class="story"><span class="tag">Story so far</span><span>Every customer has one dated version so far. Now you link each sale to the version that was valid on the order date.</span></div>
     <div class="g2">
       <div class="stack">
-        <div class="prompt"><div class="ph"><span class="num">06</span><span class="lbl">Build Gold</span><button type="button" class="copy">Copy</button></div><p class="pt">Build the Gold notebook nb_bootcamp_gold: a star schema with one fact row per order line and dimensions for customer, product, store and date. Link every sale to the customer version that was valid on the order date, and read only what changed in Silver. Show me the plan and the code first. Don't run it.</p></div>
-        <div class="box"><h4><svg class="ic s"><use href="#i-play"/></svg>Run it</h4><div class="path">Open <b>nb_bootcamp_gold</b> › pick your <b>existing high concurrency session</b> › <b>Run all</b></div></div>
+        <div class="prompt"><div class="ph"><span class="num">06</span><span class="lbl">Build Gold</span><button type="button" class="copy">Copy</button></div><p class="pt">Build the Gold notebook nb_bootcamp_gold: a star schema with one fact row per order line and dimensions for customer, product, store and date. Link every sale to the customer version that was valid on the order date, and read only what changed in Silver. Show me only the plan, not the code. Don't run it.</p></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-play"/></svg>Run it</h4><div class="path">Prepare while Silver runs. After its PASS: open <b>nb_bootcamp_gold</b> › pick your <b>existing high concurrency session</b> › <b>Run all</b></div></div>
         <div class="box"><h4><svg class="ic s"><use href="#i-check"/></svg>Check it</h4>
           <ul class="checks"><li>9 sales lines, 16 units and 516.73 net sales</li><li>Order O1003 links to Chloe’s Utrecht, Plus version</li></ul>
           <div class="pass">PASS: bootcamp gold contract, initial load (fixed read-only checks)
@@ -1347,15 +1341,15 @@ PASS: bootcamp gold was built or brought to contract by this run</div></div>
 <!-- 19 · Challenge 04 -->
 <section class="slide s-ch s-ch04" id="ch04" data-title="Challenge 04 · Chloe moves" data-sec="Labs">
   <h1 class="t">Challenge 04 · Chloe moves</h1>
-  <p class="sub">Session minutes 43–60 · two lake views, one pipeline and the November change</p>
+  <p class="sub">Session minutes 43–60 · one three-step pipeline and the November change</p>
   <div class="body" style="display:flex;flex-direction:column">
     <div class="story"><span class="tag">Story so far</span><span>On 2 November Chloe moves to Amsterdam and becomes Premium. Time to see your lakehouse handle it — her October order must stay a Utrecht, Plus sale.</span></div>
     <div class="g2">
       <div class="g22">
-        <div class="prompt"><div class="ph"><span class="num">07</span><span class="lbl">Build the lake views</span><button type="button" class="copy">Copy</button></div><p class="pt">Build the notebook nb_bootcamp_mlv with two materialized lake views on Silver: daily sales per date, store and channel, and the current version of every customer. Add quality rules that stop the refresh when data looks wrong. Show me the plan and the code first. Don't run it.</p><div class="then"><b>Then:</b> Run all in your existing session and check the PASS lines.</div></div>
-        <div class="prompt"><div class="ph"><span class="num">08</span><span class="lbl">Build the pipeline</span><button type="button" class="copy">Copy</button></div><p class="pt">Create a pipeline pl_bootcamp_build that runs my four notebooks one after the other: Bronze, Silver, Gold, then MLV. Don't schedule it or run it.</p><div class="then"><b>Then:</b> open pl_bootcamp_build — four steps joined by green “on success” arrows. Don’t run it yet.</div></div>
-        <div class="prompt"><div class="ph"><span class="num">09</span><span class="lbl">Chloe moves</span><button type="button" class="copy">Copy</button></div><p class="pt">Chloe has moved! Upload the November customer change file to the "changes" folder of lh_bootcamp. Don't run anything.</p><div class="then"><b>Then:</b> open pl_bootcamp_build and select <b>Run</b>. It takes 10–20 minutes, because the pipeline starts its own Spark compute.</div></div>
-        <div class="prompt"><div class="ph"><span class="num">10</span><span class="lbl">Who is Chloe?</span><button type="button" class="copy">Copy</button></div><p class="pt">Who is Chloe (C003) now, and who was she when she placed order O1003? Query my lakehouse and show me the SQL you used.</p><div class="then"><b>Then:</b> compare Copilot’s answer with the finish line.</div></div>
+        <div class="prompt"><div class="ph"><span class="num">07</span><span class="lbl">Build the pipeline</span><button type="button" class="copy">Copy</button></div><p class="pt">Create a pipeline pl_bootcamp_build that runs my three notebooks one after the other: Bronze, Silver, then Gold. Don't include lake views, schedule it or run it.</p><div class="then"><b>Then:</b> after the three notebooks pass, approve and open pl_bootcamp_build — three steps joined by green “on success” arrows. Don’t run it yet.</div></div>
+        <div class="prompt"><div class="ph"><span class="num">08</span><span class="lbl">Chloe moves</span><button type="button" class="copy">Copy</button></div><p class="pt">Chloe has moved! Upload the November customer change file to the "changes" folder of lh_bootcamp. Don't run anything.</p><div class="then"><b>Then:</b> open pl_bootcamp_build and select <b>Run</b>. Allow several minutes for its own Spark compute.</div></div>
+        <div class="prompt"><div class="ph"><span class="num">09</span><span class="lbl">Who is Chloe?</span><button type="button" class="copy">Copy</button></div><p class="pt">Who is Chloe (C003) now, and who was she when she placed order O1003? Use the Gold customer dimension for her current version and join the sale to its customer version for the purchase. Show me the SQL you used.</p><div class="then"><b>Then:</b> compare Copilot’s answer with the finish line.</div></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-link"/></svg>No lake views needed</h4><p>Chloe now: <code>gold.dim_customer</code> where <code>is_current = 1</code>.<br>At purchase: join <code>gold.fact_sales</code> to the customer version on <code>customer_sk</code>.</p><p>After this, choose any optional lab: lake views (05), Osmos (06), or semantic model and Fabric IQ (07).</p></div>
       </div>
       <div class="stack">
         <div class="tag">While the pipeline runs: predict</div>
@@ -1365,14 +1359,14 @@ PASS: bootcamp gold was built or brought to contract by this run</div></div>
           <button type="button"><span class="q2">Does total net sales change?<small>click</small></span><span class="a">No — it stays 516.73</span></button>
         </div>
         <div class="box"><h4><svg class="ic s"><use href="#i-check"/></svg>Done when</h4>
-          <ul class="checks"><li>All four pipeline steps show <b>Succeeded</b></li><li>Chloe now: Amsterdam, Premium</li><li>O1003 on 11 October 2026: still Utrecht, Plus</li></ul>
+          <ul class="checks"><li>All three pipeline steps show <b>Succeeded</b>, with post-change PASS output</li><li>Chloe now: Amsterdam, Premium</li><li>O1003 on 11 October 2026: still Utrecht, Plus</li></ul>
           <p class="tip">Still Utrecht? Select <b>Refresh</b> in the SQL analytics endpoint and ask again.</p></div>
       </div>
     </div>
   </div>
   <aside class="notes">
-    <p><b>43:00–60:00.</b> WATCH the two view definitions (30 s), then WORK. Prompt 07: approve, inspect, Run all. After PASS, prompt 08 creates the pipeline — inspect the wiring: Bronze → Silver → Gold → MLV, on success only, no retries, no schedule. Prompt 09 uploads the change file; participants press Run themselves.</p>
-    <p>Aim to launch the pipeline by minute 47. With high concurrency for pipelines on it takes about 10 minutes, otherwise about 20. While it runs: predictions, and the lineage under <i>Manage materialized lake views</i>. Four Succeeded steps mean four PASS results (step output: Monitor › the run › the step › Item snapshots).</p>
+    <p><b>43:00–60:00.</b> WATCH the pipeline wiring (30 s), then WORK. Prompt 07 creates Bronze → Silver → Gold after all three notebooks pass: on success only, no retries, no schedule. Prompt 08 uploads the change file; participants press Run themselves. Prompt 09 reads Gold for Chloe now and at purchase.</p>
+    <p>Aim to launch the pipeline by minute 47. Allow several minutes for fresh compute; high concurrency for pipelines can reduce the wait. While it runs: predictions. Three Succeeded steps mean three PASS results (step output: Monitor › the run › the step › Item snapshots). Lake views move to optional Challenge 05.</p>
     <p>At 59:30 collect status. An unfinished job is not a PASS — record job IDs and finish after the session.</p>
   </aside>
 </section>
@@ -1401,45 +1395,74 @@ PASS: bootcamp gold was built or brought to contract by this run</div></div>
   </aside>
 </section>
 <!-- 21 · Challenge 05 -->
-<section class="slide s-ch s-ch05" id="ch05" data-title="Challenge 05 · Let Project Osmos build it" data-sec="After">
-  <h1 class="t">Challenge 05 · Let Project Osmos build it</h1>
-  <p class="sub">After the session · one approve starts one autonomous task, right next to your own build</p>
+<section class="slide s-ch" id="ch05" data-title="Challenge 05 · Optional: Materialized lake views" data-sec="After">
+  <h1 class="t">Challenge 05 · Optional: Materialized lake views</h1>
+  <p class="sub">After Challenge 04 · two stored query results over Silver, separate from the core pipeline</p>
   <div class="body" style="display:flex;flex-direction:column">
+    <div class="story"><span class="tag">Story so far</span><span>Chloe is now Amsterdam, Premium; O1003 is still Utrecht, Plus. Your core lakehouse already answers both questions.</span></div>
     <div class="g2">
-      <div>
-        <table class="cmp">
-          <thead><tr><th></th><th class="cp">Challenges 01–04 · spark-cli</th><th class="os">Challenge 05 · project-osmos</th></tr></thead>
-          <tbody>
-            <tr><td>Who builds</td><td>Copilot, one notebook per prompt</td><td class="os">Osmos, the whole build in one task</td></tr>
-            <tr><td>Your approvals</td><td>Every step</td><td class="os">Once — the approve starts the task</td></tr>
-            <tr><td>Who runs and checks</td><td>You select Run all and read the PASS lines</td><td class="os">Osmos runs each notebook until it shows its PASS lines</td></tr>
-            <tr><td>What you get</td><td><code>lh_bootcamp</code>, <code>nb_bootcamp_*</code> and a pipeline</td><td class="os"><code>osmos_lh_bootcamp</code> and <code>osmos_nb_bronze</code>, <code>_silver</code>, <code>_gold</code>, <code>_mlv</code> — no pipeline</td></tr>
-          </tbody>
-        </table>
+      <div class="stack">
+        <div class="prompt"><div class="ph"><span class="num">10</span><span class="lbl">Build the lake views</span><button type="button" class="copy">Copy</button></div><p class="pt">Build the optional notebook nb_bootcamp_mlv with two materialized lake views on the current Silver data: daily sales per date, store and channel, and the current version of every customer. Add quality rules that stop the refresh when data looks wrong. Leave my three-step pipeline unchanged. Show me only the plan, not the code. Don't run it.</p></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-play"/></svg>Run it separately</h4><div class="path">After Challenge 04 passes and no job is active: open <b>nb_bootcamp_mlv</b> › <b>Run</b> tab › existing high concurrency session, or <b>New high concurrency session</b> › <b>Run all</b></div></div>
+        <div class="rule"><b>Prerequisite:</b> the schema-enabled <code>lh_bootcamp</code> you already created. No other optional challenge is required.</div>
       </div>
       <div class="stack">
-        <div class="prompt" style="border-left-color:#B9A3FF"><div class="ph"><span class="num">11</span><span class="lbl">Let Osmos build it</span><button type="button" class="copy">Copy</button></div><p class="pt">Use Project Osmos to build the Bronze, Silver, Gold and MLV notebooks on its own, in the same workspace "&lt;workspace name&gt;". Start the name of every item it creates with osmos_: the lakehouse osmos_lh_bootcamp and the notebooks osmos_nb_bronze, osmos_nb_silver, osmos_nb_gold and osmos_nb_mlv. Leave my own items alone.</p></div>
-        <div class="box"><h4><svg class="ic s"><use href="#i-osmos"/></svg>What happens</h4><p>Reply <code>approve</code> once. Copilot creates osmos_lh_bootcamp with the same starter files, starts one Osmos task and shows a run card with the link to follow it in Fabric. Ask <b>“How is my Osmos task doing?”</b> at any time. Each notebook ends up marked “Created by Project Osmos”.</p></div>
-        <div class="box"><h4><svg class="ic s"><use href="#i-check"/></svg>You need</h4><p>Challenges 01–04 finished with four <b>Succeeded</b> pipeline steps · access to Project Osmos · <code>az account show</code> pointing at your lab account.</p></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-check"/></svg>Check the last cell</h4>
+          <div class="pass">gold.sales_daily: materialized lake view definition confirmed
+gold.customer_current: materialized lake view definition confirmed
+PASS: bootcamp mlv contract, after the customer change batch (fixed read-only checks)
+bootcamp mlv rows validated: gold.customer_current=6, gold.sales_daily=7, silver.customer_history=8, silver.order_lines=9, silver.orders=7</div>
+          <p>Seven daily groups, 516.73 net sales, six current customers. The core pipeline still has only three steps.</p></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-mlv"/></svg>Keep them fresh</h4><p>The core pipeline does not refresh these views. After later source changes, refresh separately. For recurring refresh: <b>Lakehouse → Materialized lake views → Manage → Schedules</b>.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>After the session.</b> MLVs are optional, not part of the 45-minute build. The two definitions read Silver, not Gold. Use a schema-enabled lakehouse; no extra files or core-pipeline rerun are needed.</p>
+    <p>Expect the post-change PASS output and eight customer-history rows, because Challenge 04 already processed November. Show lineage in Manage materialized lake views. A stored result is only current after its refresh; do not describe it as automatically kept fresh by the core pipeline.</p>
+  </aside>
+</section>
+
+<!-- 22 · Challenge 06 -->
+<section class="slide s-ch s-osmos" id="ch06" data-title="Challenge 06 · Optional: Project Osmos" data-sec="After">
+  <h1 class="t">Challenge 06 · Optional: Project Osmos</h1>
+  <p class="sub">After the session · one approval covers the autonomous build, pipeline and November change</p>
+  <div class="body" style="display:flex;flex-direction:column">
+    <div class="g2">
+      <div class="stack">
+        <table class="cmp">
+          <thead><tr><th></th><th class="cp">Challenges 01–04 · spark-cli</th><th class="os">Challenge 06 · project-osmos</th></tr></thead>
+          <tbody>
+            <tr><td>Who builds</td><td>Copilot, one notebook per prompt</td><td class="os">Osmos, the whole build in one task</td></tr>
+            <tr><td>Your approvals</td><td>Every step</td><td class="os">Once for the whole flow</td></tr>
+            <tr><td>Who runs and checks</td><td>You select Run all and read the PASS lines</td><td class="os">Osmos checks the initial build; Copilot runs and checks the change pipeline</td></tr>
+            <tr><td>What you get</td><td><code>lh_bootcamp</code>, three notebooks and a pipeline</td><td class="os"><code>osmos_lh_bootcamp</code>, three <code>osmos_nb_*</code> notebooks and <code>osmos_pl_bootcamp_build</code></td></tr>
+          </tbody>
+        </table>
+        <div class="box"><h4><svg class="ic s"><use href="#i-check"/></svg>You need</h4><p>Challenge 04 passed · Project Osmos access · <code>az account show</code> pointing at your lab account. No MLV is required.</p></div>
+      </div>
+      <div class="stack">
+        <div class="prompt" style="border-left-color:#B9A3FF"><div class="ph"><span class="num">11</span><span class="lbl">Let Osmos build it</span><button type="button" class="copy">Copy</button></div><p class="pt">Use Project Osmos to build and run Bronze, Silver and Gold in the same workspace "&lt;workspace name&gt;", using osmos_lh_bootcamp and notebooks osmos_nb_bronze, osmos_nb_silver and osmos_nb_gold. Once all three pass, create osmos_pl_bootcamp_build to run them in that order. Upload the November customer_changes.csv to Files/bootcamp/changes/ in osmos_lh_bootcamp, then run the pipeline and check Chloe's current and historical details using the Gold tables. Don't build lake views. Use osmos_ for every new item and leave my original items alone. Show only the plan first; one approval covers the whole flow.</p></div>
+        <div class="box"><h4><svg class="ic s"><use href="#i-osmos"/></svg>What happens</h4><p>One approval: Copilot sets up the lakehouse; one Osmos task builds three notebooks marked “Created by Project Osmos”; Copilot creates the pipeline, uploads the change file, runs once and checks the post-change PASS output and Chloe’s two answers.</p></div>
       </div>
     </div>
     <div class="band"><svg class="ic m"><use href="#i-alert"/></svg><div><b>Heads-up:</b> don’t run your own notebooks or pipeline while Osmos works — one workload at a time per workspace. Osmos often keeps Spark and AI agents busy for more than an hour: Spark shows in the Capacity Metrics app, AI tokens on the Project Osmos consumption page. On a small capacity such as F2 it can be throttled.</div></div>
   </div>
   <aside class="notes">
-    <p><b>After the session.</b> This is where the Osmos news lands: the <code>project-osmos</code> skill ships in the same <code>fabric-skills</code> plugin, so no extra install. One approve covers the setup and starts <i>one</i> task; Osmos plans, writes, runs and checks Bronze → Silver → Gold → MLV until each notebook shows PASS. Copilot never starts a second task.</p>
+    <p><b>After the session.</b> The <code>project-osmos</code> skill ships in the same <code>fabric-skills</code> plugin. One approval covers setup, one Osmos task for Bronze → Silver → Gold, then Copilot creates the pipeline with Skills for Fabric, uploads the November CSV and runs it once. Check all three post-change PASS results and both Chloe answers. Copilot never starts a second task.</p>
     <p>Everything Osmos creates starts with <code>osmos_</code>, so participants can compare its notebooks with their own. The skill checks the workspace capacity before it starts and explains trial-capacity limits.</p>
     <p>Caveat: the earlier 8 November F2 trial (Gold-only, 30/30 checks, about 33 minutes) predates this CSV / SCD2 / change feed / MLV build — don’t present it as evidence for today’s lab.</p>
   </aside>
 </section>
 
-<!-- 22 · Challenge 06 -->
-<section class="slide s-ch06" id="ch06" data-title="Challenge 06 · Semantic model and Fabric IQ" data-sec="After">
-  <h1 class="t">Challenge 06 · Semantic model and Fabric IQ</h1>
-  <p class="sub">After the session · make the Gold tables easy to ask questions about</p>
+<!-- 23 · Challenge 07 -->
+<section class="slide s-model" id="ch07" data-title="Challenge 07 · Optional: Semantic model and Fabric IQ" data-sec="After">
+  <h1 class="t">Challenge 07 · Semantic model and Fabric IQ</h1>
+  <p class="sub">Optional · use the Gold fact and dimensions; no lake views or Osmos build required</p>
   <div class="body">
     <div class="row">
       <div class="stp"><h3><svg class="ic s"><use href="#i-pbi"/></svg>Design the model</h3>
-        <div class="prompt"><div class="ph"><span class="num">12</span><button type="button" class="copy">Copy</button></div><p class="pt">Propose a Direct Lake semantic model on my lh_bootcamp Gold tables that explains daily sales by date, store and channel. Suggest a few measures and explain each in plain words. If you include customers, link sales to the customer version that was valid at purchase. Show me the design first; don't create anything.</p></div>
+        <div class="prompt"><div class="ph"><span class="num">12</span><button type="button" class="copy">Copy</button></div><p class="pt">Propose a Direct Lake semantic model on my lh_bootcamp Gold fact and dimension tables that explains daily sales by date, store and channel. Don't use the optional lake views. Suggest a few measures and explain each in plain words. If you include customers, link sales to the customer version that was valid at purchase. Show me the design first; don't create anything.</p></div>
         <div class="res"><span class="tag">You get</span>A design with every measure explained. Sales link on customer_sk, never customer_id.</div></div>
       <div class="arrow"></div>
       <div class="stp"><h3><svg class="ic s"><use href="#i-check"/></svg>Create and check</h3>
@@ -1462,13 +1485,13 @@ PASS: bootcamp gold was built or brought to contract by this run</div></div>
   </aside>
 </section>
 
-<!-- 23 · Take it home -->
+<!-- 24 · Take it home -->
 <section class="slide s-home" id="home" data-title="Take it home" data-sec="After">
   <h1 class="t">Take it home</h1>
   <p class="sub">Everything from today is public — keep building after the session</p>
   <div class="body">
     <div class="g3">
-      <div class="rc"><svg class="ic l"><use href="#i-repo"/></svg><h3>Bootcamp labs</h3><span class="url">github.com/anezami/fabric-winter-bootcamp-labs</span><p>Challenges 00–06, the lab rules and the spec. Finish Challenges 05 and 06 at your own pace.</p></div>
+      <div class="rc"><svg class="ic l"><use href="#i-repo"/></svg><h3>Bootcamp labs</h3><span class="url">github.com/anezami/fabric-winter-bootcamp-labs</span><p>Challenges 00–07, the lab rules and the spec. After the core lab, choose any optional challenge: 05, 06 or 07.</p></div>
       <div class="rc"><svg class="ic l"><use href="#i-skill"/></svg><h3>Skills for Fabric</h3><span class="url">github.com/microsoft/skills-for-fabric</span><p>Release notes in CHANGELOG.md and example prompts in prompt_examples. Releases ship often, so stay current:</p>
         <div class="term"><div class="tb"><span>Terminal</span><button type="button" class="copy">Copy</button></div><pre>copilot plugin update --all</pre></div></div>
       <div class="rc"><svg class="ic l"><use href="#i-osmos"/></svg><h3>Project Osmos</h3><span class="url">github.com/microsoft/project-osmos</span><p>Now the <code>project-osmos</code> skill inside fabric-skills. Feedback: project-osmos@microsoft.com. On Microsoft Learn: <i>Data engineering agent best practices</i>.</p></div>
@@ -1480,7 +1503,7 @@ PASS: bootcamp gold was built or brought to contract by this run</div></div>
   </aside>
 </section>
 
-<!-- 24 · Thank you -->
+<!-- 25 · Thank you -->
 <section class="slide s-fb" id="feedback" data-title="Share your feedback" data-sec="After">
   <h1 class="t">Help shape the next session</h1>
   <p class="sub">Share your feedback before you go — it takes about 3 minutes</p>
