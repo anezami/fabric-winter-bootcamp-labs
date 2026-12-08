@@ -211,41 +211,56 @@ After later source changes, the views need a refresh; the core pipeline
 does not refresh them.
 
 **11 Project Osmos (optional).** Only after Challenge 04 passed. Use the
-`project-osmos` skill for one autonomous notebook-build task. Show one short
-plan; one `approve` covers setup, the Osmos task, pipeline creation, the
-change-file upload and the pipeline run. No further approval pauses.
+`project-osmos` skill for ONE autonomous task that does the whole flow:
+notebooks, pipeline, change file, pipeline run and Chloe check. Show one
+short plan; one `approve` covers setup and everything Osmos does. No further
+approval pauses.
 
 - Every item created for this flow lives in the same workspace and starts
   with `osmos_`. Never touch `lh_bootcamp`, `nb_bootcamp_*` or
   `pl_bootcamp_build`.
-- Setup: create `osmos_lh_bootcamp` (schemas on) and upload the starter files
-  and empty `changes/` folder as in prompt 03. Generate only the Bronze,
-  Silver and Gold shells into `out/osmos-<stage>`, set `default_lakehouse_name` to
-  `osmos_lh_bootcamp`, and upload them as
-  `Files/osmos_input/osmos_nb_<stage>.shell.ipynb` with the spec and these
-  rules.
-- Handoff: build, run and check `osmos_nb_bronze`, `osmos_nb_silver`,
-  and `osmos_nb_gold` on `osmos_lh_bootcamp`, in order, until
-  each shows its initial-load PASS lines. Keep the fixed cells and leave
-  `changes/` empty for this initial build. Mark each notebook "Created by
-  Project Osmos" in a first markdown cell and the item description. Add no
-  approval gates. MLV is not part of this task.
-- Once the task finishes and all three notebooks pass, Copilot uses Skills
-  for Fabric to create `osmos_pl_bootcamp_build`. Use prompt 07's generator
-  with only the Osmos notebook IDs in `out/osmos-notebook-ids.json` and output
-  `out/osmos-pipeline`. Set the request's `displayName` to
-  `osmos_pl_bootcamp_build` before creating it. Check the notebook lakehouse
-  bindings and Bronze → Silver → Gold wiring: success only, no retries
-  or schedule.
-- Check that no job is active and `Files/bootcamp/changes/` in
-  `osmos_lh_bootcamp` is empty. Upload the committed bytes of
-  `data/bootcamp/changes/customer_changes.csv` there (263 bytes), and verify
-  size and SHA-256. Run `osmos_pl_bootcamp_build` once and monitor that run;
-  never resubmit an accepted job. Stop on a failed step.
-- Check the actual post-change PASS output and all three **Succeeded** steps.
-  Query `osmos_lh_bootcamp` as in prompt 09: Chloe is Amsterdam, Premium now
-  and Utrecht, Plus for O1003. Report the pipeline link and results.
-- Never create a second task. Answer status questions from the task APIs. If
+- Setup (Copilot): create `osmos_lh_bootcamp` (schemas on) and upload the
+  starter files and an empty `changes/` folder as in prompt 03. Generate the
+  Bronze, Silver and Gold shells into `out/osmos-<stage>` and set
+  `default_lakehouse_name` to `osmos_lh_bootcamp`. Generate the pipeline with
+  prompt 07's generator into `out/osmos-pipeline`, using three distinct
+  placeholder notebook IDs that Osmos replaces. Upload to
+  `Files/osmos_input/`: the shells as `osmos_nb_<stage>.shell.ipynb`, the spec,
+  these rules, the generated `pipeline-content.json` as
+  `osmos_pl_bootcamp_build.pipeline-content.json`, and the committed bytes of
+  `data/bootcamp/changes/customer_changes.csv` as `customer_changes.csv` (263
+  bytes; check size and SHA-256). `Files/bootcamp/changes/` stays empty.
+- Handoff: one task, the participant's outcome verbatim first, then an
+  Execution plan of at most 2,500 characters with approval gates=none. Say
+  that the participant already approved in Copilot, so the outcome's
+  sentence "Show only the plan first; one approval covers the whole flow" is
+  done and Osmos never asks for approval. The steps, in order:
+  1. Build `osmos_nb_bronze`, `osmos_nb_silver`, `osmos_nb_gold` from the
+     shells. Keep the fixed cells. Mark each "Created by Project Osmos" in a
+     first markdown cell and the item description. MLV isn't part of this.
+  2. Run each once, in order. A Completed run plus the literal PASS lines from
+     that run's driver log is the evidence. Don't rerun only to collect
+     evidence.
+  3. Create `osmos_pl_bootcamp_build` from the staged pipeline file with the
+     real notebook IDs: Bronze → Silver → Gold, success only, no retries, no
+     schedule.
+  4. Copy `Files/osmos_input/customer_changes.csv` to
+     `Files/bootcamp/changes/customer_changes.csv`; check 263 bytes and
+     SHA-256.
+  5. Run the pipeline once, poll it, never resubmit. All three steps must be
+     **Succeeded**; read each notebook's post-change PASS lines.
+  6. Query Gold: Chloe is Amsterdam, Premium now and Utrecht, Plus for O1003;
+     8 customer versions, 6 current; 9 lines, 16 units, 516.73 net.
+
+  Final message: the literal PASS lines (not paraphrased), row counts, item
+  IDs and run IDs.
+- When the task finishes, Copilot checks read-only before reporting: notebook
+  bindings, pipeline wiring (from its definition), the pipeline job and its
+  three activity runs, and Chloe through the SQL endpoint as in prompt 09.
+  Give the Osmos task link, the pipeline link and the results.
+- Never create a second task. If a task finishes without a step (for example
+  the pipeline), send one follow-up message to the same task, then `/run` it
+  only if it isn't Running. Answer status questions from the task APIs. If
   sign-in fails, check that `az account show` points to the lab tenant. Cost:
   Spark in the Fabric Capacity Metrics app, AI tokens on the Project Osmos
   consumption page.

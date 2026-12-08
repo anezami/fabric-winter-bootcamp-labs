@@ -6,7 +6,7 @@
 
 ## Goal
 
-Let Project Osmos build and run the Bronze, Silver and Gold notebooks, then let Copilot create a pipeline and apply Chloe's move. Everything stays in the same workspace as your own build, with the `osmos_` prefix: `osmos_lh_bootcamp`, the three `osmos_nb_*` notebooks and `osmos_pl_bootcamp_build`. You approve the whole flow once. Your own lakehouse, notebooks and pipeline stay untouched. The optional lake views aren't part of this build.
+Let one Project Osmos task build and run the Bronze, Silver and Gold notebooks, create a pipeline, apply Chloe's move and test it. Everything stays in the same workspace as your own build, with the `osmos_` prefix: `osmos_lh_bootcamp`, the three `osmos_nb_*` notebooks and `osmos_pl_bootcamp_build`. You approve the whole flow once. Your own lakehouse, notebooks and pipeline stay untouched. The optional lake views aren't part of this build.
 
 **You need:**
 
@@ -24,7 +24,7 @@ Paste the prompt, then reply `approve`, `change: <what>` or `stop` to the plan.
 11. Use Project Osmos to build and run Bronze, Silver and Gold in the same workspace "<workspace name>", using osmos_lh_bootcamp and notebooks osmos_nb_bronze, osmos_nb_silver and osmos_nb_gold. Once all three pass, create osmos_pl_bootcamp_build to run them in that order. Upload the November customer_changes.csv to Files/bootcamp/changes/ in osmos_lh_bootcamp, then run the pipeline and check Chloe's current and historical details using the Gold tables. Don't build lake views. Use osmos_ for every new item and leave my original items alone. Show only the plan first; one approval covers the whole flow.
 ```
 
-Reply `approve` once. Copilot creates `osmos_lh_bootcamp` with the same starter files, starts one Osmos task and gives you a link to follow it in Fabric. Once the notebooks pass and the task finishes, Copilot creates the pipeline, uploads the change file, runs the pipeline and checks the result. No more approval pauses. Ask Copilot "How is my Osmos task doing?" at any time.
+Reply `approve` once. Copilot creates `osmos_lh_bootcamp` with the same starter files, starts one Osmos task and gives you a link to follow it in Fabric. Osmos builds and runs the three notebooks, creates `osmos_pl_bootcamp_build`, puts the November change file in place, runs the pipeline and checks Chloe in the Gold tables. When it finishes, Copilot double-checks the result and gives you the links. No more approval pauses. Ask Copilot "How is my Osmos task doing?" at any time.
 
 > ⚠️ Don't run your own notebooks or pipeline while Osmos or its pipeline runs: one workload at a time per workspace. Preparing a new notebook is fine.
 
